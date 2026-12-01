@@ -19,6 +19,11 @@
    bloque `fuentes`.
    ===================================================================== */
 
+import { blogOctNov1 } from "./blog-oct-nov-2026-1";
+import { blogOctNov2 } from "./blog-oct-nov-2026-2";
+import { blogOctNov3 } from "./blog-oct-nov-2026-3";
+import { blogOctNov4 } from "./blog-oct-nov-2026-4";
+
 export interface Barra {
   label: string;
   valor: number; // define el largo de la barra
@@ -143,6 +148,13 @@ export const textoPlano = (post: Post): string =>
     .replace(/[*_[\]()]/g, " ");
 
 export const blog: Post[] = [
+  /* Tanda octubre-noviembre 2026: los 20 artículos viven en
+     blog-oct-nov-2026-1.ts a -4.ts, del más nuevo al más viejo. */
+  ...blogOctNov1,
+  ...blogOctNov2,
+  ...blogOctNov3,
+  ...blogOctNov4,
+
   /* =================================================================
      N01 — NOVEDADES DE IA PARA PYMES: AGOSTO Y SEPTIEMBRE DE 2026
      ================================================================= */
