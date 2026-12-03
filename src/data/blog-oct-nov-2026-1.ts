@@ -417,7 +417,7 @@ export const blogOctNov1: Post[] = [
           ["Prueba gratis de 30 días («Copilot in 30»)", "Vía partner, para clientes existentes", "Hasta el 31/3/2027"],
         ],
         fuente:
-          "Fuentes: página de precios de Microsoft para Estados Unidos, avisos de Microsoft Partner Center de octubre y noviembre de 2026 y GeekWire. Estado al 30/11/2026.",
+          "página de precios de Microsoft para Estados Unidos, avisos de Microsoft Partner Center de octubre y noviembre de 2026 y GeekWire. Estado al 30/11/2026.",
       },
       {
         tipo: "subtitulo",

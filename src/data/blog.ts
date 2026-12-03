@@ -23,6 +23,11 @@ import { blogOctNov1 } from "./blog-oct-nov-2026-1";
 import { blogOctNov2 } from "./blog-oct-nov-2026-2";
 import { blogOctNov3 } from "./blog-oct-nov-2026-3";
 import { blogOctNov4 } from "./blog-oct-nov-2026-4";
+import { blogDic1 } from "./blog-dic-2026-1";
+import { blogDic2 } from "./blog-dic-2026-2";
+import { blogDic3 } from "./blog-dic-2026-3";
+import { blogDic4 } from "./blog-dic-2026-4";
+import { blogDic5 } from "./blog-dic-2026-5";
 
 export interface Barra {
   label: string;
@@ -147,13 +152,21 @@ export const textoPlano = (post: Post): string =>
     .replace(/https?:\/\/\S+/g, " ")
     .replace(/[*_[\]()]/g, " ");
 
-export const blog: Post[] = [
+const blogSinOrdenar: Post[] = [
   /* Tanda octubre-noviembre 2026: los 20 artículos viven en
-     blog-oct-nov-2026-1.ts a -4.ts, del más nuevo al más viejo. */
+     blog-oct-nov-2026-1.ts a -4.ts. */
   ...blogOctNov1,
   ...blogOctNov2,
   ...blogOctNov3,
   ...blogOctNov4,
+
+  /* Tanda diciembre 2026: 30 artículos en blog-dic-2026-1.ts a -5.ts
+     (novedades, ejemplos armados, método y herramientas). */
+  ...blogDic1,
+  ...blogDic2,
+  ...blogDic3,
+  ...blogDic4,
+  ...blogDic5,
 
   /* =================================================================
      N01 — NOVEDADES DE IA PARA PYMES: AGOSTO Y SEPTIEMBRE DE 2026
@@ -5830,5 +5843,9 @@ export const blog: Post[] = [
     ],
   },
 ];
+
+/* Siempre del más nuevo al más viejo, sin importar en qué archivo vive cada
+   artículo. El orden es estable: a igual fecha se respeta el de arriba. */
+export const blog: Post[] = [...blogSinOrdenar].sort((a, b) => b.fecha.localeCompare(a.fecha));
 
 export const getPost = (slug: string) => blog.find((p) => p.slug === slug);

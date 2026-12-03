@@ -63,7 +63,7 @@ export const blogOctNov3: Post[] = [
           ["Quién lo habilita", "El administrador, en Business y Enterprise", "El administrador, en Enterprise"],
           ["Precio aparte", "No publicado", "No publicado"],
         ],
-        fuente: "Fuentes: OpenAI, Introducing ChatGPT for Sales y ChatGPT Release Notes. Estado al 30/11/2026.",
+        fuente: "OpenAI, Introducing ChatGPT for Sales y ChatGPT Release Notes. Estado al 30/11/2026.",
       },
       {
         tipo: "subtitulo",
@@ -184,7 +184,7 @@ export const blogOctNov3: Post[] = [
           ["No antes del 1 de marzo de 2027", "Fin de los Gems en las cuentas de empresa"],
         ],
         fuente:
-          "Fuente: Google Workspace, About the transition from Gems to skills, y Workspace Updates del 16 de noviembre de 2026.",
+          "Google Workspace, About the transition from Gems to skills, y Workspace Updates del 16 de noviembre de 2026.",
       },
       {
         tipo: "parrafo",
@@ -319,7 +319,7 @@ export const blogOctNov3: Post[] = [
           ["Costo en la beta", "Notas y transcripciones sin costo; respuestas también, salvo las que usan conectores"],
           ["Documentos y pizarras durante la llamada", "Sin costo hasta el 10 de febrero de 2027"],
         ],
-        fuente: "Fuente: Claude, artículo sobre Claude Meetings. Estado al 30/11/2026.",
+        fuente: "Claude, artículo sobre Claude Meetings. Estado al 30/11/2026.",
       },
       {
         tipo: "subtitulo",

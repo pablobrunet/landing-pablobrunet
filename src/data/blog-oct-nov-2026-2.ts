@@ -208,7 +208,7 @@ export const blogOctNov2: Post[] = [
           ["Microsoft Copilot Autopilot", "Hace tareas de varios pasos por su cuenta", "Sólo clientes del programa Frontier, desde el 17 de noviembre"],
         ],
         fuente:
-          "Fuentes: notas de versión de Claude y de ChatGPT, blog de Microsoft Copilot. Estado al 30/11/2026.",
+          "notas de versión de Claude y de ChatGPT, blog de Microsoft Copilot. Estado al 30/11/2026.",
       },
       {
         tipo: "parrafo",

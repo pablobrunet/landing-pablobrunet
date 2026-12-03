@@ -376,7 +376,7 @@ export const blogOctNov4: Post[] = [
           ["Senado, expediente 511/25 S/PL", "Régimen general para sistemas de IA", "Ingresó el 14/4/2025; en comisiones, sin dictamen"],
           ["Diputados, proyecto de Juan Fernando Brügge", "Clasificar sistemas por nivel de riesgo, prohibir los de riesgo inaceptable, INTI como autoridad", "En comisiones, sin sanción"],
         ],
-        fuente: "Fuentes: Bravence (regulación de IA en Argentina) y Urgente24 (16 de julio de 2026).",
+        fuente: "Bravence (regulación de IA en Argentina) y Urgente24 (16 de julio de 2026).",
       },
       {
         tipo: "parrafo",
