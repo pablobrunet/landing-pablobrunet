@@ -7,6 +7,7 @@
    ===================================================================== */
 import { empresasMeta, empresas } from "../data/empresas";
 import { sinMarcas } from "../lib/texto";
+import { medirLogo } from "../lib/logos";
 
 /* color: logos con su color original, sin el gris por defecto.
    continuo: la tira nunca se frena ni responde al mouse (ni hover, ni clic, ni arrastre). */
@@ -16,7 +17,10 @@ interface Props {
 }
 const { color = false, continuo = false } = Astro.props;
 
-const secuencia = [...empresas, ...empresas];
+const medidas = await Promise.all(
+  empresas.map(async (e) => ({ ...e, medida: e.img ? await medirLogo(e.img, e.anchoMax) : undefined })),
+);
+const secuencia = [...medidas, ...medidas];
 ---
 
 {
@@ -34,8 +38,37 @@ const secuencia = [...empresas, ...empresas];
       {
         secuencia.map((e, i) => (
           <li class="emp__item" aria-hidden={i >= empresas.length ? "true" : undefined}>
-            {e.img ? (
-              <img src={e.img} alt={e.nombre} title={e.nombre} loading="lazy" decoding="async" />
+            {e.url && !continuo ? (
+              <a
+                class="emp__enlace"
+                href={e.url}
+                target="_blank"
+                rel="noopener noreferrer"
+                aria-label={`${e.nombre} (se abre en una pestaña nueva)`}
+                tabindex={i >= empresas.length ? -1 : undefined}
+              >
+                {e.img ? (
+                  <img
+                    src={e.img}
+                    alt={e.nombre}
+                    title={e.nombre}
+                    style={`--ancho: ${e.medida?.ancho}px; --alto: ${e.medida?.alto}px`}
+                    loading="lazy"
+                    decoding="async"
+                  />
+                ) : (
+                  <span class="emp__nombre">{e.nombre}</span>
+                )}
+              </a>
+            ) : e.img ? (
+              <img
+                src={e.img}
+                alt={e.nombre}
+                title={e.nombre}
+                style={`--ancho: ${e.medida?.ancho}px; --alto: ${e.medida?.alto}px`}
+                loading="lazy"
+                decoding="async"
+              />
             ) : (
               <span class="emp__nombre">{e.nombre}</span>
             )}
@@ -104,18 +137,29 @@ const secuencia = [...empresas, ...empresas];
   }
   /* Gris por defecto, color al pasar el mouse: unifica logos de estilos
      muy distintos y evita que la franja se vuelva un arcoíris.
-     Alto fijo (no max-height): varios SVG traen solo viewBox, sin tamaño
-     propio, y con max-height colapsan a 0 de ancho. */
+     Ancho y alto de cada logo vienen de lib/logos.ts. Van fijos (no max-*):
+     varios SVG traen solo viewBox, sin tamaño propio, y colapsarían. */
+  .emp__enlace {
+    display: grid;
+    place-items: center;
+    cursor: pointer;
+  }
+  .emp__enlace:focus-visible {
+    outline: 2px solid var(--azul-pizarra);
+    outline-offset: 6px;
+    border-radius: 4px;
+  }
   .emp__item img {
-    height: 52px;
-    max-width: 240px;
-    width: auto;
+    width: var(--ancho);
+    height: var(--alto);
+    max-width: none;
     object-fit: contain;
     filter: grayscale(1);
     opacity: 0.7;
     transition: filter var(--transition), opacity var(--transition);
   }
-  .emp__item:hover img {
+  .emp__item:hover img,
+  .emp__enlace:focus-visible img {
     filter: grayscale(0);
     opacity: 1;
   }
@@ -143,8 +187,8 @@ const secuencia = [...empresas, ...empresas];
       height: 60px;
     }
     .emp__item img {
-      height: 40px;
-      max-width: 180px;
+      width: calc(var(--ancho) * 0.77);
+      height: calc(var(--alto) * 0.77);
     }
   }
 

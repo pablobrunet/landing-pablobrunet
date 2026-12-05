@@ -19,6 +19,7 @@
    ===================================================================== */
 import EjeIcon from "./EjeIcon.astro";
 import { ejecutivos } from "../../data/ejecutivos";
+import { medirLogo } from "../../lib/logos";
 
 interface Props {
   datos: {
@@ -47,7 +48,7 @@ interface Props {
     logos: {
       eyebrow: string;
       titulo: string;
-      items: readonly { nombre: string; img?: string }[];
+      items: readonly { nombre: string; img?: string; anchoMax?: number; url?: string }[];
     };
     galeria: { eyebrow: string; titulo: string; fotos: readonly { src: string; pie: string }[] };
     temas: { eyebrow: string; titulo: string; items: readonly string[] };
@@ -66,7 +67,10 @@ const { hero, cifras, perfil, logos, galeria, temas, testimonios, cierre } = Ast
 
 /* La pista se duplica y se desplaza -50%: así el loop no tiene costura
    (mismo mecanismo que components/Empresas.astro). */
-const pista = [...logos.items, ...logos.items];
+const medidos = await Promise.all(
+  logos.items.map(async (l) => ({ ...l, medida: l.img ? await medirLogo(l.img, l.anchoMax) : undefined })),
+);
+const pista = [...medidos, ...medidos];
 ---
 
 <main>
@@ -160,8 +164,35 @@ const pista = [...logos.items, ...logos.items];
         {
           pista.map((l, i) => (
             <li class="ar-logos__item" aria-hidden={i >= logos.items.length ? "true" : undefined}>
-              {l.img ? (
-                <img src={l.img} alt={l.nombre} title={l.nombre} decoding="async" />
+              {l.url ? (
+                <a
+                  class="ar-logos__enlace"
+                  href={l.url}
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  aria-label={`${l.nombre} (se abre en una pestaña nueva)`}
+                  tabindex={i >= logos.items.length ? -1 : undefined}
+                >
+                  {l.img ? (
+                    <img
+                      src={l.img}
+                      alt={l.nombre}
+                      title={l.nombre}
+                      style={`--ancho: ${l.medida?.ancho}px; --alto: ${l.medida?.alto}px`}
+                      decoding="async"
+                    />
+                  ) : (
+                    <span class="ar-logos__texto">{l.nombre}</span>
+                  )}
+                </a>
+              ) : l.img ? (
+                <img
+                  src={l.img}
+                  alt={l.nombre}
+                  title={l.nombre}
+                  style={`--ancho: ${l.medida?.ancho}px; --alto: ${l.medida?.alto}px`}
+                  decoding="async"
+                />
               ) : (
                 <span class="ar-logos__texto">{l.nombre}</span>
               )}
@@ -504,12 +535,22 @@ const pista = [...logos.items, ...logos.items];
     height: 76px;
   }
   /* Gris por defecto y color al pasar el mouse, como en la tira del home. */
-  /* Alto fijo (no max-height): varios SVG traen solo viewBox, sin
-     tamaño propio, y con max-height colapsan a 0 de ancho. */
+  /* Ancho y alto de cada logo vienen de lib/logos.ts. Van fijos (no max-*):
+     varios SVG traen solo viewBox, sin tamaño propio, y colapsarían. */
+  .ar-logos__enlace {
+    display: grid;
+    place-items: center;
+    cursor: pointer;
+  }
+  .ar-logos__enlace:focus-visible {
+    outline: 2px solid var(--e-azul-600);
+    outline-offset: 6px;
+    border-radius: 4px;
+  }
   .ar-logos__item img {
-    height: 52px;
-    max-width: 240px;
-    width: auto;
+    width: var(--ancho);
+    height: var(--alto);
+    max-width: none;
     object-fit: contain;
     filter: grayscale(1);
     opacity: 0.72;
@@ -526,13 +567,21 @@ const pista = [...logos.items, ...logos.items];
     opacity: 0.72;
     transition: color var(--transition), opacity var(--transition);
   }
-  .ar-logos__item:hover .ar-logos__texto {
+  .ar-logos__item:hover .ar-logos__texto,
+  .ar-logos__enlace:focus-visible .ar-logos__texto {
     color: var(--e-azul-600);
     opacity: 1;
   }
-  .ar-logos__item:hover img {
+  .ar-logos__item:hover img,
+  .ar-logos__enlace:focus-visible img {
     filter: grayscale(0);
     opacity: 1;
+  }
+  @media (max-width: 640px) {
+    .ar-logos__item img {
+      width: calc(var(--ancho) * 0.77);
+      height: calc(var(--alto) * 0.77);
+    }
   }
   @media (prefers-reduced-motion: reduce) {
     .ar-logos__pista {

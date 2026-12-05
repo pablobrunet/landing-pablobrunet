@@ -76,7 +76,7 @@ export const pablo = {
   logos: {
     eyebrow: "Organizaciones",
     titulo: "Empresas, cámaras e instituciones donde trabajó.",
-    items: empresas.map(({ nombre, img }) => ({ nombre, img: img || undefined })),
+    items: empresas.map(({ nombre, img, anchoMax, url }) => ({ nombre, img: img || undefined, anchoMax, url })),
   },
 
   /* Galería: la primera foto de cada fila de seis va en grande */
