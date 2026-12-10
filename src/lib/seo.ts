@@ -88,7 +88,7 @@ export function grafoSitio() {
       image: absoluta("/images/hero/retrato-hero.png"),
       jobTitle: "Consultor de inteligencia artificial para PyMEs",
       description:
-        "Pablo Brunet es consultor de inteligencia artificial para PyMEs, con base en Santa Fe, Argentina. Trabaja con PyMEs hace más de 16 años, creó el Método INTEGRA y capacitó a más de 3.000 personas en empresas, cámaras y universidades.",
+        "Pablo Brunet es consultor de inteligencia artificial para PyMEs, con base en Santa Fe, Argentina. Trabaja con PyMEs hace más de 16 años, creó el Método INTEGRA y capacitó a más de 5.000 personas en empresas, cámaras y universidades.",
       address: direccion,
       worksFor: { "@id": ID.innerflow },
       alumniOf: [

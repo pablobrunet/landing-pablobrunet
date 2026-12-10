@@ -1,59 +1,89 @@
 ---
 /* =====================================================================
-   /programa-integra — LANDING DEL PROGRAMA INTEGRA
+   /programa-integra — LANDING EN PAPEL
    ---------------------------------------------------------------------
-   Anexo de pablobrunet.com: comparte navbar, footer, tipografías y
-   componentes con el resto del sitio, pero cambia la paleta a la familia
-   azul del método (styles/integra.css, que se importa solo acá).
+   Landing del Programa INTEGRA: un cuaderno de trabajo del Día 0 al
+   Día 60. Se trabajó como /programa-integra-2 y el 2026-12-10 reemplazó
+   a la versión anterior. Esa URL ya no existe (no redirige).
 
-   Es la versión rediseñada que se trabajó como /programa-integra-2 y
-   reemplazó a la primera (esa URL ahora redirige acá). Sus secciones
-   propias viven en components/integra2/ y su texto en data/integra2.ts;
-   las que se reutilizan de la primera versión siguen en components/integra/.
+   Texto: data/integraPapel.ts.  Estilos: styles/integra-papel.css.
+   Líneas punteadas que unen secciones: lib/trazosPapel.ts.
+   Reutiliza de la landing actual: los 24 logos (data/empresas.ts), el
+   calendario de reservas, la insignia de OpenAI, las cuatro escenas
+   animadas (I2Experiencia en su variante `papel`) y las preguntas
+   frecuentes.
 
-   Orden de las secciones:
-     1 Hero               IntegraHero
-     2 Empresas           logos: la prueba más barata, pegada al hero
-     3 El problema        lo que pasa y lo que cuesta
-     4 Cómo funciona      fichas unidas por una línea de puntos (hielo)
-     5 Comentarios        charlas y capacitaciones, entre el método y la
-                          experiencia (blanco)
-     6 Experiencia        cómo es estar adentro: cuatro escenas animadas
-                          en zigzag + lugar para video (hielo)
-     7 Qué queda          hoy vs. después + la cita del cliente (blanco)
-     8 Quién soy          IntegraAutoridad (oscuro)
-     9 Portal             IntegraPortal con claves propias (hielo); va
-                          acá para que no queden dos secciones oscuras
-                          pegadas (Quién soy + Preguntas)
-    10 Preguntas          IntegraFaq con respuestas propias (fondo claro)
-    11 Autoevaluación     justo antes del calendario
-    12 Cierre             Consultoría Estratégica Gratuita + calendario
+   Recorrido: hero (Día 0) → logos → video → álbum → el problema →
+   hoy y día 60 → cómo es estar adentro → resultados → garantía → testimonios (si hay) → quién → preguntas → cierre con el
+   calendario (Primer paso).
    ===================================================================== */
-import "../../styles/integra.css";
+import "../../styles/integra-papel.css";
 import Base from "../../layouts/Base.astro";
-import Navbar from "../../components/Navbar.astro";
-import Footer from "../../components/Footer.astro";
-import Empresas from "../../components/Empresas.astro";
-import MuroComentarios from "../../components/MuroComentarios.astro";
-import IntegraPortal from "../../components/integra/IntegraPortal.astro";
-import IntegraAutoridad from "../../components/integra/IntegraAutoridad.astro";
-import IntegraFaq from "../../components/integra/IntegraFaq.astro";
-import IntegraHero from "../../components/integra/IntegraHero.astro";
-import I2Problema from "../../components/integra2/I2Problema.astro";
-import I2Programa from "../../components/integra2/I2Programa.astro";
+import { Image } from "astro:assets";
+import fotoHero from "../../assets/hero/integra1.jpg";
+import logoColor from "../../assets/integra/integra-lockup-color.png";
+import logoBlanco from "../../assets/integra/integra-lockup-blanco.png";
 import I2Experiencia from "../../components/integra2/I2Experiencia.astro";
-import I2Resultado from "../../components/integra2/I2Resultado.astro";
-import I2Autoevaluacion from "../../components/integra2/I2Autoevaluacion.astro";
-import I2Cierre from "../../components/integra2/I2Cierre.astro";
+import { integraPapel as d } from "../../data/integraPapel";
 import { integra } from "../../data/integra";
-import { integra2 } from "../../data/integra2";
-import { comentarios, fotosMuro } from "../../data/testimonios";
+import { empresas } from "../../data/empresas";
 import { ID, canonica, migas, preguntas } from "../../lib/seo";
+
+const DEV = import.meta.env.DEV;
+const { calendarioId } = integra.cierre;
+const calendarioSrc = `https://api.leadconnectorhq.com/widget/booking/${calendarioId}`;
+
+/* Dos tiras de logos sin repetir entre ellas: una para cada lado. */
+const mitad = Math.ceil(empresas.length / 2);
+const filasLogos = [empresas.slice(0, mitad), empresas.slice(mitad)];
+
+/* Álbum: soga infinita. Al cargar, las de la mitad izquierda entran
+   desde la izquierda y las de la derecha desde la derecha; las de las
+   puntas viajan más. */
+const nFotos = d.fotos.length;
+const distAlbum = (i: number) => {
+  const x = (i + 0.5) / nFotos - 0.5; // -0,5 … 0,5
+  return `${Math.round(x * 150)}vw`;
+};
+/* Notas del problema: llegan desordenadas y quedan casi alineadas,
+   con una inclinación leve, como papeles pegados en la pared. */
+const desorden = [
+  { dx: -60, dy: 70, r0: -8, r1: -1.4 },
+  { dx: 30, dy: -50, r0: 6, r1: 0.8 },
+  { dx: 60, dy: 60, r0: -5, r1: -0.6 },
+];
+/* Cruces a mano de "Hoy → Día 60": cada renglón tiene la suya, con otro
+   trazo, otro ángulo y otro tamaño. El trazo 1 baja de izquierda a
+   derecha y el 2 de derecha a izquierda (así se dibujan al bajar). */
+const cruces = [
+  { a: "M4 4 C9 8 15 15 20 20", b: "M20 5 C14 10 10 14 4 19", gira: -8, tam: 1.12 },
+  { a: "M3 8 C9 10 15 15 19 21", b: "M17 2 C15 9 11 15 7 21", gira: 14, tam: 1 },
+  { a: "M6 3 C8 10 13 15 22 17", b: "M22 7 C15 8 9 13 2 18", gira: -3, tam: 1.22 },
+  { a: "M5 5 Q14 9 18 20", b: "M19 4 Q11 10 4 19", gira: 12, tam: 0.98 },
+  { a: "M7 4 C8 12 14 17 19 21", b: "M21 8 C13 9 8 13 3 15", gira: -16, tam: 1.08 },
+  { a: "M3 4 Q15 8 19 20", b: "M19 3 Q9 10 6 21", gira: 6, tam: 1.18 },
+  { a: "M4 4 C10 8 13 14 20 20", b: "M20 3 C15 9 10 14 4 21", gira: -9, tam: 1.04 },
+];
+/* Los datos de muestra (`ejemplo`) sólo se ven en local. */
+const cifras = d.resultados.cifras
+  .filter((c) => DEV || !c.ejemplo)
+  .slice(0, 4)
+  .map((c) => ({ ...c, antes: !c.antesProvisorio || DEV ? c.antes : undefined }));
+const giroCifra = [-3, 3, -2, 2, -2.5, 2.5];
+/* Cada cifra queda apenas torcida, como una hoja de cuaderno apoyada. */
+const giroFinal = [-1.1, 0.8, -0.5, 0.9, -0.8, 0.6];
+/* Partir "+70 h" en "+", 70 y " h": sólo el número cuenta. */
+const partirValor = (v: string) => v.match(/^(\D*)(\d+)(.*)$/);
+const flecha = `<svg aria-hidden="true" viewBox="0 0 24 24" width="19" height="19" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14M13 6l6 6-6 6"/></svg>`;
+const tilde = `<svg aria-hidden="true" viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2.8" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12.5l4.2 4.2L19 7"/></svg>`;
 ---
 
 <Base
-  title={integra2.seo.title}
-  description={integra2.seo.description}
+  title={d.seo.title}
+  description={d.seo.description}
+  noindex={d.borrador}
+  fuentesGoogle={false}
+  icono="/images/integra/favicon.png"
   esquema={[
     {
       "@type": "Service",
@@ -61,141 +91,1006 @@ import { ID, canonica, migas, preguntas } from "../../lib/seo";
       name: "Programa INTEGRA — Método INTEGRA de Pablo Brunet",
       alternateName: ["Programa INTEGRA", "Método INTEGRA"],
       serviceType: "Programa de integración de inteligencia artificial para PyMEs",
-      description: integra2.seo.definicion,
+      description: d.seo.description,
       url: canonica("/programa-integra"),
       provider: { "@id": ID.pablo },
       areaServed: { "@type": "Country", name: "Argentina" },
       audience: { "@type": "BusinessAudience", name: "PyMEs" },
-      availableChannel: {
-        "@type": "ServiceChannel",
-        name: "Remoto, por videollamada",
-        serviceUrl: canonica("/programa-integra"),
-      },
     },
-    preguntas(integra2.faq),
+    preguntas(d.preguntas.items),
     migas([{ nombre: "Programa INTEGRA", ruta: "/programa-integra" }]),
   ]}
   waMensaje={integra.whatsapp.mensaje}
   waEtiqueta={integra.whatsapp.etiqueta}
 >
-  <Navbar />
-  <main>
-    <IntegraHero />
-    <Empresas color continuo />
-    <I2Problema />
-    <I2Programa />
-    <MuroComentarios
-      tema="integra"
-      fondo="blanco"
-      eyebrow={integra2.muro.eyebrow}
-      titulo={integra2.muro.titulo}
-      tituloResalte={integra2.muro.tituloResalte}
-      subtitulo={integra2.muro.subtitulo}
-      comentarios={comentarios}
-      fotos={fotosMuro}
-    />
-    <I2Experiencia />
-    <I2Resultado />
-    <IntegraAutoridad />
-    <IntegraPortal claves={[...integra2.portalClaves]} />
-    <IntegraFaq items={[...integra2.faq]} fondoClaro />
-    <I2Autoevaluacion />
-    <I2Cierre />
-  </main>
-  <Footer />
+  <link slot="head" rel="preload" href="/fonts/dm-sans/dm-sans-latin.woff2" as="font" type="font/woff2" crossorigin />
+
+  <div class="ip" data-ip>
+    <!-- Filtro de los logos: los pasa a ultramar (lo oscuro queda, lo blanco se vuelve transparente). -->
+    <svg width="0" height="0" aria-hidden="true" focusable="false" style="position:absolute">
+      <filter id="ip-tinta-ultramar" color-interpolation-filters="sRGB">
+        <feColorMatrix
+          type="matrix"
+          values="0 0 0 0 0.078  0 0 0 0 0.141  0 0 0 0 0.361  -0.2126 -0.7152 -0.0722 1 0"></feColorMatrix>
+      </filter>
+    </svg>
+
+    <!-- ============================ NAV ============================ -->
+    <header class="ip-nav">
+      <div class="ip-wrap ip-nav__in">
+        <div class="ip-nav__marcas">
+          <a class="ip-nav__marca" href="#top" aria-label="Programa INTEGRA, volver arriba">
+            <Image src={logoColor} alt="Programa INTEGRA" widths={[132, 264]} sizes="132px" formats={["webp"]} loading="eager" />
+          </a>
+          <a class="ip-nav__firma" href={d.autor.href} aria-label={`${d.autor.antes} ${d.autor.nombre}: ir a la página principal`}>
+            <span>{d.autor.antes} <strong>{d.autor.nombre}</strong></span>
+          </a>
+        </div>
+        <nav class="ip-nav__links" aria-label="Secciones">
+          {d.nav.map((n) => <a href={n.href}>{n.texto}</a>)}
+        </nav>
+        <a class="ip-cta ip-cta--chico" href="#agendar" data-cta="nav">{d.ctaCorto}</a>
+      </div>
+    </header>
+
+    <main>
+      <!-- ============================ 1 · HERO (Día 0) ============================ -->
+      <section class="ip-sec ip-hero ip-cuad cuad--radial" data-ip-hero>
+        <div class="ip-wrap ip-hero__in">
+          <div class="ip-hero__txt">
+            <p class="ip-kick ip-hero__kick">{d.hero.kicker}</p>
+            <h1 class="ip-h1">
+              {d.hero.h1Antes}{" "}
+              <span class="ip-resalte">{d.hero.h1Resalte}</span>{" "}
+              {d.hero.h1Medio} <span class="ip-azul">{d.hero.h1Azul}</span>
+            </h1>
+            <p class="ip-grande">{d.hero.bajada}</p>
+            <div class="ip-insignia ip-insignia--suelta">
+              <img src={d.insignia.img} width={d.insignia.ancho} height={d.insignia.alto} alt="OpenAI Select Partner" />
+              {d.insignia.texto}
+            </div>
+            <div class="ip-hero__acciones">
+              <a class="ip-cta" href="#agendar" data-cta="hero">{d.cta} <Fragment set:html={flecha} /></a>
+              <a class="ip-lnk" href="#vsl"><span>{d.hero.secundario}</span></a>
+            </div>
+          </div>
+
+          <div class="ip-hero__art" data-ip-paralaje>
+            <div class="ip-hero__hoja" aria-hidden="true"></div>
+            <figure class="ip-frame ip-hero__foto">
+              <div class="ip-frame__foto">
+                {/* Curso real en la UISF (la misma foto de fondo de la landing
+                    actual). Astro la comprime: el original pesa 3,3 MB. */}
+                <Image
+                  src={fotoHero}
+                  alt={d.hero.foto.alt}
+                  width={1600}
+                  widths={[600, 900, 1200, 1600]}
+                  sizes="(max-width: 1000px) 92vw, 56vw"
+                  formats={["webp"]}
+                  quality={72}
+                  loading="eager"
+                  fetchpriority="high"
+                />
+              </div>
+            </figure>
+            <span class="ip-adh ip-hero__cinta-adh" aria-hidden="true"></span>
+          </div>
+        </div>
+      </section>
+
+      <!-- ============================ 2 · LOGOS ============================ -->
+      <section class="ip-sec ip-logos" aria-labelledby="ip-logos-t">
+        <div class="ip-wrap">
+          <h2 class="ip-kick" id="ip-logos-t">{d.logos.kicker}</h2>
+        </div>
+        <div class="ip-mq" tabindex="0" role="region" aria-label="Logos de empresas e instituciones">
+          {
+            filasLogos.map((fila, f) => (
+              <div class:list={["ip-mq__fila", { "ip-mq__fila--b": f === 1 }]}>
+                <ul class="ip-mq__pista">
+                  {[...fila, ...fila].map((e, i) => (
+                    <li class="ip-mq__item" aria-hidden={i >= fila.length ? "true" : undefined}>
+                      <img
+                        src={e.img}
+                        alt={i >= fila.length ? "" : e.nombre}
+                        title={e.nombre}
+                        loading="lazy"
+                        decoding="async"
+                      />
+                    </li>
+                  ))}
+                </ul>
+              </div>
+            ))
+          }
+        </div>
+      </section>
+
+      <!-- ============================ 3 · VSL ============================ -->
+      <section class="ip-sec ip-vsl ip-cuad cuad--izq" id="vsl">
+        <div class="ip-wrap ip-vsl__in">
+          <h2 class="ip-h2 ip-vsl__titulo">{d.vsl.titulo}</h2>
+          <div class="ip-vsl__marco" data-ip-vsl data-embed={d.vsl.embed ?? ""}>
+            <div class="ip-vsl__fondo" aria-hidden="true"></div>
+            <div class="ip-vsl__pantalla" data-ip-pantalla>
+              {
+                DEV && !d.vsl.embed && (
+                  <p class="ip-pend ip-pend--oscuro ip-vsl__pend">Pendiente: URL del video</p>
+                )
+              }
+              <button class="ip-sonido" type="button" data-ip-sonido hidden aria-label="Activar el sonido y ver el video desde el principio">
+                <span class="ip-sonido__t" data-ip-s1>Tu video ya empezó</span>
+                <svg data-ip-ico-sonido aria-hidden="true" viewBox="0 0 24 24" width="56" height="56" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="M11 5 6 9H3v6h3l5 4V5Z" fill="currentColor"></path><path d="m16 9 5 6M21 9l-5 6"></path></svg>
+                <svg data-ip-ico-play style="display:none" aria-hidden="true" viewBox="0 0 24 24" width="56" height="56" fill="currentColor"><path d="M8 5.5v13a1 1 0 0 0 1.5.86l11-6.5a1 1 0 0 0 0-1.72l-11-6.5A1 1 0 0 0 8 5.5Z"></path></svg>
+                <span class="ip-sonido__t" data-ip-s2>Tocá para escuchar</span>
+              </button>
+              <button class="ip-vsl__cerrar" type="button" aria-label="Cerrar el video" data-ip-vsl-cerrar>
+                <svg aria-hidden="true" viewBox="0 0 24 24" width="16" height="16"><path d="M6 6l12 12M18 6 6 18" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" fill="none"></path></svg>
+              </button>
+            </div>
+          </div>
+          <div class="ip-vsl__accion">
+            <a class="ip-cta" href="#agendar" data-cta="vsl" data-ip-vsl-cta>{d.cta} <Fragment set:html={flecha} /></a>
+            <p class="ip-vsl__nota" data-ip-vsl-nota hidden>Se desbloquea al ver el video</p>
+          </div>
+        </div>
+      </section>
+
+      <!-- ============================ 4 · ÁLBUM ============================ -->
+      <section class="ip-sec ip-album" aria-label="Fotos de trabajo con empresas" data-ip-album>
+        <div class="ip-album__in">
+          <svg class="ip-album__hilo" aria-hidden="true" focusable="false" viewBox="0 0 1000 40" preserveAspectRatio="none">
+            <path vector-effect="non-scaling-stroke" d="M0 10 C250 30 750 30 1000 10"></path>
+          </svg>
+          <ul class="ip-album__fotos" data-ip-pista>
+            {
+              d.fotos.map((f, i) => (
+                <li
+                  class="ip-album__item"
+                  style={`--r:${f.r}deg;--y:${f.y}px;--dist-d:${distAlbum(i)};--dist-m:${i % 2 ? "60vw" : "-60vw"}`}
+                >
+                  <span class="ip-broche" aria-hidden="true" />
+                  <figure class="ip-frame">
+                    <div class="ip-frame__foto">
+                      <img src={f.src} alt={f.alt} loading="lazy" decoding="async" width="600" height="600" />
+                    </div>
+                    <figcaption class="ip-cap">{f.lugar}</figcaption>
+                  </figure>
+                </li>
+              ))
+            }
+          </ul>
+          <button class="ip-album__flecha ip-album__flecha--izq" type="button" data-ip-album-mover="-1" aria-label="Ver la foto anterior">
+            <svg viewBox="0 0 24 24" width="22" height="22" aria-hidden="true" focusable="false"><path d="M15 5l-7 7 7 7" /></svg>
+          </button>
+          <button class="ip-album__flecha ip-album__flecha--der" type="button" data-ip-album-mover="1" aria-label="Ver la foto siguiente">
+            <svg viewBox="0 0 24 24" width="22" height="22" aria-hidden="true" focusable="false"><path d="M9 5l7 7-7 7" /></svg>
+          </button>
+        </div>      </section>
+
+      <!-- ============================ 5 · EL PROBLEMA ============================ -->
+      <section class="ip-sec ip-problema ip-cuad cuad--arriba">
+        <div class="ip-wrap">
+          <div class="ip-cab">
+            <p class="ip-kick">{d.problema.kicker}</p>
+            <h2 class="ip-h2">
+              {d.problema.tituloAntes} <span class="ip-resalte">{d.problema.tituloResalte}</span>
+            </h2>
+            <p class="ip-grande ip-problema__bajada">{d.problema.bajada}</p>
+          </div>
+          <div class="ip-tarjetas">
+            {
+              d.problema.tarjetas.map((t, i) => (
+                <article
+                  class="ip-tarjeta ip-hoja so"
+                  style={`--dx:${desorden[i].dx}px;--dy:${desorden[i].dy}px;--r0:${desorden[i].r0}deg;--r1:${desorden[i].r1}deg`}
+                >
+                  <span class="ip-hoja__atras" aria-hidden="true" />
+                  <span class="ip-hoja__cara" aria-hidden="true" />
+                  <span class="ip-adh ip-tarjeta__adh" aria-hidden="true" />
+                  <p class="ip-tarjeta__n" aria-hidden="true">{t.n}</p>
+                  <p class="ip-tarjeta__dice">{t.dice}</p>
+                  <h3>{t.titulo}</h3>
+                  <p class="ip-tarjeta__txt">{t.texto}</p>
+                </article>
+              ))
+            }
+          </div>
+        </div>
+      </section>
+
+      <!-- ============================ 6 · HOY → DÍA 60 ============================ -->
+      <section class="ip-sec ip-cambio ip-cuad cuad--centro">
+        <div class="ip-wrap">
+          <div class="ip-cab">
+            <p class="ip-kick">{d.cambio.kicker}</p>
+            <h2 class="ip-h2">
+              {d.cambio.titulo} <span class="ip-resalte">{d.cambio.tituloResalte}</span>
+            </h2>
+            <p class="ip-grande">{d.cambio.subtitulo}</p>
+          </div>
+
+          <!-- Una hoja de cuaderno: margen, renglones, lo de hoy tachado y,
+               al lado, lo que queda al día 60 con su tilde. -->
+          <div class="ip-cuaderno ip-hoja rv" style="--r0:-2deg;--r1:-0.4deg">
+            <span class="ip-hoja__atras" aria-hidden="true"></span>
+            <span class="ip-hoja__cara" aria-hidden="true"></span>
+            <span class="ip-adh ip-cuaderno__adh" aria-hidden="true"></span>
+            <span class="ip-cuaderno__agujeros" aria-hidden="true"><i></i><i></i><i></i></span>
+
+            <p class="ip-cuaderno__cab" aria-hidden="true">
+              <span>{d.cambio.etiquetaAntes}</span>
+              <span>{d.cambio.etiquetaDespues}</span>
+            </p>
+            <ol class="ip-cuaderno__renglones">
+              {
+                d.cambio.renglones.map((r, i) => (
+                  <li class="ip-cuaderno__renglon" data-anim>
+                    <span class="ip-cuaderno__n" aria-hidden="true">{i + 1}</span>
+                    <p class="ip-cuaderno__hoy">
+                      <span class="sr-only">{d.cambio.etiquetaAntes}: </span>
+                      <svg
+                        class="ip-cuaderno__cruz"
+                        style={`--gira:${cruces[i % cruces.length].gira}deg;--tam:${cruces[i % cruces.length].tam}`}
+                        aria-hidden="true"
+                        focusable="false"
+                        viewBox="0 0 24 24"
+                      >
+                        <path class="ip-cuaderno__trazo1" d={cruces[i % cruces.length].a} />
+                        <path class="ip-cuaderno__trazo2" d={cruces[i % cruces.length].b} />
+                      </svg>
+                      <span class="ip-cuaderno__txt">{r.hoy}</span>
+                    </p>
+                    <svg class="ip-cuaderno__flecha" aria-hidden="true" focusable="false" viewBox="0 0 40 20">
+                      <path d="M3 11 C14 6 24 14 34 9" />
+                      <path d="M28 4 L35 9 L29 15" />
+                    </svg>
+                    <p class="ip-cuaderno__d60">
+                      <span class="sr-only">{d.cambio.etiquetaDespues}: </span>
+                      <span class="ip-cuaderno__tilde" aria-hidden="true" set:html={tilde} />
+                      <span>{r.dia60}</span>
+                    </p>
+                  </li>
+                ))
+              }
+            </ol>
+            <p class="ip-cuaderno__pie">{d.cambio.pie}</p>
+          </div>
+        </div>
+      </section>
+
+      <!-- ===================== 6b · CÓMO ES ESTAR ADENTRO (escenas animadas) ===================== -->
+      <section class="ip-sec ip-exp ip-cuad cuad--der">
+        <div class="ip-wrap">
+          <header class="ip-cab ip-exp__cab">
+            <p class="ip-kick">{d.experiencia.eyebrow}</p>
+            <h2 class="ip-h2">{d.experiencia.titulo} {d.experiencia.tituloResalte}</h2>
+            <p class="ip-grande">{d.experiencia.subtitulo}</p>
+          </header>
+          <I2Experiencia papel momentos={d.experiencia.momentos} />
+        </div>
+      </section>
+
+      <!-- ============================ 7 · RESULTADOS ============================ -->
+      <section class="ip-sec ip-res ip-oscuro" id="resultados">
+        <div class="ip-banda__fondo" aria-hidden="true"></div>
+        <div class="ip-wrap">
+          <p class="ip-kick">{d.resultados.kicker}</p>
+          <h2 class="ip-h2 ip-res__titulo">{d.resultados.titulo}</h2>
+          <div class="ip-cifras" style={`--n:${cifras.length}`}>
+            {
+              cifras.map((c, i) => {
+                const m = partirValor(c.valor);
+                return (
+                  <div class="ip-cifra rv" style={`--r0:${giroCifra[i % 6]}deg;--r1:${giroFinal[i % 6]}deg`}>
+                    <div class="ip-cifra__sello">
+                      <span class="ip-cifra__logo">
+                        {c.logo ? (
+                          <img src={c.logo} alt={c.empresa} loading="lazy" decoding="async" />
+                        ) : (
+                          <span class="ip-cifra__logo-txt">{c.empresa}</span>
+                        )}
+                      </span>
+                      <span class="ip-cifra__rubro">
+                        <span class="ip-cifra__et">{c.etiqueta}</span>
+                        <span class="ip-cifra__det">{c.detalle}</span>
+                      </span>
+                    </div>
+                    <p class="ip-cifra__valor">
+                      <span class="sr-only">{c.antes ? `Antes: ${c.antes}. Ahora: ` : ""}{c.valor}</span>
+                      {c.antes && <s class="ip-cifra__antes" aria-hidden="true">{c.antes}</s>}
+                      {/* En una sola línea: un salto acá agrega espacios al lado del número. */}
+                      {m ? (
+                        <span aria-hidden="true">{m[1]}<span class="ip-cifra__num" data-ip-cuenta={m[2]}>{m[2]}</span>{m[3]}</span>
+                      ) : (
+                        <span aria-hidden="true">{c.valor}</span>
+                      )}
+                    </p>
+                    <p class="ip-cifra__txt">{c.texto}</p>
+                  </div>
+                );
+              })
+            }
+          </div>
+        </div>
+      </section>
+
+      <!-- ============================ 8 · GARANTÍA ============================ -->
+      <section class="ip-sec ip-gar ip-cuad cuad--radial" id="garantia">
+        <div class="ip-wrap">
+          <div class="ip-certificado">
+            <span class="ip-adh" aria-hidden="true"></span>
+            <div class="ip-sello" aria-hidden="true">
+              <svg viewBox="0 0 200 200">
+                <defs><path id="ip-sello-camino" d="M100 100 m-80 0 a80 80 0 1 1 160 0 a80 80 0 1 1 -160 0"></path></defs>
+                <text><textPath href="#ip-sello-camino">{d.garantia.sello}</textPath></text>
+              </svg>
+              <span class="ip-sello__centro">
+                <span class="ip-sello__num">{d.garantia.selloNumero}</span>
+                <span class="ip-sello__pie">{d.garantia.selloPie}</span>
+              </span>
+            </div>
+            <div>
+              <h2 class="ip-kick">{d.garantia.kicker}</h2>
+              <p class="ip-gar__frase">
+                {d.garantia.textoAntes} <span class="ip-azul">{d.garantia.textoAzul}</span>
+              </p>
+              <p class="ip-gar__detalle">{d.garantia.detalle}</p>
+              <p class="ip-gar__condiciones">{d.garantia.condiciones}</p>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- ============================ 10 · TESTIMONIOS (sólo si hay videos) ============================ -->
+      {
+        d.testimonios.items.length > 0 && (
+          <section class="ip-sec ip-test">
+            <div class="ip-banda__fondo" aria-hidden="true" />
+            <div class="ip-wrap">
+              <div class="ip-cab">
+                <p class="ip-kick">{d.testimonios.kicker}</p>
+                <h2 class="ip-h2">{d.testimonios.titulo}</h2>
+              </div>
+              <ul class="ip-test__fila">
+                {d.testimonios.items.map((t) => (
+                  <li class="rv">
+                    <div class="ip-test__video">
+                      <iframe
+                        src={t.video}
+                        title={`Testimonio de ${t.nombre}, ${t.empresa}`}
+                        loading="lazy"
+                        allow="autoplay; encrypted-media; picture-in-picture"
+                        allowfullscreen
+                      />
+                    </div>
+                    <p class="ip-test__quien">
+                      {t.nombre}
+                      <span>{t.empresa}</span>
+                    </p>
+                  </li>
+                ))}
+              </ul>
+            </div>
+          </section>
+        )
+      }
+
+      <!-- ============================ 11 · QUIÉN ============================ -->
+      <section class="ip-sec ip-quien ip-cuad cuad--der">
+        <div class="ip-wrap ip-quien__in">
+          <div class="ip-quien__fotos">
+            {
+              d.quien.fotos.map((f, i) => (
+                <figure class="ip-frame so">
+                  {i === 0 && <span class="ip-adh" aria-hidden="true" />}
+                  <div class="ip-frame__foto">
+                    <img
+                      src={f.src}
+                      width={f.ancho}
+                      height={f.alto}
+                      alt={f.alt}
+                      loading="lazy"
+                      decoding="async"
+                      style={`object-position:${f.foco}`}
+                    />
+                  </div>
+                </figure>
+              ))
+            }
+          </div>
+          <div class="ip-quien__texto">
+            <p class="ip-kick">{d.quien.kicker}</p>
+            <h2 class="ip-quien__nombre">{d.quien.nombre}</h2>
+            <div class="ip-quien__cuerpo">
+              {d.quien.cuerpo.map((p) => <p>{p}</p>)}
+            </div>
+            <div class="ip-insignia">
+              <img src={d.insignia.img} width={d.insignia.ancho} height={d.insignia.alto} alt="OpenAI Select Partner" loading="lazy" />
+              {d.insignia.texto}
+            </div>
+            <ul class="ip-quien__ind">
+              {d.quien.indicadores.map((i) => (
+                <li>
+                  <span class="ip-quien__ind-valor" data-cuenta>{i.valor}</span>
+                  <span class="ip-quien__ind-texto">{i.texto}</span>
+                </li>
+              ))}
+            </ul>
+          </div>
+        </div>
+      </section>
+
+      <!-- ============================ 12 · PREGUNTAS ============================ -->
+      <section class="ip-sec ip-faq ip-cuad cuad--abajo" id="preguntas">
+        <div class="ip-wrap ip-faq__in">
+          <div class="ip-faq__cab">
+            <h2 class="ip-h2">{d.preguntas.titulo}</h2>
+          </div>
+          <div class="ip-faq__lista">
+            {
+              d.preguntas.items.map((p) => (
+                <details data-ip-faq data-suave>
+                  <summary>
+                    <span>{p.q}</span>
+                    <span class="ip-faq__mas" aria-hidden="true">+</span>
+                  </summary>
+                  <div class="ip-faq__resp">
+                    {p.a.split("\n\n").map((parrafo) => <p>{parrafo}</p>)}
+                  </div>
+                </details>
+              ))
+            }
+          </div>
+        </div>
+      </section>
+
+      <!-- ============================ 13 · CIERRE (Primer paso) ============================ -->
+      <section class="ip-sec ip-cierre ip-oscuro" id="agendar">
+        <div class="ip-banda__fondo" aria-hidden="true"></div>
+        <div class="ip-wrap">
+          <div class="ip-cierre__cab">
+            <p class="ip-kick ip-cierre__et">{d.cierre.etiqueta}</p>
+            <h2 class="ip-h2">{d.cierre.titulo}</h2>
+            <p class="ip-grande ip-cierre__texto">{d.cierre.texto}</p>
+            <ul class="ip-cierre__refuerzos">
+              {d.cierre.refuerzos.map((r) => (
+                <li>
+                  <Fragment set:html={tilde} />
+                  {r}
+                </li>
+              ))}
+            </ul>
+            <p class="ip-cierre__cupos">{d.cierre.cupos}</p>
+          </div>
+
+          <div class="ip-cal" id="calendario" data-ip-agenda>
+            <span class="ip-adh ip-adh--1" aria-hidden="true"></span>
+            <span class="ip-adh ip-adh--2" aria-hidden="true"></span>
+            <div class="ip-cal__papel">
+              <div class="ip-cal__cargando" data-cargando>
+                <span class="ip-cal__spinner" aria-hidden="true"></span>
+                Cargando el calendario…
+              </div>
+              <iframe
+                data-src={calendarioSrc}
+                id={`${calendarioId}_ip`}
+                title="Calendario de la Consultoría Estratégica Gratuita — Programa INTEGRA"
+                scrolling="no"
+                hidden></iframe>
+            </div>
+            <noscript>
+              <p>
+                Para reservar necesitás JavaScript activado, o escribinos a
+                <a href={`mailto:${d.cierre.email}`}>{d.cierre.email}</a>.
+              </p>
+            </noscript>
+          </div>
+
+          <footer class="ip-pie">
+            <Image class="ip-pie__logo" src={logoBlanco} alt="Programa INTEGRA" widths={[120, 240]} sizes="120px" formats={["webp"]} />
+            <span><a class="ip-pie__autor" href={d.autor.href}>{d.autor.nombre}</a> · {d.cierre.pie}</span>
+            <a href={`mailto:${d.cierre.email}`}>{d.cierre.email}</a>
+            <nav class="ip-pie__legal" aria-label="Legales">
+              {d.cierre.legales.map((l) => <a href={l.href}>{l.texto}</a>)}
+            </nav>
+          </footer>
+        </div>
+      </section>
+    </main>
+  </div>
 </Base>
 
-<style is:global>
-  /* El botón de WhatsApp se aparta cuando el calendario está en pantalla. */
-  .wa {
-    transition: transform var(--transition), box-shadow var(--transition),
-      opacity var(--transition);
-  }
-  body.integra-calendario-visible .wa {
-    opacity: 0;
-    transform: translateY(120%);
-    pointer-events: none;
-  }
-
-  /* Botón primario de esta landing (sólo acá: integra.css lo comparten las
-     cotizaciones). Azul intenso con un degradé apenas perceptible y un
-     halo corto, en lugar del degradé diagonal y el brillo grande que trae
-     integra.css por defecto. `border-box` estira el degradé bajo el borde
-     transparente: sin eso asoman filetes de otro tono en las curvas. */
-  body .btn.btn--primary {
-    background: linear-gradient(180deg, #2b66f4 0%, #1e5cf2 100%) border-box;
-    border-color: transparent;
-    box-shadow: 0 6px 16px rgba(30, 92, 242, 0.22);
-  }
-  body .btn.btn--primary:hover {
-    background: linear-gradient(180deg, #1f55db 0%, #1747c2 100%) border-box;
-  }
-
-  /* Etiqueta sobre los títulos: sólo el texto en mayúsculas, sin la
-     píldora que trae integra.css. Se pisa acá para no tocar las cotizaciones,
-     que también usan integra.css. */
-  body .i-eyebrow,
-  body .emp__head .eyebrow {
-    display: block;
-    padding: 0;
-    border: 0;
-    border-radius: 0;
-    background: none;
-    font-size: 0.75rem;
-    font-weight: 600;
-    letter-spacing: 0.14em;
-    line-height: 1.2;
-    text-transform: uppercase;
-    color: var(--verde-resalte);
-    margin-bottom: 1rem;
-  }
-  body .emp__head .eyebrow::before {
-    content: none;
-  }
-  body .i-oscuro .i-eyebrow {
-    color: var(--i-neblina);
-    background: none;
-    border: 0;
-  }
-</style>
-
 <script>
-  function initLandingIntegra2() {
-    const calendario = document.querySelector("[data-agenda-integra2]");
-    if (!calendario) return;
+  /* =====================================================================
+     Interacción de la landing en papel. Todo es opcional: sin JS la
+     página se ve completa (tarjetas en su lugar).
+     ===================================================================== */
+  import { trazarAnotaciones } from "../../lib/trazosPapel";
+  import { iniciarAcordeonSuave } from "../../scripts/acordeonSuave";
 
-    /* ---- Aparición al hacer scroll ---- */
+  /* Eventos de medición. El sitio todavía no tiene herramienta de
+     analítica: se mandan a `dataLayer` (si algún día se suma Google Tag
+     Manager, ya llegan) y como evento `ip:medir` del documento. */
+  function medir(evento: string, datos: Record<string, unknown> = {}) {
+    const w = window as unknown as { dataLayer?: unknown[] };
+    w.dataLayer = w.dataLayer || [];
+    w.dataLayer.push({ event: evento, ...datos });
+    document.dispatchEvent(new CustomEvent("ip:medir", { detail: { evento, ...datos } }));
+    if (import.meta.env.DEV) console.debug("[medir]", evento, datos);
+  }
+
+  const SCRIPT_CAL = "https://link.msgsndr.com/js/form_embed.js";
+  let limpiar: (() => void) | null = null;
+
+  function initPapel() {
+    const raiz = document.querySelector<HTMLElement>("[data-ip]");
+    if (!raiz || raiz.dataset.listo) return;
+    raiz.dataset.listo = "1";
+    const quitar: (() => void)[] = [];
+
     const reducido = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
-    const bloques = Array.from(document.querySelectorAll<HTMLElement>(".i-reveal"));
-    if (!reducido && "IntersectionObserver" in window) {
-      bloques.forEach((b) => b.classList.add("is-listo"));
+    const conMouse = window.matchMedia("(hover: hover) and (pointer: fine)").matches;
+    const timeline = typeof CSS !== "undefined" && CSS.supports("animation-timeline: view()");
+
+    /* ---- Líneas punteadas que unen una cosa con otra ---- */
+    quitar.push(trazarAnotaciones(raiz, reducido));
+
+    /* ---- Respaldo de las animaciones atadas al scroll ---- */
+    if (!reducido && !timeline) {
+      raiz.classList.add("ip--js-anim");
       const obs = new IntersectionObserver(
-        (entradas) => {
+        (entradas) =>
+          entradas.forEach((e) => {
+            if (e.isIntersecting) {
+              e.target.classList.add("is-in");
+              obs.unobserve(e.target);
+            }
+          }),
+        { rootMargin: "0px 0px -14% 0px", threshold: 0.1 }
+      );
+      raiz.querySelectorAll(".so, .rv, .ip-album__item, [data-anim], .ip-sello").forEach((el) => obs.observe(el));
+    }
+
+    /* ---- Hero: los papeles siguen al cursor ---- */
+    const hero = raiz.querySelector<HTMLElement>("[data-ip-hero]");
+    const arte = raiz.querySelector<HTMLElement>("[data-ip-paralaje]");
+    if (hero && arte && conMouse && !reducido) {
+      hero.addEventListener("mousemove", (e) => {
+        const r = hero.getBoundingClientRect();
+        arte.style.setProperty("--mx", ((e.clientX - r.left) / r.width - 0.5).toFixed(3));
+        arte.style.setProperty("--my", ((e.clientY - r.top) / r.height - 0.5).toFixed(3));
+      });
+      hero.addEventListener("mouseleave", () => {
+        arte.style.setProperty("--mx", "0");
+        arte.style.setProperty("--my", "0");
+      });
+    }
+
+    /* ---- Álbum: soga infinita ----
+       Las flechas corren la soga una foto. Para que nunca se corte,
+       la foto que sale por un lado se pasa al otro extremo de la lista
+       (fuera de la pantalla) y la pista vuelve a su lugar sin animar. */
+    const album = raiz.querySelector<HTMLElement>("[data-ip-album]");
+    const pista = album?.querySelector<HTMLElement>("[data-ip-pista]");
+    if (album && pista) {
+      let ocupado = false;
+      const DUR = reducido ? 0 : 650;
+      const paso = () => {
+        const [a, b] = Array.from(pista.children) as HTMLElement[];
+        return b && a ? b.offsetLeft - a.offsetLeft : 0;
+      };
+      const fijar = (x: number) => {
+        pista.style.transition = "none";
+        pista.style.transform = `translateX(${x}px)`;
+        void pista.offsetWidth; // aplica el cambio antes de animar
+      };
+      const animar = (x: number, listo: () => void) => {
+        if (!DUR) {
+          pista.style.transform = `translateX(${x}px)`;
+          listo();
+          return;
+        }
+        pista.style.transition = `transform ${DUR}ms cubic-bezier(0.3, 0.7, 0.2, 1)`;
+        pista.style.transform = `translateX(${x}px)`;
+        let hecho = false;
+        const fin = () => {
+          if (hecho) return;
+          hecho = true;
+          pista.removeEventListener("transitionend", alTerminar);
+          listo();
+        };
+        const alTerminar = (e: TransitionEvent) => {
+          if (e.target === pista) fin();
+        };
+        pista.addEventListener("transitionend", alTerminar);
+        setTimeout(fin, DUR + 120);
+      };
+      const mover = (dir: number) => {
+        if (ocupado) return;
+        const d = paso();
+        if (!d) return;
+        ocupado = true;
+        if (dir > 0) {
+          animar(-d, () => {
+            pista.appendChild(pista.firstElementChild!);
+            fijar(0);
+            ocupado = false;
+          });
+        } else {
+          pista.prepend(pista.lastElementChild!);
+          fijar(-d);
+          animar(0, () => {
+            ocupado = false;
+          });
+        }
+        medir("album_mover", { dir: dir > 0 ? "siguiente" : "anterior" });
+      };
+      album.querySelectorAll<HTMLButtonElement>("[data-ip-album-mover]").forEach((b) => {
+        b.addEventListener("click", () => mover(Number(b.dataset.ipAlbumMover)));
+      });
+      /* En el celular también se desliza con el dedo. */
+      let x0: number | null = null;
+      pista.addEventListener(
+        "touchstart",
+        (e) => {
+          x0 = e.touches[0].clientX;
+        },
+        { passive: true }
+      );
+      pista.addEventListener(
+        "touchend",
+        (e) => {
+          if (x0 === null) return;
+          const dx = e.changedTouches[0].clientX - x0;
+          x0 = null;
+          if (Math.abs(dx) > 40) mover(dx < 0 ? 1 : -1);
+        },
+        { passive: true }
+      );
+    }
+
+    /* ---- VSL: arranca solo y en silencio (su primer cuadro es la portada).
+       Un cartel pide tocar para escuchar: ese toque lo reinicia con sonido
+       y desbloquea el botón de agendar que está debajo. ---- */
+    const vsl = raiz.querySelector<HTMLElement>("[data-ip-vsl]");
+    const sonido = raiz.querySelector<HTMLButtonElement>("[data-ip-sonido]");
+    if (vsl && sonido) {
+      if (conMouse && !reducido) {
+        vsl.addEventListener("mousemove", (e) => {
+          const r = vsl.getBoundingClientRect();
+          vsl.style.setProperty("--ax", ((e.clientX - r.left) / r.width - 0.5).toFixed(3));
+          vsl.style.setProperty("--ay", ((e.clientY - r.top) / r.height - 0.5).toFixed(3));
+        });
+        vsl.addEventListener("mouseleave", () => {
+          vsl.style.setProperty("--ax", "0");
+          vsl.style.setProperty("--ay", "0");
+        });
+      }
+      const embed = vsl.dataset.embed;
+      const pantalla = vsl.querySelector<HTMLElement>("[data-ip-pantalla]");
+      const ctaVsl = raiz.querySelector<HTMLAnchorElement>("[data-ip-vsl-cta]");
+      const notaVsl = raiz.querySelector<HTMLElement>("[data-ip-vsl-nota]");
+      const CLAVE = "ip-vsl-visto";
+      let visto = false;
+      try {
+        visto = localStorage.getItem(CLAVE) === "1";
+      } catch {}
+
+      /* Botón de agendar: bloqueado hasta que se toca el video. */
+      const bloquear = (si: boolean) => {
+        if (!ctaVsl) return;
+        ctaVsl.classList.toggle("is-bloqueado", si);
+        if (si) {
+          ctaVsl.setAttribute("aria-disabled", "true");
+          ctaVsl.tabIndex = -1;
+        } else {
+          ctaVsl.removeAttribute("aria-disabled");
+          ctaVsl.removeAttribute("tabindex");
+        }
+        if (notaVsl) notaVsl.hidden = !si;
+      };
+      if (embed && !visto) bloquear(true);
+      ctaVsl?.addEventListener("click", (e) => {
+        if (ctaVsl.classList.contains("is-bloqueado")) e.preventDefault();
+      });
+
+      let iframe: HTMLIFrameElement | null = null;
+      /* El reproductor no se puede pausar desde afuera. Para dejarlo "en pausa"
+         se anota en qué segundo iba y se lo recarga ahí, sin autoplay: Loom
+         muestra ese cuadro quieto. Al retomar, arranca desde ese segundo. */
+      let base = 0; // segundo desde el que arrancó la reproducción actual
+      let desdeMs = 0; // cuándo arrancó (para calcular el segundo actual)
+      const crearIframe = () => {
+        const f = document.createElement("iframe");
+        f.title = "Video: cómo lo hacemos";
+        f.allow = "autoplay; encrypted-media; picture-in-picture; fullscreen";
+        f.allowFullscreen = true;
+        f.referrerPolicy = "no-referrer";
+        return f;
+      };
+      const montar = (conSonido: boolean, t = 0, auto = true, suave = true) => {
+        if (!embed || !pantalla) return;
+        const url = new URL(embed);
+        if (auto) url.searchParams.set("autoplay", "1");
+        else url.searchParams.delete("autoplay");
+        if (conSonido) url.searchParams.delete("muted");
+        else if (auto) url.searchParams.set("muted", "1");
+        else url.searchParams.delete("muted");
+        if (t > 0) url.searchParams.set("t", String(Math.floor(t)));
+        if (auto) {
+          base = t;
+          desdeMs = Date.now();
+        }
+        if (!iframe) {
+          iframe = crearIframe();
+          pantalla.prepend(iframe);
+          /* Lámina transparente sobre la franja de arriba: tapa el título y
+             el logo de Loom para que no se pueda ir al link original. */
+          const escudo = document.createElement("span");
+          escudo.className = "ip-vsl__escudo";
+          escudo.setAttribute("aria-hidden", "true");
+          pantalla.append(escudo);
+          iframe.src = url.toString();
+        } else {
+          const viejo = iframe;
+          const nuevo = crearIframe();
+          if (suave) {
+            /* Se carga uno nuevo DEBAJO del actual, que sigue a la vista. El
+               aviso "cargó" llega antes de que Loom dibuje el cuadro, así que
+               se espera un poco más antes de sacar el viejo: no hay hueco. */
+            nuevo.addEventListener(
+              "load",
+              () => window.setTimeout(() => viejo.remove(), 1100),
+              { once: true }
+            );
+            viejo.before(nuevo);
+          } else {
+            /* Al cerrar la ventana flotante el video vuelve a su lugar, que
+               está fuera de pantalla: se cambia de una vez (y se corta el
+               audio) mientras carga sin que se vea. */
+            viejo.remove();
+            pantalla.prepend(nuevo);
+          }
+          nuevo.src = url.toString();
+          iframe = nuevo;
+        }
+      };
+      const segundoActual = () => base + (Date.now() - desdeMs) / 1000;
+      const formatoTiempo = (s: number) => {
+        const m = Math.floor(s / 60);
+        const r = Math.floor(s % 60);
+        return `${m}:${String(r).padStart(2, "0")}`;
+      };
+      let pausadoEn = 0;
+
+      if (embed) {
+        /* Se carga apenas entra la persona al sitio (en un momento libre, para
+           no frenar el principio de la página): así, cuando baja, el video ya
+           está listo y no aparece un bloque azul vacío. */
+        sonido.hidden = visto;
+        let montado = false;
+        const montarYa = () => {
+          if (montado) return;
+          montado = true;
+          montar(visto);
+        };
+        if ("requestIdleCallback" in window) {
+          const id = (window as any).requestIdleCallback(montarYa, { timeout: 1500 });
+          quitar.push(() => (window as any).cancelIdleCallback?.(id));
+        } else {
+          const t = window.setTimeout(montarYa, 300);
+          quitar.push(() => clearTimeout(t));
+        }
+      }
+
+      sonido.addEventListener("click", () => {
+        medir("vsl_play");
+        sonido.hidden = true;
+        // Con sonido; si estaba en pausa por la "x", sigue desde donde quedó.
+        montar(true, cerrado ? pausadoEn : 0);
+        bloquear(false);
+        try {
+          localStorage.setItem(CLAVE, "1");
+        } catch {}
+        iframe?.focus();
+      });
+
+      /* ---- Video flotante: al bajar, el mismo video (sin recargarse) pasa
+         a una ventana fija abajo a la derecha, con una "x" para cerrarla. ---- */
+      const marco = vsl;
+      let cerrado = false;
+      const pantallaVsl = vsl.querySelector<HTMLElement>("[data-ip-pantalla]");
+      const flotar = (si: boolean) => {
+        if (marco.classList.contains("is-flotante") === si) return;
+        marco.classList.toggle("is-flotante", si);
+        document.body.classList.toggle("ip-video-flotante", si);
+        /* Capa superior del navegador (popover): arriba de todo. */
+        if (pantallaVsl && "showPopover" in pantallaVsl) {
+          if (si) {
+            pantallaVsl.setAttribute("popover", "manual");
+            (pantallaVsl as any).showPopover();
+          } else {
+            try { (pantallaVsl as any).hidePopover(); } catch {}
+            pantallaVsl.removeAttribute("popover");
+          }
+        }
+      };
+      const cerrar = vsl.querySelector<HTMLElement>("[data-ip-vsl-cerrar]");
+      /* La "x" saca el video flotante y corta la reproducción, pero el video
+         de su lugar original sigue ahí: queda detenido con un botón para
+         volver a verlo. Al reproducirlo de nuevo, vuelve a flotar al bajar. */
+      const s1 = sonido.querySelector<HTMLElement>("[data-ip-s1]");
+      const s2 = sonido.querySelector<HTMLElement>("[data-ip-s2]");
+      const icoSonido = sonido.querySelector<SVGElement>("[data-ip-ico-sonido]");
+      const icoPlay = sonido.querySelector<SVGElement>("[data-ip-ico-play]");
+      const cartelSonido = (replay: boolean, seg = 0) => {
+        if (s1) s1.textContent = replay ? `En pausa · ${formatoTiempo(seg)}` : "Tu video ya empezó";
+        if (s2) s2.textContent = replay ? "Seguir viendo" : "Tocá para escuchar";
+        if (icoSonido) icoSonido.style.display = replay ? "none" : "";
+        if (icoPlay) icoPlay.style.display = replay ? "" : "none";
+        sonido.classList.toggle("ip-sonido--retomar", replay);
+        pantalla?.classList.toggle("is-detenido", replay);
+      };
+      cerrar?.addEventListener("click", () => {
+        cerrado = true;
+        flotar(false);
+        /* Queda en pausa en el segundo donde iba (se ve ese cuadro de fondo). */
+        pausadoEn = iframe ? segundoActual() : 0;
+        if (iframe) montar(false, pausadoEn, false, false);
+        cartelSonido(true, pausadoEn);
+        sonido.hidden = false;
+        medir("vsl_cerrar");
+      });
+      sonido.addEventListener("click", () => {
+        if (!cerrado) return;
+        cerrado = false; // volvió a reproducirlo: puede volver a flotar
+        cartelSonido(false);
+      });
+      /* Con el mouse, el clic sobre la tarjeta "Seguir viendo" atraviesa hasta
+         el botón de play del propio reproductor, que ya está en pausa en ese
+         cuadro: no se recarga nada y no hay parpadeo. El clic dentro del
+         reproductor se detecta porque la ventana pierde el foco. (Con el
+         teclado, el botón de arriba recarga el video como antes.) */
+      window.addEventListener("blur", () => {
+        window.setTimeout(() => {
+          if (!cerrado || !iframe || document.activeElement !== iframe) return;
+          cerrado = false; // volvió a reproducirlo: puede volver a flotar
+          base = pausadoEn;
+          desdeMs = Date.now();
+          sonido.hidden = true;
+          cartelSonido(false);
+          bloquear(false);
+          medir("vsl_play");
+          try {
+            localStorage.setItem(CLAVE, "1");
+          } catch {}
+        }, 0);
+      });
+      if ("IntersectionObserver" in window) {
+        const obsVsl = new IntersectionObserver(
+          ([e]) => {
+            if (cerrado) return;
+            /* Sólo flota cuando se lo dejó atrás por arriba (no antes de llegar). */
+            flotar(!e.isIntersecting && e.boundingClientRect.bottom < 0);
+          },
+          { threshold: 0 }
+        );
+        obsVsl.observe(vsl);
+        quitar.push(() => {
+          obsVsl.disconnect();
+          flotar(false);
+        });
+      }
+    }
+
+    /* ---- Cifras de resultados: cuentan desde 0 hasta el número final ----
+       Arrancan rápido y van frenando hasta quedar en el valor real. El HTML
+       ya trae el número final: sin JS o con "reducir movimiento" se ve
+       quieto, y el lector de pantalla lee siempre el valor completo. */
+    const cuentas = raiz.querySelectorAll<HTMLElement>("[data-ip-cuenta]");
+    if (!reducido && cuentas.length && "IntersectionObserver" in window) {
+      const DURACION = 2200;
+      const frenar = (t: number) => (t === 1 ? 1 : 1 - Math.pow(2, -10 * t)); // rápido al principio, lento al final
+      const contar = (el: HTMLElement) => {
+        const hasta = Number(el.dataset.ipCuenta);
+        const inicio = performance.now();
+        const paso = (ahora: number) => {
+          const t = Math.min(1, (ahora - inicio) / DURACION);
+          el.textContent = String(Math.round(frenar(t) * hasta));
+          if (t < 1) requestAnimationFrame(paso);
+        };
+        requestAnimationFrame(paso);
+      };
+      /* Se fija el ancho del número final antes de bajarlo a 0: así el "%" o
+         la "h" no se corren mientras cuenta. */
+      cuentas.forEach((el) => {
+        el.style.minWidth = `${el.getBoundingClientRect().width}px`;
+        el.textContent = "0";
+      });
+      const obsCuenta = new IntersectionObserver(
+        (entradas) =>
           entradas.forEach((e) => {
             if (!e.isIntersecting) return;
-            (e.target as HTMLElement).classList.add("is-visible");
-            obs.unobserve(e.target);
-          });
-        },
-        { rootMargin: "0px 0px -12% 0px", threshold: 0.05 }
+            obsCuenta.unobserve(e.target);
+            const el = e.target as HTMLElement;
+            /* Un respiro para que la tarjeta termine de subir antes de contar. */
+            setTimeout(() => contar(el), 250);
+          }),
+        { threshold: 0.6 }
       );
-      bloques.forEach((b) => obs.observe(b));
+      cuentas.forEach((el) => obsCuenta.observe(el));
     }
 
-    /* ---- WhatsApp vs. calendario ---- */
-    if ("IntersectionObserver" in window) {
-      const obsWa = new IntersectionObserver(
-        (entradas) => {
-          entradas.forEach((e) => {
-            document.body.classList.toggle("integra-calendario-visible", e.isIntersecting);
+    /* ---- Preguntas: se despliegan y repliegan con suavidad ---- */
+    iniciarAcordeonSuave();
+    raiz.querySelectorAll<HTMLDetailsElement>("[data-ip-faq]").forEach((det) => {
+      det.addEventListener("toggle", () => {
+        /* Mientras se repliega sigue [open]: eso no cuenta como apertura. */
+        if (det.open && !det.classList.contains("is-cerrando"))
+          medir("faq_open", { pregunta: det.querySelector("summary span")?.textContent?.trim() });
+      });
+    });
+
+    /* ---- Botones ---- */
+    raiz.querySelectorAll<HTMLElement>("[data-cta]").forEach((a) => {
+      a.addEventListener("click", () => medir("cta_click", { origen: a.dataset.cta }));
+    });
+
+    /* ---- Calendario: se carga cuando la sección se acerca ---- */
+    const agenda = raiz.querySelector<HTMLElement>("[data-ip-agenda]");
+    const iframe = agenda?.querySelector<HTMLIFrameElement>("iframe");
+    if (agenda && iframe) {
+      const cargando = agenda.querySelector<HTMLElement>("[data-cargando]");
+      const montar = () => {
+        if (!iframe.src) {
+          iframe.src = iframe.dataset.src ?? "";
+          iframe.hidden = false;
+          iframe.addEventListener("load", () => {
+            if (cargando) cargando.hidden = true;
           });
-        },
-        { threshold: 0.15 }
-      );
-      obsWa.observe(calendario);
+        }
+        document.querySelector<HTMLScriptElement>(`script[src="${SCRIPT_CAL}"]`)?.remove();
+        const s = document.createElement("script");
+        s.src = SCRIPT_CAL;
+        document.body.appendChild(s);
+      };
+      if ("IntersectionObserver" in window) {
+        const obsCal = new IntersectionObserver(
+          (entradas) => {
+            if (entradas.some((e) => e.isIntersecting)) {
+              obsCal.disconnect();
+              montar();
+            }
+          },
+          { rootMargin: "600px 0px" }
+        );
+        obsCal.observe(agenda);
+
+        /* El botón de WhatsApp se aparta mientras el calendario está a la vista. */
+        const obsWa = new IntersectionObserver(
+          (entradas) =>
+            entradas.forEach((e) => document.body.classList.toggle("ip-calendario-visible", e.isIntersecting)),
+          { threshold: 0.15 }
+        );
+        obsWa.observe(agenda);
+        quitar.push(() => {
+          obsWa.disconnect();
+          document.body.classList.remove("ip-calendario-visible");
+        });
+      } else {
+        montar();
+      }
     }
+
+    limpiar = () => quitar.forEach((f) => f());
   }
 
-  initLandingIntegra2();
-  document.addEventListener("astro:page-load", initLandingIntegra2);
+  initPapel();
+  document.addEventListener("astro:page-load", initPapel);
+  document.addEventListener("astro:before-swap", () => {
+    limpiar?.();
+    limpiar = null;
+  });
 </script>

@@ -17,6 +17,9 @@ interface Props {
      marco tienen proporciones distintas: "center 25%" sube el encuadre para
      no cortar una cara que está en el tercio superior. */
   pos?: string;
+  /* Muestra la foto completa, pegada arriba, y deja el resto del marco en
+     azul oscuro. Para grupales donde cualquier recorte deja gente afuera. */
+  entera?: boolean;
   class?: string;
 }
 const {
@@ -27,6 +30,7 @@ const {
   rounded = true,
   hover = true,
   pos = "center",
+  entera = false,
   class: className = "",
 } = Astro.props;
 
@@ -40,6 +44,7 @@ const hasImage = src && src.trim() !== "";
       "frame--empty": !hasImage,
       "frame--rounded": rounded,
       "frame--hover": hover && hasImage,
+      "frame--entera": entera && hasImage,
     },
     className,
   ]}
@@ -78,6 +83,13 @@ const hasImage = src && src.trim() !== "";
     height: 100%;
     object-fit: cover;
     object-position: var(--pos, center);
+  }
+  .frame--entera {
+    background: #0b1f2a;
+  }
+  .frame--entera img {
+    object-fit: contain;
+    object-position: center top;
   }
   /* Filete interior de 1px: encuadra la foto sin sumar peso visual y evita
      que las imágenes claras se fundan con el fondo. */

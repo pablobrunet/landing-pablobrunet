@@ -19,7 +19,7 @@ const EXCLUIDAS_DEL_SITEMAP = (ruta) =>
   ['/programa-ejecutivos/agenda-confirmada',
    '/programa-integra/gracias'].includes(ruta) ||
   // URLs viejas que sólo redirigen (ver `redirects` más abajo).
-  ['/integra', '/integra/gracias', '/metodo-integra', '/programa-integra-2',
+  ['/integra', '/integra/gracias', '/metodo-integra',
    '/servicios/estrategia-e-implementacion-de-ia',
    '/servicios/metodo-integra'].includes(ruta);
 
@@ -64,8 +64,6 @@ export default defineConfig({
     '/servicios/estrategia-e-implementacion-de-ia': '/programa-integra',
     '/servicios/metodo-integra': '/programa-integra',
     '/metodo-integra': '/programa-integra',
-    // Borrador de la versión que terminó reemplazando a la landing.
-    '/programa-integra-2': '/programa-integra',
   },
   // Sitio multipágina 100% estático (SSG) con navegación instantánea.
   prefetch: {

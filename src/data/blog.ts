@@ -1,6 +1,18 @@
 /* =====================================================================
    BLOG / INSIGHTS — /blog y /blog/[slug]
    ---------------------------------------------------------------------
+   LÍNEA EDITORIAL (obligatoria, leer antes de agregar artículos)
+   Pablo es consultor de inteligencia artificial para PyMEs. TODO artículo
+   tiene que tratar de IA aplicada a PyMEs: herramientas de IA, el Método
+   INTEGRA, y la adopción de IA en la empresa (personas, procesos,
+   sistemas, costos, riesgos, equipos). Temas de actualidad que no son de
+   IA (impuestos, facturación, tarifas de mensajería, infraestructura de
+   grandes empresas) NO van, aunque le toquen de cerca a una PyME.
+   Prueba antes de escribir: "¿esto se lo preguntaría una PyME que quiere
+   incorporar IA?". Si la respuesta es no, no se publica.
+   El artículo dice sólo lo confirmado; lo que queda abierto se vuelve una acción para el lector.
+   scripts/chequear-blog.mjs frena la publicación si se rompe alguna regla.
+   ---------------------------------------------------------------------
    El `cuerpo` de cada artículo es una lista de bloques que renderiza
    <Prose />. Tipos disponibles:
 
@@ -18,6 +30,25 @@
    enlazadas a su fuente. Si actualizás un número, actualizá también el
    bloque `fuentes`.
    ===================================================================== */
+
+import { blogOctNov1 } from "./blog-oct-nov-2026-1";
+import { blogOctNov2 } from "./blog-oct-nov-2026-2";
+import { blogOctNov3 } from "./blog-oct-nov-2026-3";
+import { blogOctNov4 } from "./blog-oct-nov-2026-4";
+import { blogDic1 } from "./blog-dic-2026-1";
+import { blogDic2 } from "./blog-dic-2026-2";
+import { blogDic3 } from "./blog-dic-2026-3";
+import { blogDic4 } from "./blog-dic-2026-4";
+import { blogDic5 } from "./blog-dic-2026-5";
+import { blogDic6 } from "./blog-dic-2026-6";
+import { blogDic7 } from "./blog-dic-2026-7";
+import { blogDic8 } from "./blog-dic-2026-8";
+import { blogDic9 } from "./blog-dic-2026-9";
+import { blogDic10 } from "./blog-dic-2026-10";
+import { blogDic11 } from "./blog-dic-2026-11";
+import { blogDic12 } from "./blog-dic-2026-12";
+import { blogDic13 } from "./blog-dic-2026-13";
+import { blogDic14 } from "./blog-dic-2026-14";
 
 export interface Barra {
   label: string;
@@ -49,7 +80,11 @@ export type Bloque =
       nota?: string;
       fuente?: string;
     }
-  | { tipo: "fuentes"; items: { label: string; url: string }[] };
+  | { tipo: "fuentes"; items: { label: string; url: string }[] }
+  /* Los dos siguientes no se escriben a mano: los arma lib/articulo.ts al
+     mostrar el artículo (preguntas frecuentes y botones de contacto). */
+  | { tipo: "faq"; items: { q: string; a: string }[] }
+  | { tipo: "cta"; variante: "medio" | "final" };
 
 export interface Post {
   slug: string;
@@ -67,6 +102,11 @@ export interface Post {
   actualizadoLabel?: string;
   lectura: string;
   resumen: string;
+  /* Recuadro "En resumen" del principio: para quién es el artículo y los
+     3 o 4 puntos que lo resumen. Es lo que suelen tomar Google y los
+     asistentes de IA para citar, así que va en lenguaje directo. */
+  paraQuien?: string;
+  claves?: string[];
   img: string;
   imgLabel: string;
   cuerpo: Bloque[];
@@ -142,7 +182,31 @@ export const textoPlano = (post: Post): string =>
     .replace(/https?:\/\/\S+/g, " ")
     .replace(/[*_[\]()]/g, " ");
 
-export const blog: Post[] = [
+const blogSinOrdenar: Post[] = [
+  /* Tanda octubre-noviembre 2026: los 20 artículos viven en
+     blog-oct-nov-2026-1.ts a -4.ts. */
+  ...blogOctNov1,
+  ...blogOctNov2,
+  ...blogOctNov3,
+  ...blogOctNov4,
+
+  /* Tanda diciembre 2026: 30 artículos en blog-dic-2026-1.ts a -5.ts
+     (novedades, ejemplos armados, método y herramientas). */
+  ...blogDic1,
+  ...blogDic2,
+  ...blogDic3,
+  ...blogDic4,
+  ...blogDic5,
+  ...blogDic6,
+  ...blogDic7,
+  ...blogDic8,
+  ...blogDic9,
+  ...blogDic10,
+  ...blogDic11,
+  ...blogDic12,
+  ...blogDic13,
+  ...blogDic14,
+
   /* =================================================================
      N01 — NOVEDADES DE IA PARA PYMES: AGOSTO Y SEPTIEMBRE DE 2026
      ================================================================= */
@@ -153,9 +217,16 @@ export const blog: Post[] = [
     categoria: "Novedades",
     fecha: "2026-09-29",
     fechaLabel: "29 de septiembre de 2026",
-    lectura: "8 min de lectura",
+    lectura: "9 min de lectura",
     resumen:
       "Modelos nuevos de OpenAI, Google y Anthropic, ChatGPT gratis sin límite de mensajes de texto, cambios en lo que cobra WhatsApp y dos novedades argentinas. Lo que pasó en dos meses, filtrado por una sola pregunta: qué cambia para tu empresa.",
+    paraQuien: "dueños, gerentes y responsables de área de PyMEs argentinas de 5 a 50 personas. Sirve si querés saber qué cambió en agosto y septiembre de 2026 y qué conviene hacer en tu empresa.",
+    claves: [
+      "**ChatGPT gratis, sin límite de mensajes de texto,** y nuevos modelos de OpenAI: GPT-6 Astra, y después Sol y Luna.",
+      "**Google y Anthropic:** Gemini 3.8 Flash, también en Sheets; Claude for Small Business y los modelos 5.5.",
+      "**WhatsApp cambia lo que cobra** a las empresas desde el 1 de octubre.",
+      "**En Argentina:** comprar desde ChatGPT y financiamiento para sumar IA con el Kit 4.0.",
+    ],
     img: "/images/blog/novedades-ia-pymes-agosto-septiembre-2026.png",
     imgLabel: "/images/blog/novedades-ia-pymes-agosto-septiembre-2026.png",
     cuerpo: [
@@ -305,6 +376,35 @@ export const blog: Post[] = [
           "Si querés una mano para bajar todo esto a tu empresa, en el [Programa INTEGRA](/programa-integra) trabajamos justo eso: elegir por dónde empezar y lograr que el uso se contagie al equipo, sin correr detrás de cada lanzamiento. El primer paso es una Consultoría Estratégica Gratuita.",
       },
       {
+        tipo: "subtitulo",
+        texto: "Preguntas frecuentes",
+      },
+      {
+        tipo: "parrafo",
+        texto:
+          "**¿Qué cambió en ChatGPT gratis en agosto de 2026?** OpenAI quitó el límite de mensajes de texto en el plan gratuito, lo que permite usar ChatGPT mucho más sin pagar. Para una PyME, eso facilita probar tareas sin datos sensibles. Pero para trabajar con información de clientes, precios o documentos internos sigue conviniendo un plan de trabajo, por las condiciones sobre el uso de los datos.",
+      },
+      {
+        tipo: "parrafo",
+        texto:
+          "**¿Tengo que cambiar de herramienta por los modelos nuevos?** No. En estos dos meses salieron modelos nuevos de OpenAI, Google y Anthropic, y para la mayoría de las tareas de una PyME la diferencia entre ellos es chica. Conviene seguir con la herramienta que el equipo ya usa bien y, si una tarea concreta no sale, probar con diez casos reales si otro modelo la resuelve mejor.",
+      },
+      {
+        tipo: "parrafo",
+        texto:
+          "**¿Qué es Claude for Small Business?** Es una propuesta de Anthropic pensada para empresas chicas, con funciones y conexiones orientadas a tareas comunes de una PyME. Como cualquier herramienta, conviene evaluarla a partir de una tarea concreta de tu empresa y compararla con lo que ya pagás, en lugar de sumarla sólo porque es nueva. Lo mismo vale para cualquier novedad de este tipo.",
+      },
+      {
+        tipo: "parrafo",
+        texto:
+          "**¿Qué cambia en lo que cobra WhatsApp a las empresas?** Desde el 1 de octubre de 2026, Meta cambia la forma de cobrar algunos mensajes que las empresas envían por la plataforma de WhatsApp Business. Si tu empresa usa un bot o envía mensajes masivos, conviene revisar con tu proveedor cómo impacta en el costo mensual. Lo detallamos en la nota sobre cuánto sale un bot de WhatsApp con IA.",
+      },
+      {
+        tipo: "parrafo",
+        texto:
+          "**¿Qué conviene hacer con estas novedades?** Mirarlas con una sola pregunta: qué cambia para tu empresa. Si ninguna toca una tarea que hacés todos los días ni algo que pagás, no hace falta hacer nada. Si alguna sí, anotá quién se ocupa y antes de qué fecha. Lo que no conviene es contratar algo nuevo sólo porque salió.",
+      },
+      {
         tipo: "fuentes",
         items: [
           {
@@ -364,11 +464,18 @@ export const blog: Post[] = [
     titulo: "Kit 4.0: cómo acceder a hasta $15 millones para sumar IA en tu PyME",
     tituloSeo: "Kit 4.0: cómo acceder a hasta $15 millones para IA",
     categoria: "Costos",
-    fecha: "2026-09-26",
-    fechaLabel: "26 de septiembre de 2026",
-    lectura: "7 min de lectura",
+    fecha: "2026-09-28",
+    fechaLabel: "28 de septiembre de 2026",
+    lectura: "8 min de lectura",
     resumen:
       "El programa nacional Kit 4.0 sumó un kit de inteligencia artificial comercial que cofinancia hasta la mitad del proyecto, con un tope de $15 millones. Qué cubre, quién puede pedirlo, cómo es el trámite y la letra chica que conviene leer antes de llamar a un proveedor.",
+    paraQuien: "dueños, gerentes y responsables de área de PyMEs argentinas de 5 a 50 personas. Sirve si estás pensando en un proyecto de IA comercial y querés saber si el Estado puede cofinanciar una parte.",
+    claves: [
+      "**Qué es:** el programa nacional Kit 4.0 sumó un kit de inteligencia artificial comercial que cofinancia hasta la mitad del proyecto, con un tope de $15 millones.",
+      "**Quién puede pedirlo:** empresas con Certificado MiPyME vigente, dos años o más de actividad, sin deuda fiscal ni previsional exigible y con CUIT y clave fiscal activos en ARCA.",
+      "**Qué no financia:** diagnósticos, tableros descriptivos ni prototipos que no queden en uso.",
+      "**Antes de llamar a un proveedor:** hacer la cuenta completa, incluida la mitad que pone la empresa.",
+    ],
     img: "/images/blog/kit-4-0-ia-como-acceder-hasta-15-millones-pyme.png",
     imgLabel: "/images/blog/kit-4-0-ia-como-acceder-hasta-15-millones-pyme.png",
     cuerpo: [
@@ -552,6 +659,35 @@ export const blog: Post[] = [
           "Ordenar esas respuestas es justamente la primera parte del trabajo que hacemos en el [Programa INTEGRA](/programa-integra): elegir la tarea, revisar los datos y definir quién la sostiene, antes de gastar un peso en herramientas. Si querés hacer ese ejercicio con alguien de afuera, el primer paso es una Consultoría Estratégica Gratuita.",
       },
       {
+        tipo: "subtitulo",
+        texto: "Preguntas frecuentes",
+      },
+      {
+        tipo: "parrafo",
+        texto:
+          "**¿Qué es el Kit 4.0 de inteligencia artificial?** Es una línea del programa nacional Kit 4.0 que cofinancia proyectos de IA comercial en PyMEs: hasta la mitad del costo del proyecto, con un tope de $15 millones. Se pide a través de un trámite de elegibilidad y trabaja con proveedores. Está pensado para proyectos que queden funcionando, no para estudios previos ni pruebas sueltas.",
+      },
+      {
+        tipo: "parrafo",
+        texto:
+          "**¿Quién puede pedir el Kit 4.0?** Empresas con Certificado MiPyME vigente, con dos años o más de actividad, sin deuda fiscal ni previsional exigible y con CUIT y clave fiscal activos en ARCA. Además, el proyecto tiene que encajar en lo que cubre el kit. Conviene revisar las bases vigentes antes de empezar, porque las condiciones pueden actualizarse.",
+      },
+      {
+        tipo: "parrafo",
+        texto:
+          "**¿Qué no financia el Kit 4.0?** Según las bases publicadas, no financia diagnósticos, tableros que sólo describen datos sin cambiar una tarea, ni prototipos que no queden en uso. Tampoco cubre cualquier servicio profesional: los servicios complementarios tienen reglas propias. Por eso conviene definir primero qué tarea va a cambiar y cómo se va a usar el resultado.",
+      },
+      {
+        tipo: "parrafo",
+        texto:
+          "**¿Cuánto pone la empresa?** Al menos la mitad del costo del proyecto, porque el kit cofinancia hasta el 50 % con un tope de $15 millones. Antes de presentar, conviene hacer la cuenta completa: el aporte de la empresa, el tiempo del equipo para implementar y los costos que siguen después, como licencias mensuales o mantenimiento, que el kit no cubre.",
+      },
+      {
+        tipo: "parrafo",
+        texto:
+          "**¿Conviene pedirlo para empezar con IA?** Depende del proyecto. Si ya sabés qué tarea querés cambiar y el proyecto encaja en lo que cubre el kit, puede ser una gran ayuda. Si todavía no probaste nada, conviene empezar con pruebas chicas y baratas, ver qué funciona y recién después armar un proyecto más grande que se pueda presentar.",
+      },
+      {
         tipo: "fuentes",
         items: [
           {
@@ -591,11 +727,18 @@ export const blog: Post[] = [
     titulo: "ChatGPT, Gemini o Claude: cuál conviene para tu empresa en septiembre de 2026",
     tituloSeo: "ChatGPT, Gemini o Claude: cuál conviene para tu empresa",
     categoria: "Herramientas",
-    fecha: "2026-09-23",
-    fechaLabel: "23 de septiembre de 2026",
-    lectura: "7 min de lectura",
+    fecha: "2026-09-27",
+    fechaLabel: "27 de septiembre de 2026",
+    lectura: "9 min de lectura",
     resumen:
       "Los tres cuestan parecido y hacen casi lo mismo en las tareas de todos los días. Lo que define cuál conviene es otra cosa: dónde vive hoy el correo y los documentos de tu empresa. Precios, privacidad y una recomendación según el tipo de empresa.",
+    paraQuien: "dueños, gerentes y responsables de área de PyMEs argentinas de 5 a 50 personas. Sirve si estás por elegir una herramienta de IA para el equipo o ya pagás más de una.",
+    claves: [
+      "**Los tres cuestan parecido y hacen casi lo mismo** en las tareas de todos los días.",
+      "**Lo que más pesa:** dónde viven hoy el correo y los documentos de tu empresa.",
+      "**Según el tipo de empresa:** con Google Workspace, mirar Gemini; con Microsoft 365, Copilot; sin suite, ChatGPT o Claude.",
+      "**Antes de comparar:** dejar las cuentas personales y pasar a un plan de trabajo.",
+    ],
     img: "/images/blog/chatgpt-gemini-claude-cual-conviene-empresa-septiembre.png",
     imgLabel: "/images/blog/chatgpt-gemini-claude-cual-conviene-empresa-septiembre.png",
     cuerpo: [
@@ -767,6 +910,35 @@ export const blog: Post[] = [
           "Eso es lo que trabajamos en el [Programa INTEGRA](/programa-integra): no te vendemos una herramienta, te ayudamos a decidir cuál conviene para tus tareas reales y a que la use el equipo, no sólo una persona. Si todavía no sabés por dónde arrancar, el primer paso es una Consultoría Estratégica Gratuita.",
       },
       {
+        tipo: "subtitulo",
+        texto: "Preguntas frecuentes",
+      },
+      {
+        tipo: "parrafo",
+        texto:
+          "**¿Cuál es mejor para una empresa: ChatGPT, Gemini o Claude?** Para las tareas de todos los días —redactar, resumir, ordenar información—, los tres rinden parecido. Lo que más pesa es dónde vive el trabajo de tu empresa: si usan Google Workspace, Gemini trabaja dentro de Gmail y Drive; si no tienen una suite, ChatGPT o Claude. Lo más confiable es probar con tus propias tareas.",
+      },
+      {
+        tipo: "parrafo",
+        texto:
+          "**¿Cuánto cuesta cada uno para un equipo?** Los planes para equipos de los tres cuestan parecido, en torno a 20 a 30 dólares por persona por mes según el plan y la forma de pago. En Gemini, la IA viene dentro del plan de Workspace que se paga. Antes de decidir, conviene revisar los precios vigentes y calcular el costo en pesos con la tarjeta de la empresa.",
+      },
+      {
+        tipo: "parrafo",
+        texto:
+          "**¿Puedo pagar desde Argentina?** Sí, con tarjeta de crédito internacional, como cualquier servicio digital del exterior. El precio está en dólares y en el resumen se suman los impuestos y percepciones vigentes. En algunos casos, como Google Workspace, hay precios en pesos. Conviene que la suscripción esté a nombre de la empresa y no de una persona.",
+      },
+      {
+        tipo: "parrafo",
+        texto:
+          "**¿Conviene pagar dos herramientas?** Pocas veces. Para la mayoría de las PyMEs, una herramienta bien usada, con instrucciones guardadas y un equipo que la conoce, rinde más que dos a medias. Si hoy pagan dos, conviene revisar cuál usa de verdad el equipo y para qué tareas, y quedarse con una salvo que haya una razón concreta y medida.",
+      },
+      {
+        tipo: "parrafo",
+        texto:
+          "**¿Qué pasa con los datos de la empresa en cada uno?** En los planes de trabajo de los tres, los datos no se usan para entrenar los modelos por defecto y hay administración de cuentas. En los planes personales o gratuitos, las condiciones son otras. Por eso, más que elegir entre los tres, lo importante es dejar de usar cuentas personales para trabajo y tener reglas escritas.",
+      },
+      {
         tipo: "fuentes",
         items: [
           {
@@ -822,11 +994,18 @@ export const blog: Post[] = [
     titulo: "Cuánto sale un bot de WhatsApp con IA para tu negocio (septiembre de 2026)",
     tituloSeo: "Cuánto sale un bot de WhatsApp con IA para tu negocio",
     categoria: "Costos",
-    fecha: "2026-09-20",
-    fechaLabel: "20 de septiembre de 2026",
-    lectura: "8 min de lectura",
+    fecha: "2026-09-26",
+    fechaLabel: "26 de septiembre de 2026",
+    lectura: "10 min de lectura",
     resumen:
       "El precio de un bot de WhatsApp con IA no es un número: son cuatro costos que se suman, y desde el 1 de octubre uno de ellos cambia. Qué cobra Meta en Argentina, cuánto pesa el modelo de IA, qué cuestan las plataformas y para qué tareas conviene de verdad.",
+    paraQuien: "dueños, gerentes y responsables de área de PyMEs argentinas de 5 a 50 personas. Sirve si recibís muchas consultas por WhatsApp y estás pensando en un bot con IA.",
+    claves: [
+      "**Cuatro costos que se suman:** lo que cobra Meta por mensaje, el modelo de IA, la plataforma y el tiempo de dejarlo funcionando.",
+      "**La app gratuita de WhatsApp Business no alcanza** para un bot con IA: hace falta la plataforma de empresas.",
+      "**Conviene para:** preguntas que se repiten, turnos y reservas, ordenar la consulta antes de pasarla a una persona y avisos de estado.",
+      "**No conviene para:** reclamos, negociar precios ni información que cambia seguido y nadie actualiza.",
+    ],
     img: "/images/blog/bot-whatsapp-ia-negocio-septiembre-cuanto-sale.png",
     imgLabel: "/images/blog/bot-whatsapp-ia-negocio-septiembre-cuanto-sale.png",
     cuerpo: [
@@ -1038,6 +1217,35 @@ export const blog: Post[] = [
           "Antes de pedir presupuestos, vale la pena hacer un ejercicio simple: contar durante dos semanas cuántas consultas entran por WhatsApp, cuáles son y cuántas se contestan siempre igual. Ese número te dice si el bot tiene sentido y te permite comparar presupuestos con algo concreto en la mano. En el [Programa INTEGRA](/programa-integra) arrancamos justamente por ahí: mirar qué tareas se repiten en tu empresa y cuál conviene resolver primero, antes de contratar cualquier herramienta.",
       },
       {
+        tipo: "subtitulo",
+        texto: "Preguntas frecuentes",
+      },
+      {
+        tipo: "parrafo",
+        texto:
+          "**¿Cuánto cuesta un bot de WhatsApp con IA?** No es un número único: se suman lo que cobra Meta por ciertos mensajes, el costo del modelo de IA que redacta las respuestas, la plataforma donde se arma el bot y el tiempo de dejarlo funcionando y actualizarlo. El último suele ser el más grande. Por eso conviene pedir presupuestos que detallen los cuatro costos por separado.",
+      },
+      {
+        tipo: "parrafo",
+        texto:
+          "**¿Qué cobra Meta por los mensajes de WhatsApp?** Meta cobra por categoría de mensaje —marketing, utilidad y autenticación— y por país, y desde el 1 de octubre de 2026 cambió parte de esa forma de cobrar. Las respuestas a mensajes que inicia el cliente tienen condiciones distintas. Conviene revisar la tabla vigente para Argentina o pedírsela al proveedor de la plataforma.",
+      },
+      {
+        tipo: "parrafo",
+        texto:
+          "**¿Sirve la app gratuita de WhatsApp Business?** Para respuestas rápidas guardadas y mensajes de ausencia, sí. Para un bot con IA que responda solo, no: hace falta la plataforma de WhatsApp Business para empresas, a través de un proveedor o de Meta directamente. Antes de dar ese paso, conviene probar el segundo nivel: la IA redacta y una persona envía.",
+      },
+      {
+        tipo: "parrafo",
+        texto:
+          "**¿Para qué tareas conviene un bot con IA?** Para preguntas que se repiten y tienen una respuesta clara, como horarios, envíos o formas de pago; para dar y confirmar turnos o reservas; para ordenar la consulta antes de pasarla a una persona; y para avisos de estado de un pedido. No conviene para reclamos, clientes enojados ni negociaciones de precio.",
+      },
+      {
+        tipo: "parrafo",
+        texto:
+          "**¿El cliente tiene que saber que le responde un bot?** Conviene decirlo al principio de la conversación. Avisar genera confianza y evita enojos cuando el cliente necesita hablar con una persona. Además, todo lo que el bot promete en nombre de la empresa —precios, plazos, garantías— la compromete. Por eso hay que definir qué puede responder solo y cuándo deriva.",
+      },
+      {
         tipo: "fuentes",
         items: [
           {
@@ -1088,11 +1296,18 @@ export const blog: Post[] = [
     slug: "cuanto-cuesta-implementar-ia-pyme-2026",
     titulo: "Cuánto cuesta implementar IA en una PyME en 2026",
     categoria: "Costos",
-    fecha: "2026-09-17",
-    fechaLabel: "17 de septiembre de 2026",
-    lectura: "9 min de lectura",
+    fecha: "2026-09-25",
+    fechaLabel: "25 de septiembre de 2026",
+    lectura: "10 min de lectura",
     resumen:
       "La licencia es la parte más visible y la más barata. Las cuatro partidas reales de una implementación de IA, con los precios vigentes de los planes de equipo, de qué depende que el número suba o baje y cómo arrancar gastando poco.",
+    paraQuien: "dueños, gerentes y responsables de área de PyMEs argentinas de 5 a 50 personas. Sirve a quien arma el presupuesto y quiere saber cuánto se gasta de verdad al sumar IA.",
+    claves: [
+      "**Cuatro partidas:** licencias, tiempo del equipo, acompañamiento externo y automatizaciones o desarrollos.",
+      "**La licencia es la parte más visible y la más barata;** el tiempo del equipo es la que nadie presupuesta.",
+      "**Qué mirar en un acompañamiento externo:** qué queda instalado, sobre qué tareas se trabaja, cuánto tiempo de tu gente requiere y si incluye desarrollo.",
+      "**Para empezar gastando poco:** inventario de lo que ya pagás, una sola tarea, licencias sólo para quienes la hacen y horas asignadas antes de empezar.",
+    ],
     img: "/images/blog/cuanto-cuesta-implementar-ia-pyme-2026.png",
     imgLabel: "/images/blog/cuanto-cuesta-implementar-ia-pyme-2026.png",
     cuerpo: [
@@ -1323,6 +1538,35 @@ export const blog: Post[] = [
           "Con este orden, los primeros tres meses cuestan poco en plata y bastante en atención, que es exactamente al revés de como suele hacerse. En el [Programa INTEGRA](/programa-integra) trabajamos con ese orden, y el primer paso es una Consultoría Estratégica Gratuita donde miramos juntos qué pagás hoy, qué tarea conviene encarar primero y cuánto tiempo de tu equipo va a hacer falta.",
       },
       {
+        tipo: "subtitulo",
+        texto: "Preguntas frecuentes",
+      },
+      {
+        tipo: "parrafo",
+        texto:
+          "**¿Cuánto cuesta implementar IA en una PyME?** Depende de cuatro partidas: licencias, que suelen ser lo más barato; el tiempo del equipo para probar y adoptar; el acompañamiento externo, si se elige; y las automatizaciones o desarrollos. Una PyME puede empezar con pocas licencias para quienes hacen una tarea concreta y algunas horas por semana de su gente.",
+      },
+      {
+        tipo: "parrafo",
+        texto:
+          "**¿Cuánto cuestan las licencias de IA para un equipo?** Los planes de trabajo de ChatGPT, Claude o Gemini cuestan en torno a 20 a 30 dólares por persona por mes según el plan y la forma de pago. No hace falta licencia para todos: conviene empezar sólo con quienes hacen la tarea elegida, con pago mensual, y sumar personas cuando la tarea demuestra que ahorra tiempo.",
+      },
+      {
+        tipo: "parrafo",
+        texto:
+          "**¿Por qué el tiempo del equipo es la partida más importante?** Porque sin tiempo para probar, medir y ajustar, la licencia no se aprovecha. Cada persona que participa necesita alrededor de una hora y media por semana durante la prueba, y la dirección, al menos una hora cada quince días. Si esas horas no se asignan antes de empezar, las urgencias las terminan comiendo.",
+      },
+      {
+        tipo: "parrafo",
+        texto:
+          "**¿Conviene contratar acompañamiento externo?** Conviene cuando la empresa no tiene a nadie que pueda sostener el método, cuando ya hubo pruebas que no terminaron en nada o cuando se quiere avanzar más rápido. Lo importante es saber qué se paga: qué queda instalado al terminar, sobre qué tareas se trabaja, cuánto tiempo pide de tu gente y si incluye desarrollo.",
+      },
+      {
+        tipo: "parrafo",
+        texto:
+          "**¿Cómo empiezo gastando poco?** Con cuatro pasos: hacer el inventario de lo que ya pagás, porque muchas herramientas ya traen IA; elegir una sola tarea; contratar licencias sólo para quienes hacen esa tarea, con pago mensual; y asignar las horas del equipo antes de empezar. Con eso se prueba en serio con un gasto chico y medible.",
+      },
+      {
         tipo: "fuentes",
         items: [
           {
@@ -1370,11 +1614,18 @@ export const blog: Post[] = [
     titulo: "Tu equipo no quiere usar IA: por qué pasa y qué hacer desde la dirección",
     tituloSeo: "Tu equipo no quiere usar IA: por qué pasa y qué hacer",
     categoria: "Equipos",
-    fecha: "2026-09-14",
-    fechaLabel: "14 de septiembre de 2026",
-    lectura: "9 min de lectura",
+    fecha: "2026-09-24",
+    fechaLabel: "24 de septiembre de 2026",
+    lectura: "10 min de lectura",
     resumen:
       "Casi la mitad de la gente que usa IA en el trabajo no se anima a contárselo a su jefe, y buena parte del resto no la usa porque nadie le dijo para qué ni con qué permiso. Lo que dicen las encuestas y lo que puede hacer, en concreto, la dirección de una PyME.",
+    paraQuien: "dueños, gerentes y responsables de área de PyMEs argentinas de 5 a 50 personas. Sirve si en tu empresa la IA no prende, o sospechás que se usa a escondidas.",
+    claves: [
+      "**Mucha gente ya usa IA a escondidas,** porque no sabe si está permitido.",
+      "**Los motivos de fondo:** miedo a quedar como reemplazable, no ver para qué, falta de tiempo, una mala primera experiencia y no saber si está permitido.",
+      "**Qué hacer desde la dirección:** decir en voz alta qué está permitido, sacar el uso de la sombra sin castigar, contestar la pregunta del reemplazo y elegir una tarea real de cada área.",
+      "**Dar tiempo protegido,** aunque sea poco, para probar en el trabajo.",
+    ],
     img: "/images/blog/empleados-no-quieren-usar-ia-por-que-y-que-hacer.png",
     imgLabel: "/images/blog/empleados-no-quieren-usar-ia-por-que-y-que-hacer.png",
     cuerpo: [
@@ -1574,6 +1825,35 @@ export const blog: Post[] = [
           "En el [Programa INTEGRA](/programa-integra) empezamos justamente por ahí: antes de hablar de herramientas, ordenamos qué se permite, qué tarea de cada área vale la pena tocar primero y quién lo sostiene dentro de la empresa. El primer paso es una Consultoría Estratégica Gratuita, donde miramos juntos dónde está el freno en tu equipo.",
       },
       {
+        tipo: "subtitulo",
+        texto: "Preguntas frecuentes",
+      },
+      {
+        tipo: "parrafo",
+        texto:
+          "**¿Por qué los empleados no quieren usar IA?** Los motivos más comunes son el miedo a quedar como reemplazables, no ver para qué les sirve en su tarea, la falta de tiempo para aprender, una mala primera experiencia con respuestas equivocadas y no saber si está permitido. Casi ninguno se resuelve con un curso: se resuelven con decisiones de la dirección.",
+      },
+      {
+        tipo: "parrafo",
+        texto:
+          "**¿Es cierto que mucha gente usa IA a escondidas?** Sí. Varias encuestas muestran que una parte importante de quienes usan IA en el trabajo no se lo cuenta a su jefe, muchas veces con cuentas personales. Eso es un riesgo para los datos de la empresa y una oportunidad perdida, porque lo que esas personas aprendieron no se comparte. La solución es sacarlo a la luz sin castigar.",
+      },
+      {
+        tipo: "parrafo",
+        texto:
+          "**¿Cómo respondo al miedo a ser reemplazado?** Antes de que pregunten, y con claridad: qué tareas se buscan cambiar, qué se va a hacer con el tiempo que se libere y qué no está en discusión. En las PyMEs que acompañamos, lo que cambia son tareas, no puestos. Si la dirección no lo dice, el equipo completa el silencio con lo peor.",
+      },
+      {
+        tipo: "parrafo",
+        texto:
+          "**¿Sirve obligar al equipo a usar IA?** No. La obligación genera uso de cumplimiento: se abre la herramienta para decir que se usó, sin cambiar nada del trabajo. Funciona mejor elegir una tarea real de cada área, darle tiempo protegido a quien la hace para probar, medir el resultado y mostrar los logros. El uso crece cuando la gente ve que le sirve.",
+      },
+      {
+        tipo: "parrafo",
+        texto:
+          "**¿Qué tiene que hacer el dueño o el gerente?** Usarla primero, en sus propias tareas, y contarlo. Decir en voz alta qué está permitido y qué no, escribirlo en una página, contestar la pregunta del reemplazo y participar al menos cada quince días en la revisión de lo que se está probando. Cuando la dirección delega todo en «el que sabe», la adopción se apaga.",
+      },
+      {
         tipo: "fuentes",
         items: [
           {
@@ -1612,11 +1892,18 @@ export const blog: Post[] = [
     slug: "es-seguro-subir-datos-empresa-chatgpt",
     titulo: "¿Es seguro subir datos de tu empresa a ChatGPT?",
     categoria: "Herramientas",
-    fecha: "2026-09-11",
-    fechaLabel: "11 de septiembre de 2026",
-    lectura: "8 min de lectura",
+    fecha: "2026-09-23",
+    fechaLabel: "23 de septiembre de 2026",
+    lectura: "9 min de lectura",
     resumen:
       "Depende de qué cuenta uses, cómo la tengas configurada y qué dato estés pegando. Qué cambia entre un plan personal y uno de empresa, qué no se sube nunca, qué dice la Ley 25.326 y cinco reglas simples para el equipo.",
+    paraQuien: "dueños, gerentes y responsables de área de PyMEs argentinas de 5 a 50 personas. Sirve si tu equipo pega información de la empresa en ChatGPT u otra IA y querés saber qué se puede y qué no.",
+    claves: [
+      "**Depende de la cuenta:** en un plan de empresa los datos no se usan para entrenar por defecto; en una cuenta personal, las condiciones cambian.",
+      "**Que no entrene no quiere decir que no guarde:** las conversaciones se conservan según la configuración.",
+      "**Lo que no se sube nunca:** contraseñas y datos de tarjetas, datos sensibles de personas, información de terceros bajo reserva y bases completas de clientes o empleados.",
+      "**Cinco reglas en una página:** cuentas de la empresa, cuentas personales configuradas mientras tanto, nombres cambiados, nada de links públicos y una persona a quien preguntar.",
+    ],
     img: "/images/blog/es-seguro-subir-datos-empresa-chatgpt.png",
     imgLabel: "/images/blog/es-seguro-subir-datos-empresa-chatgpt.png",
     cuerpo: [
@@ -1814,6 +2101,35 @@ export const blog: Post[] = [
           "Lo que sí funciona es darle a la gente una forma segura de hacer lo que ya está haciendo: una cuenta de empresa, una hoja con el semáforo y alguien a quien preguntar. Es de las primeras cosas que dejamos armadas en el [Programa INTEGRA](/programa-integra), porque sin esa base cualquier avance posterior se apoya sobre datos que nadie sabe dónde terminaron.",
       },
       {
+        tipo: "subtitulo",
+        texto: "Preguntas frecuentes",
+      },
+      {
+        tipo: "parrafo",
+        texto:
+          "**¿Es seguro subir datos de la empresa a ChatGPT?** Depende de qué cuenta uses, cómo esté configurada y qué dato pegues. En los planes de empresa, como ChatGPT Business, los datos no se usan para entrenar los modelos por defecto y hay administración. En cuentas personales, las condiciones son otras. Y hay datos que no conviene subir nunca, ni en un plan pago.",
+      },
+      {
+        tipo: "parrafo",
+        texto:
+          "**¿ChatGPT guarda lo que le escribo?** Sí, las conversaciones se guardan según la configuración de la cuenta y las políticas del plan, aunque no se usen para entrenar. Que no entrene no quiere decir que no guarde. Por eso conviene revisar la configuración de historial y retención, sobre todo si se pegan datos de clientes, y borrar lo que no hace falta conservar.",
+      },
+      {
+        tipo: "parrafo",
+        texto:
+          "**¿Qué datos no hay que subir nunca a una IA?** Contraseñas, claves de acceso y datos de tarjetas o cuentas bancarias; datos sensibles de personas, como salud o información de recibos de sueldo; información de terceros que la empresa se comprometió a mantener en reserva; y bases completas de clientes o empleados. Para la mayoría de las tareas, alcanza con datos parciales o nombres cambiados.",
+      },
+      {
+        tipo: "parrafo",
+        texto:
+          "**¿Qué dice la ley argentina sobre esto?** La Ley 25.326 de protección de datos personales sigue rigiendo cuando se usa IA: la empresa es responsable de cuidar los datos de las personas que maneja, aunque los procese una herramienta externa. Eso implica usar los datos para lo que fueron recolectados, protegerlos y no compartirlos sin razón. Ante casos puntuales, conviene consultar a un abogado.",
+      },
+      {
+        tipo: "parrafo",
+        texto:
+          "**¿Conviene prohibir el uso de IA para estar seguros?** No. Prohibir no lo hace más seguro: el equipo sigue usando IA, pero a escondidas y con cuentas personales, que es justamente lo más riesgoso. Funciona mejor dar una alternativa segura, como un plan de empresa, escribir cinco reglas claras en una página y nombrar a una persona a quien preguntar ante una duda.",
+      },
+      {
         tipo: "fuentes",
         items: [
           {
@@ -1877,11 +2193,18 @@ export const blog: Post[] = [
     titulo: "Comprar desde ChatGPT: qué hay hoy y qué tiene que preparar un comercio argentino",
     tituloSeo: "Comprar desde ChatGPT: qué hay hoy en Argentina",
     categoria: "Herramientas",
-    fecha: "2026-09-08",
-    fechaLabel: "8 de septiembre de 2026",
-    lectura: "7 min de lectura",
+    fecha: "2026-09-22",
+    fechaLabel: "22 de septiembre de 2026",
+    lectura: "8 min de lectura",
     resumen:
       "OpenAI lanzó la compra dentro del chat, la cerró seis meses después y hoy apuesta a recomendar productos y mandar al cliente a la tienda. Qué está disponible, qué llega a la Argentina y qué conviene ordenar en tu catálogo mientras tanto.",
+    paraQuien: "dueños, gerentes y responsables de área de PyMEs argentinas de 5 a 50 personas. Sirve a comercios que venden online y quieren entender cómo cambia la compra cuando el cliente le pregunta a una IA.",
+    claves: [
+      "**Qué pasó:** OpenAI lanzó la compra dentro del chat, la cerró seis meses después y hoy apuesta a recomendar productos y mandar al cliente a la tienda.",
+      "**Qué llega a la Argentina:** las recomendaciones; la compra dentro del chat, no por ahora.",
+      "**Qué preparar mientras tanto:** fichas completas, descripciones que respondan preguntas, precio y stock al día, código de barras y políticas visibles.",
+      "**Mercado Libre, tienda propia o las dos:** el mismo trabajo sirve para todos los canales.",
+    ],
     img: "/images/blog/comprar-desde-chatgpt-argentina-comercio.png",
     imgLabel: "/images/blog/comprar-desde-chatgpt-argentina-comercio.png",
     cuerpo: [
@@ -2025,6 +2348,35 @@ export const blog: Post[] = [
           "Ordenar el catálogo es una de esas tareas que todo comercio sabe que tiene que hacer y que siempre queda para la semana que viene. Con IA se hace mucho más rápido: redactar descripciones a partir de una planilla, completar datos faltantes, unificar formatos. Es el tipo de trabajo concreto con el que solemos arrancar en el [Programa INTEGRA](/programa-integra), y el primer paso es una Consultoría Estratégica Gratuita.",
       },
       {
+        tipo: "subtitulo",
+        texto: "Preguntas frecuentes",
+      },
+      {
+        tipo: "parrafo",
+        texto:
+          "**¿Se puede comprar desde ChatGPT en Argentina?** La compra completa dentro del chat no está disponible en Argentina. Lo que sí funciona es que ChatGPT recomiende productos y lleve al cliente a la tienda para comprar. Por eso, para un comercio argentino lo importante hoy no es vender dentro del chat, sino que sus productos aparezcan bien en las respuestas.",
+      },
+      {
+        tipo: "parrafo",
+        texto:
+          "**¿Cómo hago para que ChatGPT recomiende mis productos?** No hay una forma garantizada, pero ayuda mucho tener información completa y clara publicada: fichas con medidas, materiales y lo que incluye cada producto; descripciones que respondan las preguntas de los compradores; precio y stock al día; código de barras cuando lo tengas; y políticas de envío y cambio visibles.",
+      },
+      {
+        tipo: "parrafo",
+        texto:
+          "**¿Por qué OpenAI cerró la compra dentro del chat?** OpenAI cerró la primera versión unos seis meses después de lanzarla y cambió de enfoque: recomendar productos y mandar al cliente a la tienda. Más allá de los motivos, la señal para un comercio es que estos servicios cambian rápido, así que conviene invertir en lo que sirve en cualquier canal: buena información de producto.",
+      },
+      {
+        tipo: "parrafo",
+        texto:
+          "**¿Me conviene vender en Mercado Libre o en tienda propia?** Muchas PyMEs usan las dos: Mercado Libre por el volumen de compradores y la tienda propia por el margen y la relación con el cliente. Para la IA, lo importante es que la información de los productos sea igual de completa y consistente en todos los canales. El trabajo de ordenar las fichas sirve para los dos.",
+      },
+      {
+        tipo: "parrafo",
+        texto:
+          "**¿Qué hago con las fichas de producto?** Empezá por las veinte que más venden: completá medidas, materiales, compatibilidad y lo que incluye la caja, sumá las respuestas a las preguntas que más hacen los compradores y revisá precio y stock. La IA puede ayudar a reescribirlas a partir de los datos reales, pero cada ficha la revisa una persona antes de publicarla.",
+      },
+      {
         tipo: "fuentes",
         items: [
           {
@@ -2076,11 +2428,18 @@ export const blog: Post[] = [
     titulo: "¿La IA va a reemplazar empleados? Lo que dicen los datos en 2026",
     tituloSeo: "¿La IA va a reemplazar empleados? Lo que dicen los datos",
     categoria: "Futuro del trabajo",
-    fecha: "2026-09-05",
-    fechaLabel: "5 de septiembre de 2026",
-    lectura: "9 min de lectura",
+    fecha: "2026-09-21",
+    fechaLabel: "21 de septiembre de 2026",
+    lectura: "10 min de lectura",
     resumen:
       "Casi cuatro años después de ChatGPT, ya no hace falta adivinar: hay estudios del mercado laboral con datos reales. Muestran menos destrucción de empleo de la que anuncian los titulares y un cambio más silencioso, que empieza por las tareas y por la contratación de gente joven.",
+    paraQuien: "dueños, gerentes y responsables de área de PyMEs argentinas de 5 a 50 personas. Sirve si te preguntás qué va a pasar con los puestos de tu empresa, o si tu equipo te lo pregunta a vos.",
+    claves: [
+      "**Tareas, no puestos:** la IA cambia tareas dentro de cada puesto; los datos muestran menos destrucción de empleo de la que anuncian los titulares.",
+      "**La señal de alerta:** cuesta más que entre gente joven en tareas de entrada.",
+      "**En una PyME argentina:** las tareas administrativas son las primeras en cambiar y la decisión más delicada es la próxima contratación.",
+      "**Qué hacer:** inventario de tareas de dos o tres puestos clave, decidir antes qué hacer con el tiempo liberado y hablarlo con el equipo con datos.",
+    ],
     img: "/images/blog/ia-reemplazar-empleados-datos-2026.png",
     imgLabel: "/images/blog/ia-reemplazar-empleados-datos-2026.png",
     cuerpo: [
@@ -2261,6 +2620,35 @@ export const blog: Post[] = [
           "Los datos van a seguir cambiando, y conviene revisarlos cada tanto sin dramatismo. Lo que no va a cambiar es que las empresas que ordenan sus tareas antes de que el cambio las obligue tienen más margen para decidir cómo lo atraviesan. En el [Programa INTEGRA](/programa-integra) trabajamos exactamente sobre eso: qué tareas de tu empresa conviene tocar primero, con qué criterio y con la gente adentro del proceso, no enfrente.",
       },
       {
+        tipo: "subtitulo",
+        texto: "Preguntas frecuentes",
+      },
+      {
+        tipo: "parrafo",
+        texto:
+          "**¿La IA va a reemplazar empleados en las PyMEs?** Los datos del mercado laboral muestran, por ahora, menos destrucción de empleo de la que anuncian los titulares. Lo que sí cambia es el contenido de los puestos: tareas repetitivas que pasan a hacerse con IA. En una PyME, eso suele liberar tiempo para atender mejor, vender más o controlar mejor, más que eliminar puestos.",
+      },
+      {
+        tipo: "parrafo",
+        texto:
+          "**¿Qué tareas cambian primero?** Las administrativas y repetitivas: carga de datos, redacción de respuestas tipo, resúmenes, informes y clasificación de documentos. Son tareas que hoy hace una persona a mano y que la IA puede preparar para que esa persona revise. Por eso conviene hacer un inventario de tareas de dos o tres puestos clave antes de decidir nada.",
+      },
+      {
+        tipo: "parrafo",
+        texto:
+          "**¿Por qué preocupa la contratación de gente joven?** Porque varios estudios muestran que cuesta más que entren personas jóvenes en puestos cuyas tareas de entrada son las que mejor hace la IA. Para una PyME, eso plantea una pregunta delicada: cómo se forma a la próxima generación si las tareas con las que se aprendía cambian. Conviene pensarlo antes de la próxima búsqueda.",
+      },
+      {
+        tipo: "parrafo",
+        texto:
+          "**¿Qué hago con el tiempo que se libera?** Decidirlo antes de empezar, y decírselo al equipo. Las opciones típicas son atender a más clientes, responder más rápido, controlar mejor o hacer tareas que hoy quedan pendientes. Si el tiempo liberado no tiene destino, se diluye y nadie nota la mejora, o el equipo lo interpreta como una amenaza.",
+      },
+      {
+        tipo: "parrafo",
+        texto:
+          "**¿Cómo le hablo al equipo de esto?** Con datos y sin promesas vacías: qué tareas se buscan cambiar, qué se va a hacer con el tiempo que se libere y qué no está en discusión. La gente que aprende a trabajar con IA vale más, no menos, y eso conviene decirlo. Lo peor es el silencio, porque el equipo lo completa con miedo.",
+      },
+      {
         tipo: "fuentes",
         items: [
           {
@@ -2315,11 +2703,18 @@ export const blog: Post[] = [
     slug: "google-ads-ai-max-que-revisar-campanas",
     titulo: "Google Ads AI Max: qué revisar en tus campañas de búsqueda",
     categoria: "Herramientas",
-    fecha: "2026-09-02",
-    fechaLabel: "2 de septiembre de 2026",
-    lectura: "7 min de lectura",
+    fecha: "2026-09-20",
+    fechaLabel: "20 de septiembre de 2026",
+    lectura: "9 min de lectura",
     resumen:
       "Desde este mes, Google empieza a pasar campañas de búsqueda a AI Max por su cuenta. Qué cambia en cómo se muestran tus anuncios, qué riesgos tiene para una PyME con presupuesto chico y qué revisar esta semana.",
+    paraQuien: "dueños, gerentes y responsables de área de PyMEs argentinas de 5 a 50 personas. Sirve a quien maneja las campañas de Google Ads de la empresa, o le paga a alguien para hacerlo.",
+    claves: [
+      "**Qué es AI Max:** una forma de que Google decida más cosas de tus campañas de búsqueda, incluidas las búsquedas y los textos.",
+      "**Te puede tocar aunque no hayas hecho nada:** Google empieza a pasar campañas por su cuenta.",
+      "**Riesgos para una PyME:** optimizar hacia algo que no es una venta, repartir el presupuesto, textos que no querés y clics que llegan a la página equivocada.",
+      "**Qué revisar esta semana:** si está activado, qué se mide como conversión y el informe de términos de búsqueda.",
+    ],
     img: "/images/blog/google-ads-ai-max-que-revisar-campanas.png",
     imgLabel: "/images/blog/google-ads-ai-max-que-revisar-campanas.png",
     cuerpo: [
@@ -2463,6 +2858,35 @@ export const blog: Post[] = [
           "AI Max es un ejemplo de algo que va a pasar cada vez más: herramientas que ya usás incorporan IA que toma decisiones sola, sin que nadie lo haya pedido. No hace falta resistirse, pero sí que haya alguien en la empresa que sepa qué se activó y lo revise. En el [Programa INTEGRA](/programa-integra) trabajamos eso con los equipos: que cada herramienta tenga un responsable y un momento fijo para mirar si está dando resultado.",
       },
       {
+        tipo: "subtitulo",
+        texto: "Preguntas frecuentes",
+      },
+      {
+        tipo: "parrafo",
+        texto:
+          "**¿Qué es Google Ads AI Max?** Es un conjunto de funciones de Google Ads que deja que la IA de Google decida más cosas en las campañas de búsqueda: a qué búsquedas mostrar los anuncios, qué títulos y descripciones usar y a qué página mandar los clics. Promete más resultados, pero también le quita control al anunciante, algo delicado con presupuestos chicos.",
+      },
+      {
+        tipo: "parrafo",
+        texto:
+          "**¿Cómo sé si mis campañas tienen AI Max activado?** Entrá a la configuración de cada campaña de búsqueda y revisá si AI Max y sus funciones están activados. Como Google empezó a pasar campañas por su cuenta, puede estar activado aunque nadie lo haya decidido. Si una agencia maneja tus campañas, pedile que te muestre la configuración y el informe de términos de búsqueda.",
+      },
+      {
+        tipo: "parrafo",
+        texto:
+          "**¿Conviene apagarlo?** Depende de los números. Compará el costo por conversión real —ventas o consultas, no clics— antes y después del cambio, y revisá las búsquedas que trajo y los textos que generó. Si el costo por venta mejoró y los textos dicen lo correcto, se puede dejar. Si empeoró o trae búsquedas que no sirven, conviene apagarlo.",
+      },
+      {
+        tipo: "parrafo",
+        texto:
+          "**¿Qué riesgos tiene para una PyME con poco presupuesto?** Que el sistema optimice hacia algo que no es una venta, que el presupuesto se reparta entre muchas búsquedas poco útiles, que los textos generados digan lo que no querés, que aparezcas cuando buscan a la competencia o pagues por tu propia marca, y que los clics lleguen a una página equivocada.",
+      },
+      {
+        tipo: "parrafo",
+        texto:
+          "**¿Qué mido para saber si funciona?** Lo que de verdad importa para el negocio: ventas o consultas reales, no clics ni impresiones. Revisá qué está configurado como conversión en la cuenta, porque si se mide algo que no es una venta, el sistema optimiza para eso. Después compará el costo por conversión real antes y después del cambio, durante el mismo período.",
+      },
+      {
         tipo: "fuentes",
         items: [
           {
@@ -2517,11 +2941,18 @@ export const blog: Post[] = [
     slug: "como-medir-si-ia-sirve-pyme",
     titulo: "Cómo medir si la IA le sirve a tu PyME",
     categoria: "Método",
-    fecha: "2026-08-30",
-    fechaLabel: "30 de agosto de 2026",
-    lectura: "9 min de lectura",
+    fecha: "2026-09-19",
+    fechaLabel: "19 de septiembre de 2026",
+    lectura: "10 min de lectura",
     resumen:
       "«La gente la usa bastante» no es una medición. Qué medir antes de empezar, cómo contar tiempo, calidad, errores y uso real en tareas concretas, y con qué resultados conviene adoptar, ajustar o descartar.",
+    paraQuien: "dueños, gerentes y responsables de área de PyMEs argentinas de 5 a 50 personas. Sirve si en tu empresa se usa IA pero nadie sabe si de verdad ahorra tiempo o mejora algo.",
+    claves: [
+      "**La sensación de ir más rápido no es ir más rápido:** hay que medir.",
+      "**Antes de empezar, la línea de base:** una tarea y no un área, diez casos anotados y cuántas veces por semana pasa.",
+      "**Cuatro cosas para medir:** tiempo, calidad, errores y uso real.",
+      "**Con los números, una de tres decisiones:** adoptar, ajustar o descartar.",
+    ],
     img: "/images/blog/como-medir-si-ia-sirve-pyme.png",
     imgLabel: "/images/blog/como-medir-si-ia-sirve-pyme.png",
     cuerpo: [
@@ -2747,6 +3178,35 @@ export const blog: Post[] = [
           "Medir así parece más trabajo del que vale una prueba chica. Pero es lo único que te permite contestar, dentro de tres meses, si la IA le sirve a tu empresa con un número en lugar de una impresión. En el [Programa INTEGRA](/programa-integra) la línea de base se toma antes de probar cualquier herramienta, y cada tarea termina con una de esas tres decisiones.",
       },
       {
+        tipo: "subtitulo",
+        texto: "Preguntas frecuentes",
+      },
+      {
+        tipo: "parrafo",
+        texto:
+          "**¿Cómo mido si la IA le sirve a mi empresa?** Eligiendo una tarea concreta y midiendo antes y después: cuánto tiempo lleva, cuántos resultados salen bien sin corregir, cuántos casos vuelven con errores y cuántas veces se usa de verdad la IA. Con diez casos anotados antes de empezar y la misma medición durante la prueba, ya se puede decidir con números.",
+      },
+      {
+        tipo: "parrafo",
+        texto:
+          "**¿Qué es la línea de base?** Es la medición de cómo se hace la tarea hoy, antes de usar IA: cuánto tarda cada caso, cuántas veces por semana pasa y cuántos errores hay. Sin línea de base, no hay contra qué comparar, y la decisión termina dependiendo de impresiones. Alcanza con anotar diez casos reales en una planilla durante una o dos semanas.",
+      },
+      {
+        tipo: "parrafo",
+        texto:
+          "**¿Qué resultados son razonables esperar?** Depende de la tarea. En tareas de redacción, resumen o carga de datos, es común ver ahorros de tiempo importantes cuando la instrucción está bien escrita. Pero el ahorro real incluye el tiempo de revisión, y algunas tareas no mejoran. Por eso conviene fijar antes qué resultado haría adoptar y cuál haría cortar.",
+      },
+      {
+        tipo: "parrafo",
+        texto:
+          "**¿Cómo sé si el equipo la usa de verdad?** Midiendo el uso en la tarea elegida, no en general: cuántos casos de la semana se hicieron con IA y cuántos a mano. Las estadísticas de uso de la herramienta ayudan, pero no dicen si se usó para la tarea correcta. Preguntar en la reunión semanal qué casos se hicieron con IA y cuáles no también da información útil.",
+      },
+      {
+        tipo: "parrafo",
+        texto:
+          "**¿Cuándo conviene descartar una prueba?** Cuando no llegó al mínimo que se había fijado antes de empezar, por ejemplo, si el tiempo con revisión no bajó lo suficiente o los errores aumentaron. Descartar con evidencia es un buen resultado: libera tiempo y presupuesto para la próxima tarea. Lo que no conviene es seguir probando sin cambiar nada.",
+      },
+      {
         tipo: "fuentes",
         items: [
           {
@@ -2785,11 +3245,18 @@ export const blog: Post[] = [
     slug: "que-es-agente-ia-diferencia-chatbot",
     titulo: "Qué es un agente de IA y en qué se diferencia de un chatbot",
     categoria: "Herramientas",
-    fecha: "2026-08-27",
-    fechaLabel: "27 de agosto de 2026",
-    lectura: "8 min de lectura",
+    fecha: "2026-09-18",
+    fechaLabel: "18 de septiembre de 2026",
+    lectura: "10 min de lectura",
     resumen:
       "Un chatbot te contesta. Un agente hace cosas en tus sistemas: busca, carga, manda, decide el próximo paso. Qué pueden hacer hoy de verdad en una PyME, qué todavía no, y qué controles poner antes de dejarlos actuar.",
+    paraQuien: "dueños, gerentes y responsables de área de PyMEs argentinas de 5 a 50 personas. Sirve si te ofrecen «agentes de IA» y querés entender qué son y qué controles poner.",
+    claves: [
+      "**La diferencia:** un chatbot te contesta; un agente hace cosas en tus sistemas, como buscar, cargar, mandar y decidir el próximo paso.",
+      "**Tareas donde tiene sentido:** preparar una cotización, seguir cobranzas, investigar antes de una reunión y ordenar lo que entra.",
+      "**Lo que todavía no hacen bien:** criterio comercial propio, resistir manipulaciones, evitar errores encadenados y tareas largas.",
+      "**Controles antes de darle acceso:** que proponga antes de ejecutar, acceso mínimo, nada irreversible sin una persona, límites explícitos y registro de todo.",
+    ],
     img: "/images/blog/que-es-agente-ia-diferencia-chatbot.png",
     imgLabel: "/images/blog/que-es-agente-ia-diferencia-chatbot.png",
     cuerpo: [
@@ -2963,6 +3430,35 @@ export const blog: Post[] = [
           "Los agentes van a ser cada vez más capaces, y es razonable prepararse. Pero la preparación no pasa por comprar el primero que aparece, sino por tener tareas ordenadas, datos accesibles y reglas claras, que es lo que después permite dejar actuar a un agente sin miedo. En el [Programa INTEGRA](/programa-integra) te acompañamos en ese orden: primero la tarea y el criterio, después la herramienta. Si no sabés por dónde arrancar, la Consultoría Estratégica Gratuita es para eso.",
       },
       {
+        tipo: "subtitulo",
+        texto: "Preguntas frecuentes",
+      },
+      {
+        tipo: "parrafo",
+        texto:
+          "**¿Qué es un agente de IA?** Es una IA que, además de responder, hace cosas en tus sistemas para cumplir una tarea de varios pasos: busca información, la carga en un programa, prepara un correo y decide cuál es el próximo paso. La diferencia con un chatbot es que un chatbot contesta y un agente actúa, por eso necesita controles.",
+      },
+      {
+        tipo: "parrafo",
+        texto:
+          "**¿Qué diferencia hay entre un agente y un chatbot?** Un chatbot conversa: le preguntás y responde, y lo que hagas con la respuesta depende de vos. Un agente trabaja: tiene acceso a programas, como el correo o el CRM, y puede ejecutar acciones. Muchos productos que se venden como agentes son chatbots con otro nombre; conviene preguntar qué acciones puede hacer de verdad.",
+      },
+      {
+        tipo: "parrafo",
+        texto:
+          "**¿Qué tareas de una PyME puede hacer un agente?** Tareas de varios pasos que se repiten y se pueden revisar: preparar una cotización con la lista de precios, seguir cobranzas y preparar recordatorios, investigar a un cliente antes de una reunión u ordenar los correos y documentos que entran. En todas, conviene que el agente proponga y una persona apruebe.",
+      },
+      {
+        tipo: "parrafo",
+        texto:
+          "**¿Es seguro darle acceso a un agente a los sistemas de la empresa?** Puede serlo con controles: que proponga antes de ejecutar, que tenga el acceso mínimo que la tarea necesita, que nada irreversible —pagos, envíos a clientes, borrados— se haga sin una persona, que tenga límites explícitos y que quede registro de todo lo que hizo. Sin esos controles, no conviene. Conviene empezar con permisos de sólo lectura.",
+      },
+      {
+        tipo: "parrafo",
+        texto:
+          "**¿Por dónde empiezo con agentes?** Por una tarea que ya se hace bien a mano y que está escrita paso a paso, con un agente que sólo lea y prepare borradores. Después de unas semanas, si acierta y ahorra tiempo, se le puede dar más autonomía de a poco. Empezar con un agente que haga todo solo es la forma más rápida de tener problemas.",
+      },
+      {
         tipo: "fuentes",
         items: [
           {
@@ -3001,11 +3497,18 @@ export const blog: Post[] = [
     slug: "por-donde-empezar-a-implementar-ia-en-una-empresa",
     titulo: "Por dónde empezar a implementar IA en una empresa",
     categoria: "Método",
-    fecha: "2026-08-23",
-    fechaLabel: "23 de agosto de 2026",
-    lectura: "7 min de lectura",
+    fecha: "2026-09-17",
+    fechaLabel: "17 de septiembre de 2026",
+    lectura: "8 min de lectura",
     resumen:
       "La pregunta que más me hacen no es qué herramienta usar, sino por dónde arrancar. Un método de tres pasos para elegir el primer proyecto sin quedarte paralizado en el menú de opciones.",
+    paraQuien: "dueños, gerentes y responsables de área de PyMEs argentinas de 5 a 50 personas. Sirve si querés empezar con IA y no sabés qué elegir entre tantas opciones.",
+    claves: [
+      "**El error más común:** empezar por la herramienta en lugar de por la tarea.",
+      "**Tres preguntas antes de mirar productos** y un mapa de impacto contra facilidad que se arma en una tarde.",
+      "**La facilidad no es la herramienta:** son los datos disponibles y el permiso para usarlos.",
+      "**La primera semana, día por día:** listar y medir, ubicar en el cuadro, elegir una sola tarea y escribir qué significa terminar.",
+    ],
     img: "/images/blog/11-por-donde-empezar-a-implementar-ia-en-una-empresa.png",
     imgLabel: "/images/blog/11-por-donde-empezar-a-implementar-ia-en-una-empresa.png",
     cuerpo: [
@@ -3134,6 +3637,89 @@ export const blog: Post[] = [
           "Elegir bien el primer proyecto no es el paso previo al método. Es el método. Todo lo que sigue —medir, decidir, escalar— se apoya en haber arrancado por el lugar correcto. Es exactamente la primera etapa de lo que trabajamos en el [Método INTEGRA](/programa-integra): antes de sumar una herramienta, ordenar por dónde entra.",
       },
       {
+        tipo: "subtitulo",
+        texto: "Un ejemplo del cuadro con tareas reales",
+      },
+      {
+        tipo: "parrafo",
+        texto:
+          "Así quedó el cuadro de impacto contra facilidad de una empresa de 15 personas que vende insumos industriales:",
+      },
+      {
+        tipo: "tabla",
+        titulo: "Tareas ubicadas en el cuadro",
+        columnas: ["Tarea", "Impacto", "Facilidad", "Decisión"],
+        filas: [
+          ["Armar presupuestos", "Alto: 20 horas por semana", "Alta: lista de precios en una planilla", "Elegida para probar primero"],
+          ["Responder consultas por correo", "Medio", "Alta", "Segunda en la lista"],
+          ["Pronóstico de compras", "Alto", "Baja: datos de ventas incompletos", "Ordenar datos primero"],
+          ["Publicaciones en redes", "Bajo", "Alta", "Fuera por ahora"],
+        ],
+      },
+      {
+        tipo: "parrafo",
+        texto:
+          "La tarea elegida no fue la más vistosa, sino la que combinaba más horas con datos disponibles. El pronóstico de compras tenía mucho impacto, pero sin datos ordenados la prueba iba a fallar por razones que no tenían que ver con la IA.",
+      },
+      {
+        tipo: "subtitulo",
+        texto: "Qué cuenta como «terminar»",
+      },
+      {
+        tipo: "parrafo",
+        texto:
+          "El quinto día se escribe qué significa terminar la prueba. Una buena definición tiene un número, un plazo y una decisión:",
+      },
+      {
+        tipo: "cita",
+        texto:
+          "Terminamos el viernes 28. Si el tiempo por presupuesto, con revisión incluida, baja de 25 a menos de 12 minutos y no aumentan los errores, lo adoptamos para todo el equipo de ventas. Si no, lo cortamos y probamos la segunda tarea de la lista.",
+      },
+      {
+        tipo: "parrafo",
+        texto:
+          "Para armar la lista de tareas con tiempos, usá el [mapa de tareas](/blog/mapa-de-tareas-para-elegir-que-automatizar-primero). Y para lo que viene después de la primera semana, mirá [los primeros 30 días de IA en una PyME](/blog/primeros-30-dias-de-ia-en-una-pyme-semana-por-semana) y la [guía completa para implementar IA](/blog/como-implementar-inteligencia-artificial-en-una-pyme).",
+      },
+      {
+        tipo: "parrafo",
+        texto:
+          "Si después de la primera semana todavía dudás entre dos tareas, elegí la que tenga a la persona más dispuesta a probar. Con una persona entusiasta y una tarea razonable se llega más lejos que con la tarea ideal y alguien que la prueba de mala gana. La segunda tarea va a llegar enseguida.",
+      },
+      {
+        tipo: "parrafo",
+        texto:
+          "Y no hace falta esperar a tener el mapa perfecto. Un mapa con diez tareas bien medidas alcanza para elegir la primera. Las demás se suman mientras la prueba avanza, porque probar una tarea suele mostrar otras que nadie había visto.",
+      },
+      {
+        tipo: "subtitulo",
+        texto: "Preguntas frecuentes",
+      },
+      {
+        tipo: "parrafo",
+        texto:
+          "**¿Por dónde empiezo a implementar IA en mi empresa?** Por las tareas, no por las herramientas. Hacé una lista de las tareas repetidas de cada área, con cuánto tiempo llevan, ubicalas en un cuadro de impacto contra facilidad y elegí una sola: la de mayor impacto entre las que ya se pueden probar con los datos que tenés. Después escribí qué significa terminar la prueba.",
+      },
+      {
+        tipo: "parrafo",
+        texto:
+          "**¿Qué es el mapa de impacto contra facilidad?** Es un cuadro de dos ejes donde se ubica cada tarea candidata: en uno, el impacto, como horas por mes o costo de los errores; en el otro, la facilidad para probarla, según si los datos están disponibles y si hay permiso para usarlos. Se elige la de mayor impacto entre las fáciles de probar.",
+      },
+      {
+        tipo: "parrafo",
+        texto:
+          "**¿Qué hace que una tarea sea fácil de probar con IA?** No la herramienta, sino los datos y el permiso: que la información que la tarea necesita esté en una planilla o un sistema y no en la cabeza de alguien, que se pueda usar sin problemas de confidencialidad y que el resultado se pueda revisar fácil. Una tarea con datos desordenados conviene ordenarla antes de probar.",
+      },
+      {
+        tipo: "parrafo",
+        texto:
+          "**¿Cuánto tiempo lleva elegir la primera tarea?** Una semana: dos días para listar las tareas y medir cuánto tardan, uno para ubicarlas en el cuadro, uno para elegir una sola y otro para escribir qué significa terminar. No hace falta un comité ni un estudio largo: con una tarde de trabajo de la dirección y los responsables de área, la decisión está tomada.",
+      },
+      {
+        tipo: "parrafo",
+        texto:
+          "**¿Y si elijo mal la primera tarea?** Se corta y se prueba la siguiente de la lista. Por eso conviene escribir antes qué resultado haría cortar: así, una mala elección se detecta en semanas y no en meses. Elegir mal la primera tarea no es grave; lo grave es no elegir ninguna, o probar cinco a la vez y no terminar ninguna.",
+      },
+      {
         tipo: "fuentes",
         items: [
           {
@@ -3154,164 +3740,308 @@ export const blog: Post[] = [
      ================================================================= */
   {
     slug: "como-implementar-inteligencia-artificial-en-una-pyme",
-    titulo: "Cómo implementar inteligencia artificial en una PyME",
+    titulo: "Cómo implementar IA en PyMEs de Argentina: guía paso a paso (2026)",
+    tituloSeo: "Cómo implementar IA en una PyME en Argentina: guía paso a paso 2026",
     categoria: "Método",
-    fecha: "2026-08-19",
-    fechaLabel: "19 de agosto de 2026",
-    lectura: "9 min de lectura",
+    fecha: "2026-09-16",
+    fechaLabel: "16 de septiembre de 2026",
+    actualizado: "2026-12-03",
+    actualizadoLabel: "3 de diciembre de 2026",
+    lectura: "12 min de lectura",
     resumen:
-      "No es un proyecto de sistemas ni un curso de dos días. Es un proceso de cinco etapas que convierte el entusiasmo inicial en una capacidad que la empresa conserva. La hoja de ruta completa, con lo que corresponde a cada etapa.",
+      "Implementar inteligencia artificial en una PyME no es comprar un programa ni hacer un curso: es un recorrido de cuatro tramos que termina con tareas que el equipo hace distinto todos los días. La guía completa del Método INTEGRA, con datos de las PyMEs argentinas, plazos, roles, ejemplos y los errores que conviene evitar.",
+    paraQuien:
+      "dueños, gerentes y responsables de área de PyMEs argentinas de 5 a 50 personas que quieren pasar de pruebas sueltas con ChatGPT a un cambio real en cómo trabaja la empresa.",
+    claves: [
+      "**El punto de partida en Argentina:** el 41,6 % de las PyMEs ya usa alguna IA, pero más de la mitad sigue probando sin método, casi ninguna tiene presupuesto (4 %) y muy pocas tienen reglas escritas (3,3 %).",
+      "**El Método INTEGRA en cuatro tramos:** ordenamos el punto de partida, elegimos qué probar primero, tu equipo lo prueba en su trabajo, y decidimos y dejamos todo andando.",
+      "**Plazos realistas:** unos 60 días para el primer ciclo completo, con alrededor de una hora y media por semana de cada persona involucrada.",
+      "**Lo que más pesa no es la herramienta:** es elegir bien la tarea, medir antes y después, y que la dirección participe.",
+    ],
     img: "/images/blog/14-como-implementar-ia-en-una-pyme.png",
     imgLabel: "/images/blog/14-como-implementar-ia-en-una-pyme.png",
     cuerpo: [
       {
         tipo: "parrafo",
         texto:
-          "«¿Cómo implementamos IA?» se pregunta casi siempre como si tuviera una única respuesta correcta: un software para comprar, un proveedor para contratar. No la tiene. Implementar IA en una PyME es un proceso de cinco etapas, y la mayoría de las empresas que quedan a mitad de camino se saltearon alguna sin darse cuenta.",
+          "Para implementar IA en una PyME hay que hacer cuatro cosas en orden: **ordenar el punto de partida** (qué tareas hay, qué datos se usan y quién ya usa IA), **elegir una sola tarea para probar primero**, **que el equipo la pruebe en su trabajo real con una medición antes y después**, y **decidir con esos números**: adoptarla, ajustarla o cortarla, y dejarla escrita para que no dependa de una persona. No es un proyecto de sistemas ni un curso de dos días. Es un recorrido de unas ocho semanas que convierte el entusiasmo inicial en una forma de trabajar que la empresa conserva.",
       },
       {
         tipo: "parrafo",
         texto:
-          "Hay dos modelos mentales que llevan directo al estancamiento. El primero trata la IA como un proyecto de sistemas: se compra la licencia, se hace un anuncio interno y se espera que el uso aparezca solo. El segundo la trata como un tema de capacitación: se forma a la gente y se da por hecho que el cambio en el proceso va a seguir por su cuenta — algo que [ya vimos que casi nunca pasa](/blog/capacitacion-de-ia-no-alcanza). Ninguno de los dos es un método completo. Son, a lo sumo, una etapa de cinco.",
+          "En esta guía explicamos cada tramo con lo que hay que hacer, quién lo hace, cuánto tiempo lleva y los errores más comunes. Es el mismo recorrido que seguimos con las empresas en el [Programa INTEGRA](/programa-integra), escrito para que lo puedas aplicar por tu cuenta.",
       },
       {
         tipo: "subtitulo",
-        texto: "Las cinco etapas, de punta a punta",
+        texto: "Dónde están hoy las PyMEs argentinas",
+      },
+      {
+        tipo: "parrafo",
+        texto:
+          "La encuesta nacional de [nadIA](https://nadia.ar/investigacion/encuesta-pymes.html), hecha por la Universidad Di Tella y Fundar con apoyo del BID y la Fundación Observatorio PyME sobre 402 empresas industriales y de software, muestra una foto clara: la IA ya entró, pero sin orden.",
       },
       {
         tipo: "tabla",
-        titulo: "La hoja de ruta completa",
-        columnas: ["Etapa", "Qué produce"],
+        titulo: "PyMEs argentinas e inteligencia artificial (nadIA, 2025)",
+        columnas: ["Indicador", "Resultado"],
         filas: [
-          ["1. Diagnóstico", "Un mapa honesto de qué hace la empresa hoy, con o sin IA"],
-          ["2. Priorización", "Un único primer proyecto, elegido con criterio y no por entusiasmo"],
-          ["3. Piloto", "Una prueba chica, con plazo y con criterio de éxito escrito antes de empezar"],
-          ["4. Medición y decisión", "Una decisión tomada con datos: adoptar, ajustar o cortar"],
-          ["5. Escalamiento y gobierno", "Un sistema que sigue funcionando aunque la persona que lo armó esté de vacaciones"],
+          ["Usan al menos una tecnología de IA", "41,6 %"],
+          ["De las que la usan, siguen en etapa de prueba", "56 %"],
+          ["Tienen un presupuesto asignado para IA", "4 %"],
+          ["Tienen una política de uso escrita", "3,3 %"],
+          ["Sumaron perfiles especializados", "4,5 %"],
+        ],
+      },
+      {
+        tipo: "parrafo",
+        texto:
+          "Dicho en simple: muchas empresas usan IA, pocas saben si les sirve y casi ninguna la gestiona. El problema no es de tecnología. Es de método. Y eso es una buena noticia, porque el método no depende del tamaño de la empresa ni de tener un área de sistemas.",
+      },
+      {
+        tipo: "parrafo",
+        texto:
+          "Hay dos ideas que llevan directo al estancamiento. La primera trata la IA como un proyecto de sistemas: se compra la licencia, se hace un anuncio interno y se espera que el uso aparezca solo. La segunda la trata como un tema de capacitación: se forma a la gente y se da por hecho que el trabajo va a cambiar. Las dos fallan por lo mismo: nadie decidió qué tarea se hace distinto el lunes.",
+      },
+      {
+        tipo: "subtitulo",
+        texto: "El Método INTEGRA: los cuatro tramos",
+      },
+      {
+        tipo: "tabla",
+        titulo: "El recorrido completo",
+        columnas: ["Tramo", "Qué se hace", "Qué queda al terminar"],
+        filas: [
+          ["1. Ordenamos el punto de partida", "Mapa de tareas, estado de los datos y uso actual de IA", "Una lista de tareas candidatas, con tiempos medidos"],
+          ["2. Elegimos qué probar primero", "Cuadro de impacto contra facilidad", "Una sola tarea elegida, con criterio de éxito escrito"],
+          ["3. Tu equipo lo prueba en su trabajo", "Prueba de tres a cuatro semanas con casos reales", "Números: tiempo, calidad, errores y uso"],
+          ["4. Decidimos y dejamos todo andando", "Adoptar, ajustar o cortar; documentar y repartir roles", "Una tarea que funciona sin depender de una persona"],
         ],
       },
       {
         tipo: "subtitulo",
-        texto: "Etapa 1 — Diagnóstico: dónde está la empresa hoy",
+        texto: "Tramo 1 — Ordenamos el punto de partida",
       },
       {
         tipo: "parrafo",
         texto:
-          "Antes de decidir hacia dónde ir hace falta saber desde dónde se sale, y en la mayoría de las PyMEs ese punto de partida es más avanzado de lo que dirección cree. Casi siempre ya hay uso de IA dentro de la empresa — informal, disperso, sin que nadie lo haya autorizado ni lo esté midiendo.",
+          "Antes de decidir hacia dónde ir hace falta saber desde dónde se sale, y en la mayoría de las PyMEs ese punto de partida es más avanzado de lo que la dirección cree. Casi siempre ya hay uso de IA dentro de la empresa, informal y disperso, sin que nadie lo haya autorizado ni lo esté midiendo. En este tramo se miran cuatro cosas:",
       },
       {
         tipo: "lista",
         items: [
-          "**Qué procesos existen hoy** y cuáles son manuales, repetitivos y de alto volumen.",
-          "**En qué estado están los datos** que esos procesos usan: si están en un sistema, en una planilla o en la cabeza de alguien.",
-          "**Qué se usa ya, sin permiso formal.** Casi siempre hay alguien redactando con IA o armando reportes con ella por su cuenta.",
+          "**Qué tareas existen hoy** y cuáles son manuales, repetitivas y de mucho volumen: presupuestos, respuestas a clientes, carga de datos, informes, cobranzas.",
+          "**En qué estado están los datos** que esas tareas usan: si están en un sistema, en una planilla o en la cabeza de alguien.",
+          "**Qué se usa ya, sin permiso formal.** Casi siempre hay alguien redactando con IA o armando reportes con ella por su cuenta, a veces con una cuenta personal.",
           "**Cuánto se involucra la dirección.** El compromiso de quien lidera es, en la práctica, la variable que más pesa en si el proceso avanza o se apaga.",
         ],
       },
       {
-        tipo: "subtitulo",
-        texto: "Etapa 2 — Priorización: elegir sin comité eterno",
+        tipo: "parrafo",
+        texto:
+          "La herramienta para este tramo es el [mapa de tareas](/blog/mapa-de-tareas-para-elegir-que-automatizar-primero): una planilla con cada tarea repetida, quién la hace, cuántas veces por semana y cuánto tarda. Lleva una o dos semanas completarlo bien, y casi siempre muestra tareas que nadie había anotado como problema. Si los archivos están desordenados, este es el momento de [ordenar planillas y carpetas](/blog/ordenar-planillas-y-carpetas-antes-de-usar-ia).",
       },
       {
         tipo: "parrafo",
         texto:
-          "Con el diagnóstico hecho, aparece la tentación de atacar todo a la vez. El [mapa de impacto contra facilidad de probar](/blog/por-donde-empezar-a-implementar-ia-en-una-empresa) resuelve esto en una tarde: se ordenan los candidatos en un cuadro de dos ejes y se elige uno solo, el de mayor impacto entre los que ya se pueden probar con lo que hay hoy.",
+          "En este tramo también conviene escribir las primeras reglas de uso: qué herramientas se usan, con qué cuentas y qué datos no se suben nunca. No hace falta un documento largo: alcanza con [la política de uso de IA en una página](/blog/politica-de-uso-de-ia-en-una-pagina).",
       },
       {
         tipo: "subtitulo",
-        texto: "Etapa 3 — Piloto: probar chico, medir en serio",
+        texto: "Tramo 2 — Elegimos qué probar primero",
       },
       {
         tipo: "parrafo",
         texto:
-          "Un piloto bien armado tiene tres características que casi nunca aparecen juntas cuando una empresa arranca por su cuenta: alcance acotado, plazo corto y un criterio de abandono escrito antes de empezar, no inventado después con el resultado ya sobre la mesa.",
-      },
-      {
-        tipo: "tabla",
-        titulo: "Lo que no puede faltar en un piloto",
-        columnas: ["Elemento", "Por qué"],
-        filas: [
-          [
-            "Alcance acotado a un proceso, no a un área entera",
-            "Un piloto que abarca demasiado no termina nunca, y lo que no termina no se puede evaluar",
-          ],
-          [
-            "Plazo de tres a cuatro semanas",
-            "Suficiente para ver una señal real, corto como para no perder la atención de dirección",
-          ],
-          [
-            "Criterio de éxito y de abandono, [escritos antes de empezar](/blog/cuando-abandonar-una-prueba-de-ia)",
-            "Es la única forma de que la decisión final no dependa del humor de la reunión",
-          ],
-        ],
-      },
-      {
-        tipo: "subtitulo",
-        texto: "Etapa 4 — Medición y decisión: adoptar, ajustar o cortar",
-      },
-      {
-        tipo: "parrafo",
-        texto:
-          "Al cierre del plazo hay solo tres decisiones posibles, y las tres son válidas: adoptar el cambio porque cruzó el umbral que se había definido, ajustarlo porque quedó en la zona gris y todavía no está claro, o cortarlo porque no llegó al mínimo. Lo que no es una decisión válida es «sigamos probando un poco más» sin haber cambiado nada del criterio original.",
-      },
-      {
-        tipo: "cita",
-        texto: "Una PyME no necesita más pilotos. Necesita que los pilotos que ya tiene terminen en una decisión.",
-      },
-      {
-        tipo: "subtitulo",
-        texto: "Etapa 5 — Escalamiento y gobierno: que no dependa de una persona",
-      },
-      {
-        tipo: "parrafo",
-        texto:
-          "Un piloto exitoso que vive en la cabeza de quien lo armó no es una capacidad instalada: es [un riesgo con fecha de vencimiento](/blog/adopcion-de-ia-sin-depender-de-una-persona). Escalar significa documentar lo mínimo indispensable y repartir tres roles entre personas distintas.",
+          "Con el mapa hecho, aparece la tentación de atacar todo a la vez. El [cuadro de impacto contra facilidad](/blog/por-donde-empezar-a-implementar-ia-en-una-empresa) resuelve esto en una tarde: se ubican las tareas candidatas en dos ejes y se elige una sola, la de mayor impacto entre las que ya se pueden probar con lo que hay hoy.",
       },
       {
         tipo: "lista",
         items: [
-          "**Referente de adopción**, que sostiene el método: convoca, hace seguimiento, no ejecuta todo solo.",
-          "**Dueño de cada proceso**, que decide si el cambio se adopta en su área porque después va a convivir con él todos los días.",
-          "**Dirección**, que prioriza entre áreas y ratifica los cierres cada quince días.",
+          "**Impacto:** cuántas horas por mes se van en la tarea, cuánto cuesta un error y si la demora frena ventas o cobros.",
+          "**Facilidad:** si los datos están disponibles, si el resultado se puede revisar fácil y si la persona que hace la tarea quiere probar.",
         ],
+      },
+      {
+        tipo: "parrafo",
+        texto:
+          "Antes de empezar, se escriben cuatro cosas: qué decisión va a tomar la prueba, qué se mide y contra qué, cuánto dura y quién la lleva, y **qué resultado nos haría cortar**. Esta última es la que casi nadie escribe y la que más ahorra: lo explicamos en [la pregunta que hay que hacerse antes de empezar cualquier prueba](/blog/cuando-abandonar-una-prueba-de-ia).",
+      },
+      {
+        tipo: "cita",
+        texto:
+          "Una tarea bien elegida vale más que la mejor herramienta del mercado aplicada a la tarea equivocada.",
       },
       {
         tipo: "subtitulo",
-        texto: "Cuánto tarda todo esto en una PyME real",
+        texto: "Tramo 3 — Tu equipo lo prueba en su trabajo",
+      },
+      {
+        tipo: "parrafo",
+        texto:
+          "La prueba se hace con casos reales, en el trabajo de todos los días, por las personas que hacen la tarea. Una prueba bien armada tiene tres características que casi nunca aparecen juntas cuando una empresa arranca por su cuenta:",
       },
       {
         tipo: "tabla",
-        titulo: "Un cronograma realista para el primer ciclo completo",
-        columnas: ["Semanas", "Etapa"],
+        titulo: "Lo que no puede faltar en una prueba",
+        columnas: ["Elemento", "Por qué"],
         filas: [
-          ["1 y 2", "Diagnóstico"],
-          ["3", "Priorización"],
-          ["4 a 7", "Piloto"],
-          ["8", "Medición y decisión"],
-          ["9 a 12", "Primer escalamiento y arranque del segundo piloto"],
+          ["Alcance acotado a una tarea, no a un área entera", "Una prueba que abarca demasiado no termina nunca, y lo que no termina no se puede evaluar"],
+          ["Plazo de tres a cuatro semanas", "Suficiente para ver una señal real, corto como para no perder la atención de la dirección"],
+          ["Criterio de éxito y de corte escritos antes de empezar", "Es la única forma de que la decisión final no dependa del humor de la reunión"],
         ],
       },
       {
         tipo: "parrafo",
         texto:
-          "Tres meses para el primer ciclo completo es un plazo exigente pero real, siempre que las cinco etapas se respeten en orden. El atajo más tentador —y el más caro— es saltar de la etapa 1 directo a comprar una herramienta en la etapa 3. Ahí es donde el [60 % de las organizaciones del mundo](https://media-publications.bcg.com/The-Widening-AI-Value-Gap-Sept-2025.pdf) queda estancado, según BCG: pagando la tecnología, sin haber construido nada del proceso que la sostiene.",
+          "Durante la prueba se miden cuatro cosas: **tiempo** (cuánto lleva la tarea con IA, revisión incluida), **calidad** (cuántos resultados sirven sin corregir), **errores** (cuántos casos vuelven) y **uso** (cuántas veces se usó de verdad). La medición se compara con la línea de base del tramo 1. Lo explicamos en detalle en [cómo medir si la IA le sirve a tu PyME](/blog/como-medir-si-ia-sirve-pyme) y, con una planilla simple, en [cómo calcular cuánto tiempo ahorra una tarea](/blog/como-calcular-cuanto-tiempo-ahorra-una-tarea-con-ia).",
       },
       {
         tipo: "parrafo",
         texto:
-          "Este recorrido de cinco etapas, con sus roles y su cadencia, es exactamente lo que estructura el [Método INTEGRA](/programa-integra): no un curso ni un software, sino el sistema que hace que la primera prueba no sea también la última.",
+          "Una vez por semana, una reunión corta revisa cómo va: qué funcionó, qué falló, qué se ajusta. Sin esa cadencia, la prueba se cae en la semana cuatro, con la primera urgencia. El formato está en [sesenta minutos por semana](/blog/reunion-semanal-de-adopcion-de-ia).",
+      },
+      {
+        tipo: "subtitulo",
+        texto: "Tramo 4 — Decidimos y dejamos todo andando",
+      },
+      {
+        tipo: "parrafo",
+        texto:
+          "Al cierre del plazo hay sólo tres decisiones posibles, y las tres son válidas: **adoptar** el cambio porque cruzó el umbral que se había definido, **ajustarlo** porque quedó en la zona gris y todavía no está claro, o **cortarlo** porque no llegó al mínimo. Lo que no es una decisión válida es «sigamos probando un poco más» sin haber cambiado nada del criterio original. Un corte bien cerrado también es un buen resultado: lo contamos en [descartar una iniciativa con evidencia](/blog/descartar-una-iniciativa-de-ia-con-evidencia).",
+      },
+      {
+        tipo: "parrafo",
+        texto:
+          "Si se adopta, falta lo más importante: que la tarea no dependa de quien la armó. Una tarea que vive en la cabeza de una persona es [un riesgo con fecha de vencimiento](/blog/adopcion-de-ia-sin-depender-de-una-persona). Para evitarlo se hacen dos cosas:",
+      },
+      {
+        tipo: "lista",
+        items: [
+          "**Escribir la ficha de la tarea:** la instrucción que funciona, qué información entra y cuál no, qué se revisa antes de que salga y cuál es el error típico. Se guarda en la [biblioteca del equipo](/blog/biblioteca-de-ia-del-equipo-donde-guardar-lo-que-funciona).",
+          "**Repartir tres roles:** un referente de adopción que sostiene el método, el responsable de cada tarea que decide si el cambio se adopta en su área, y la dirección, que prioriza entre áreas y ratifica las decisiones cada quince días.",
+        ],
+      },
+      {
+        tipo: "parrafo",
+        texto:
+          "Con la primera tarea andando, se vuelve al tramo 2 y se elige la siguiente. La segunda vuelta es mucho más rápida, porque el mapa, las reglas y la costumbre de medir ya están.",
+      },
+      {
+        tipo: "subtitulo",
+        texto: "Cuánto tarda y cuánto tiempo pide al equipo",
+      },
+      {
+        tipo: "tabla",
+        titulo: "Un cronograma realista para el primer ciclo",
+        columnas: ["Semanas", "Tramo", "Tiempo del equipo"],
+        filas: [
+          ["1 y 2", "Ordenamos el punto de partida", "Una o dos horas por área para el mapa de tareas"],
+          ["3", "Elegimos qué probar primero", "Una reunión de dos horas con dirección y responsables"],
+          ["4 a 7", "Tu equipo lo prueba en su trabajo", "Alrededor de una hora y media por semana por persona"],
+          ["8", "Decidimos y dejamos todo andando", "Una reunión de decisión y unas horas para escribir la ficha"],
+        ],
+      },
+      {
+        tipo: "parrafo",
+        texto:
+          "Son unos 60 días para el primer ciclo completo, que es también la duración del Programa INTEGRA. Por cuenta propia suele llevar más, porque las urgencias del día a día empujan la prueba para adelante. El atajo más tentador —y el más caro— es saltar del tramo 1 directo a comprar una herramienta. Ahí es donde el [60 % de las organizaciones del mundo](https://media-publications.bcg.com/The-Widening-AI-Value-Gap-Sept-2025.pdf) queda estancado, según BCG: pagando la tecnología, sin haber construido nada del proceso que la sostiene. El detalle de plazos por etapa está en [cuánto tarda implementar IA en una PyME](/blog/cuanto-tarda-implementar-ia-en-una-pyme-plazos-por-etapa).",
+      },
+      {
+        tipo: "subtitulo",
+        texto: "Un ejemplo: una distribuidora de 20 personas",
+      },
+      {
+        tipo: "parrafo",
+        texto:
+          "Una distribuidora de productos de limpieza recibía pedidos por WhatsApp y correo, y armar cada presupuesto llevaba unos 25 minutos, porque había que buscar precios en dos planillas. En el tramo 1, el mapa de tareas mostró que se hacían unos 60 presupuestos por semana: más de 25 horas. En el tramo 2 se eligió esa tarea, con un criterio claro: si el tiempo por presupuesto no bajaba al menos a la mitad, con revisión incluida, se cortaba.",
+      },
+      {
+        tipo: "parrafo",
+        texto:
+          "En el tramo 3, dos vendedores probaron durante cuatro semanas un proyecto de IA cargado con la lista de precios vigente y tres presupuestos modelo. En el tramo 4, con los números sobre la mesa, se adoptó: la ficha quedó escrita, la lista de precios pasó a tener una persona responsable de actualizarla y la siguiente tarea elegida fue el seguimiento de los presupuestos sin respuesta. Es un ejemplo ilustrativo de cómo se ve el recorrido; los números de cada empresa cambian.",
+      },
+      {
+        tipo: "subtitulo",
+        texto: "Qué herramienta usar y cuánto cuesta",
+      },
+      {
+        tipo: "parrafo",
+        texto:
+          "La herramienta se elige al final, en función de la tarea. Para la mayoría de las PyMEs alcanza con una herramienta general —ChatGPT, Claude o Gemini— en un plan de trabajo, para las personas que hacen la tarea elegida. Si la empresa ya trabaja con Google Workspace o Microsoft 365, conviene mirar primero lo que trae su plan. Lo comparamos en [ChatGPT, Gemini o Claude: cuál conviene](/blog/chatgpt-gemini-claude-cual-conviene-empresa-septiembre).",
+      },
+      {
+        tipo: "parrafo",
+        texto:
+          "El costo más grande no es la licencia, sino el tiempo del equipo. Las cuatro partidas reales —licencias, tiempo del equipo, acompañamiento externo y automatizaciones— están en [cuánto cuesta implementar IA en una PyME](/blog/cuanto-cuesta-implementar-ia-pyme-2026). Si tu empresa califica, el programa [Kit 4.0](/blog/kit-4-0-ia-como-acceder-hasta-15-millones-pyme) puede cofinanciar parte del proyecto.",
+      },
+      {
+        tipo: "subtitulo",
+        texto: "Los errores más comunes",
+      },
+      {
+        tipo: "lista",
+        items: [
+          "**Empezar por la herramienta** en lugar de por la tarea.",
+          "**Probar cinco cosas a la vez** y no terminar ninguna. Una prueba activa por área es el límite sano.",
+          "**No medir antes de empezar,** y después no poder decir si mejoró.",
+          "**Delegar todo en «el que sabe de IA»** y que la dirección no participe.",
+          "**No escribir lo que funciona,** y que todo dependa de una persona.",
+        ],
+      },
+      {
+        tipo: "parrafo",
+        texto:
+          "Los desarrollamos uno por uno en [errores comunes al implementar IA en una PyME](/blog/errores-comunes-al-implementar-ia-en-una-pyme).",
+      },
+      {
+        tipo: "subtitulo",
+        texto: "Cuándo conviene hacerlo acompañado",
+      },
+      {
+        tipo: "parrafo",
+        texto:
+          "El recorrido se puede hacer por cuenta propia, y esta guía tiene todo lo necesario. Conviene acompañamiento cuando la dirección no tiene tiempo para sostener la cadencia semanal, cuando ya hubo pruebas que no terminaron en nada o cuando el equipo desconfía. En el [Programa INTEGRA](/programa-integra) hacemos los cuatro tramos en 60 días, de forma remota, con alrededor de una hora y media por semana de cada persona y una hora cada quince días de la dirección. Garantizamos al menos cinco automatizaciones funcionando, pero el objetivo es otro: que el equipo aprenda a encontrar, probar y decidir las siguientes por su cuenta. Podés conversarlo en una Consultoría Estratégica Gratuita.",
+      },
+      {
+        tipo: "subtitulo",
+        texto: "Preguntas frecuentes",
+      },
+      {
+        tipo: "parrafo",
+        texto:
+          "**¿Por dónde empiezo a implementar IA en mi PyME?** Por un mapa de tareas: una lista de las tareas repetidas de cada área, con quién las hace, cuántas veces por semana y cuánto tardan. Con eso se elige una sola tarea para probar primero, la de mayor impacto entre las que ya se pueden probar con lo que hay. Empezar por la herramienta, en cambio, suele terminar en suscripciones que nadie usa.",
+      },
+      {
+        tipo: "parrafo",
+        texto:
+          "**¿Cuánto tarda implementar IA en una PyME?** El primer ciclo completo —ordenar el punto de partida, elegir la tarea, probarla y decidir— lleva unos 60 días cuando hay una cadencia semanal y la dirección participa. Por cuenta propia suele llevar más, porque las urgencias empujan la prueba. Las siguientes tareas son más rápidas, porque el mapa, las reglas y la costumbre de medir ya están.",
+      },
+      {
+        tipo: "parrafo",
+        texto:
+          "**¿Cuánto cuesta implementar inteligencia artificial en una PyME argentina?** Las licencias de una herramienta general cuestan unos 20 a 30 dólares por persona por mes en planes de trabajo, y sólo hacen falta para quienes hacen la tarea elegida. El costo más grande es el tiempo del equipo: alrededor de una hora y media por semana por persona durante la prueba. A eso se suma, si se elige, el acompañamiento externo.",
+      },
+      {
+        tipo: "parrafo",
+        texto:
+          "**¿Necesito un área de sistemas o un programador?** No para empezar. Las primeras tareas suelen resolverse con una herramienta general de IA, una planilla ordenada y una instrucción bien escrita. Hace falta ayuda técnica cuando se quiere conectar la IA con un sistema propio o armar automatizaciones con muchos pasos. Lo que sí hace falta siempre es alguien que conozca bien la tarea.",
+      },
+      {
+        tipo: "parrafo",
+        texto:
+          "**¿Qué pasa si la prueba no funciona?** Se corta, y es un buen resultado si se cortó con evidencia: se ahorró tiempo y plata, y se aprendió algo sobre la tarea, los datos o la herramienta. Lo importante es haber escrito antes qué resultado haría cortar, para que la decisión no dependa del humor de la reunión. Después se elige la siguiente tarea del mapa.",
+      },
+      {
+        tipo: "parrafo",
+        texto:
+          "**¿La IA va a reemplazar a mi equipo?** En las PyMEs que acompañamos, lo que cambia son tareas, no puestos: se libera tiempo de trabajo repetitivo para atender mejor, vender más o controlar mejor. Conviene decidir antes qué se va a hacer con ese tiempo y decírselo al equipo con claridad, porque el miedo al reemplazo es uno de los principales frenos para que la gente pruebe.",
       },
       {
         tipo: "fuentes",
         items: [
-          {
-            label: "McKinsey — The State of AI, 2025",
-            url: "https://www.mckinsey.com/capabilities/quantumblack/our-insights/the-state-of-ai",
-          },
-          {
-            label: "BCG — The Widening AI Value Gap, septiembre de 2025",
-            url: "https://media-publications.bcg.com/The-Widening-AI-Value-Gap-Sept-2025.pdf",
-          },
+          { label: "nadIA — Encuesta nacional sobre IA en PyMEs (UTDT, Fundar, BID y Fundación Observatorio PyME)", url: "https://nadia.ar/investigacion/encuesta-pymes.html" },
+          { label: "McKinsey — The State of AI, 2025", url: "https://www.mckinsey.com/capabilities/quantumblack/our-insights/the-state-of-ai" },
+          { label: "BCG — The Widening AI Value Gap, septiembre de 2025", url: "https://media-publications.bcg.com/The-Widening-AI-Value-Gap-Sept-2025.pdf" },
         ],
       },
     ],
@@ -3324,11 +4054,18 @@ export const blog: Post[] = [
     slug: "chatgpt-para-empresas-que-se-puede-y-que-no",
     titulo: "ChatGPT para empresas: qué se puede hacer y qué no",
     categoria: "Herramientas",
-    fecha: "2026-08-14",
-    fechaLabel: "14 de agosto de 2026",
+    fecha: "2026-09-15",
+    fechaLabel: "15 de septiembre de 2026",
     lectura: "8 min de lectura",
     resumen:
       "La pregunta no es si ChatGPT sirve para tu empresa. Es para qué sirve y dónde empieza a fallar sin avisar. Un mapa práctico de lo que funciona casi solo, lo que funciona con supervisión y lo que todavía no conviene delegarle.",
+    paraQuien: "dueños, gerentes y responsables de área de PyMEs argentinas de 5 a 50 personas. Sirve si tu equipo ya usa ChatGPT y querés saber en qué confiar y en qué no.",
+    claves: [
+      "**La frontera es irregular:** ChatGPT hace muy bien algunas tareas y falla sin avisar en otras parecidas.",
+      "**Casi sin supervisión:** redactar, resumir, ordenar ideas y cambiar el tono de un texto.",
+      "**Siempre con revisión:** números, datos de clientes, todo lo que sale de la empresa.",
+      "**Todavía no conviene delegarle:** decisiones legales sin abogado, datos sensibles en cuentas personales y tareas donde un error no se nota a tiempo.",
+    ],
     img: "/images/blog/13-chatgpt-para-empresas-que-se-puede-y-que-no.png",
     imgLabel: "/images/blog/13-chatgpt-para-empresas-que-se-puede-y-que-no.png",
     cuerpo: [
@@ -3457,6 +4194,85 @@ export const blog: Post[] = [
           "Antes de invertir tiempo real en una tarea nueva, vale la pena aplicar la [prueba del sobre cerrado](/blog/de-la-idea-al-proyecto-de-ia): probarla a mano diez veces y ver si el resultado es consistente. Si en esos diez intentos aparecen errores erráticos que no podés explicar, probablemente estés parado sobre uno de esos salientes de la frontera irregular, y conviene recortar la tarea a la parte que sí funciona de manera confiable.",
       },
       {
+        tipo: "subtitulo",
+        texto: "Tareas concretas de una PyME, ubicadas en el mapa",
+      },
+      {
+        tipo: "tabla",
+        titulo: "Qué se puede hacer con ChatGPT en una PyME",
+        columnas: ["Tarea", "Nivel de confianza", "Qué revisar"],
+        filas: [
+          ["Redactar un correo a un proveedor", "Alto", "Tono y datos del pedido"],
+          ["Resumir una reunión a partir de notas", "Alto", "Que no falten decisiones"],
+          ["Armar un presupuesto con la lista de precios", "Medio", "Cada precio y cada cálculo"],
+          ["Responder un reclamo de cliente", "Medio", "Que no prometa nada fuera de la política"],
+          ["Interpretar una cláusula de un contrato", "Bajo", "Siempre con un abogado"],
+          ["Calcular impuestos o liquidaciones", "Bajo", "Siempre con el contador"],
+        ],
+      },
+      {
+        tipo: "subtitulo",
+        texto: "Cómo pedirle para que se equivoque menos",
+      },
+      {
+        tipo: "lista",
+        items: [
+          "**Dale los datos,** no le pidas que los busque o los recuerde.",
+          "**Pedile que marque lo que no sabe** en lugar de completarlo.",
+          "**Pedile que muestre el cálculo** cuando hay números.",
+          "**Dale un ejemplo bueno** de lo que esperás.",
+        ],
+      },
+      {
+        tipo: "cita",
+        texto:
+          "Con esta lista de precios y este pedido, armá el presupuesto. Mostrá el cálculo de cada línea. Si un producto no está en la lista, marcalo con «FALTA PRECIO» y no lo completes.",
+      },
+      {
+        tipo: "parrafo",
+        texto:
+          "Para revisar lo que hace la IA con un método, usá la [lista de control de siete revisiones](/blog/lista-de-control-para-revisar-lo-que-escribe-la-ia). Y si querés ejemplos por área, la [guía para usar ChatGPT en una PyME argentina](/blog/como-usar-chatgpt-en-una-pyme-argentina-guia-por-area) tiene tareas e instrucciones listas.",
+      },
+      {
+        tipo: "parrafo",
+        texto:
+          "Con el tiempo, cada empresa arma su propio mapa: qué tareas se le dan a ChatGPT con confianza, cuáles con revisión y cuáles no. Conviene escribirlo y guardarlo junto con las reglas de uso, para que quien entra a trabajar no tenga que descubrirlo equivocándose con un cliente.",
+      },
+      {
+        tipo: "parrafo",
+        texto:
+          "Ese mapa cambia con el tiempo: lo que hoy necesita revisión, en unos meses puede necesitar menos, y al revés. Por eso conviene revisarlo cada tres meses, con ejemplos reales de lo que salió bien y de lo que hubo que corregir en ese período.",
+      },
+      {
+        tipo: "subtitulo",
+        texto: "Preguntas frecuentes",
+      },
+      {
+        tipo: "parrafo",
+        texto:
+          "**¿Para qué sirve ChatGPT en una empresa?** Para tareas de texto y de orden: redactar correos y respuestas, resumir reuniones y documentos, ordenar ideas, preparar borradores de presupuestos o informes y cambiar el tono de un texto. En esas tareas ahorra mucho tiempo. Donde hay números, datos de clientes o decisiones importantes, sirve igual, pero siempre con revisión de una persona.",
+      },
+      {
+        tipo: "parrafo",
+        texto:
+          "**¿Qué no conviene hacer con ChatGPT en una empresa?** Tomar decisiones legales o impositivas sin que las revise un profesional, cargar datos sensibles en una cuenta personal gratuita y delegarle tareas donde un error no se detecta a tiempo, como números que parecen correctos. Tampoco conviene usarlo como buscador de verdades: puede dar respuestas seguras y equivocadas. Ahí, siempre conviene una revisión cuidadosa.",
+      },
+      {
+        tipo: "parrafo",
+        texto:
+          "**¿Por qué ChatGPT a veces se equivoca con seguridad?** Porque genera respuestas probables a partir de lo que aprendió y de lo que le das, sin comprobar si son ciertas. Cuando le falta información, puede completarla con algo que suena bien pero es falso. Por eso conviene darle los datos, pedirle que marque lo que no sabe y revisar todo lo que va a salir de la empresa.",
+      },
+      {
+        tipo: "parrafo",
+        texto:
+          "**¿Es seguro usar ChatGPT con información de la empresa?** Con un plan de trabajo, como ChatGPT Business, y reglas claras, sí: los datos no se usan para entrenar por defecto y hay administración de cuentas. Con cuentas personales gratuitas, conviene no cargar datos de clientes ni información interna sensible. Y hay datos que no se suben nunca, como contraseñas o datos de tarjetas.",
+      },
+      {
+        tipo: "parrafo",
+        texto:
+          "**¿Cómo decido caso por caso si una tarea se le puede dar a ChatGPT?** Con dos preguntas: ¿un error en esta tarea se detecta fácil al revisar? y ¿cuánto cuesta si se escapa? Si el error se ve fácil y cuesta poco, se puede delegar con una revisión rápida. Si el error es difícil de ver o cuesta mucho, se usa sólo como borrador y una persona revisa todo con cuidado.",
+      },
+      {
         tipo: "fuentes",
         items: [
           {
@@ -3480,11 +4296,18 @@ export const blog: Post[] = [
     titulo: "15 ejemplos reales de inteligencia artificial aplicada a PyMEs",
     tituloSeo: "15 ejemplos reales de IA aplicada a PyMEs",
     categoria: "Casos",
-    fecha: "2026-08-09",
-    fechaLabel: "9 de agosto de 2026",
-    lectura: "10 min de lectura",
+    fecha: "2026-09-14",
+    fechaLabel: "14 de septiembre de 2026",
+    lectura: "8 min de lectura",
     resumen:
       "Nada de casos de Silicon Valley. Quince ejemplos concretos, agrupados por área, de cómo empresas de veinte a quinientas personas ya usan IA en el día a día — con el problema que resolvían y el resultado que buscaban.",
+    paraQuien: "dueños, gerentes y responsables de área de PyMEs argentinas de 5 a 50 personas. Sirve si querés ver qué hacen otras empresas con IA antes de elegir por dónde empezar en la tuya.",
+    claves: [
+      "**Quince ejemplos concretos,** agrupados por área: atención al cliente, administración, ventas, operaciones, recursos humanos y compras.",
+      "**Lo que tienen en común:** son repetitivos y de mucho volumen, hoy los hace una persona a mano y se miden con un número simple.",
+      "**Ninguno reemplaza a una persona:** cambian tareas, no puestos.",
+      "**Cómo elegir cuál probar primero** en tu empresa, con el mapa de tareas.",
+    ],
     img: "/images/blog/12-quince-ejemplos-reales-de-ia-en-pymes.png",
     imgLabel: "/images/blog/12-quince-ejemplos-reales-de-ia-en-pymes.png",
     cuerpo: [
@@ -3665,6 +4488,89 @@ export const blog: Post[] = [
           "Si al leer la lista pensaste «nosotros hacemos tres de estas cosas a mano todavía», esa reacción es exactamente el punto de partida del [Método INTEGRA](/programa-integra): convertir esa lista mental en una prueba concreta, con fecha y con resultado.",
       },
       {
+        tipo: "subtitulo",
+        texto: "Cómo adaptar un ejemplo a tu empresa",
+      },
+      {
+        tipo: "parrafo",
+        texto:
+          "Un ejemplo de otra empresa sirve como punto de partida, no como receta. Para adaptarlo, hacé estas cuatro preguntas:",
+      },
+      {
+        tipo: "lista",
+        items: [
+          "**¿Tenemos esa tarea, con ese volumen?** Si en tu empresa pasa dos veces por mes, no vale la pena.",
+          "**¿Dónde están los datos que necesita?** En una planilla, en un sistema o en la cabeza de alguien.",
+          "**¿Quién la hace hoy y quiere probar?** Sin esa persona, la prueba no arranca.",
+          "**¿Cómo vamos a saber si funcionó?** Con qué número y en cuánto tiempo.",
+        ],
+      },
+      {
+        tipo: "subtitulo",
+        texto: "Más ejemplos, contados en detalle",
+      },
+      {
+        tipo: "parrafo",
+        texto:
+          "Publicamos casos completos por rubro, con la tarea, la instrucción y cómo se midió:",
+      },
+      {
+        tipo: "lista",
+        items: [
+          "[Un taller metalúrgico y sus cotizaciones](/blog/ejemplo-taller-metalurgico-cotizaciones-con-ia).",
+          "[Una distribuidora y sus pedidos por WhatsApp](/blog/ejemplo-distribuidora-pedidos-por-whatsapp-con-ia).",
+          "[Un estudio contable y la documentación de clientes](/blog/ejemplo-estudio-contable-documentacion-de-clientes-con-ia).",
+          "[Una tienda online y sus fichas de producto](/blog/ejemplo-tienda-online-fichas-de-producto-con-ia).",
+          "[Un hotel pequeño y las consultas de huéspedes](/blog/ejemplo-hotel-pequeno-consultas-de-huespedes-con-ia).",
+          "[Un estudio de arquitectura y sus propuestas](/blog/ejemplo-estudio-de-arquitectura-propuestas-con-ia).",
+          "[Una agropecuaria y el asesoramiento de insumos](/blog/ejemplo-agropecuaria-asesoramiento-de-insumos-con-ia).",
+        ],
+      },
+      {
+        tipo: "parrafo",
+        texto:
+          "Y si querés las instrucciones listas para copiar, tenemos [25 instrucciones para ChatGPT listas para usar en una PyME](/blog/25-instrucciones-para-chatgpt-listas-para-usar-en-una-pyme).",
+      },
+      {
+        tipo: "parrafo",
+        texto:
+          "Un consejo para leer estos ejemplos: no busques el más sofisticado, sino el que se parezca más a una queja que escuchás seguido en tu empresa. «Tardamos mucho en los presupuestos», «nadie contesta a tiempo», «siempre se equivocan en la carga». Detrás de cada queja repetida suele haber una tarea que la IA puede ayudar a resolver.",
+      },
+      {
+        tipo: "parrafo",
+        texto:
+          "Y cuando elijas uno, empezá por la versión más simple: la IA prepara un borrador y una persona lo revisa. Las versiones automáticas, con bots o integraciones, tienen sentido después, cuando la tarea ya demostró que funciona con revisión. Saltar ese paso es uno de los errores más caros que vemos en las PyMEs.",
+      },
+      {
+        tipo: "subtitulo",
+        texto: "Preguntas frecuentes",
+      },
+      {
+        tipo: "parrafo",
+        texto:
+          "**¿Qué ejemplos de IA aplicada a PyMEs funcionan mejor?** Los que atacan tareas repetitivas y de mucho volumen que hoy hace una persona a mano: responder consultas frecuentes, armar presupuestos, extraer datos de facturas, preparar recordatorios de cobranza, resumir reuniones o redactar fichas de producto. Funcionan porque se miden con un número simple y el resultado se puede revisar fácil.",
+      },
+      {
+        tipo: "parrafo",
+        texto:
+          "**¿La IA reemplaza personas en estos ejemplos?** No. En los quince ejemplos, la IA prepara y una persona revisa, decide y envía. Lo que cambia es el tiempo que la persona dedica a la parte repetitiva de la tarea, que se libera para atender mejor, vender más o controlar mejor. Por eso conviene decidir antes qué se va a hacer con ese tiempo.",
+      },
+      {
+        tipo: "parrafo",
+        texto:
+          "**¿Cuál de los ejemplos conviene probar primero?** El que en tu empresa combine más horas por mes con datos disponibles y una persona dispuesta a probar. Para saberlo, hacé un mapa de tareas: lista de tareas repetidas, cuánto tardan y cuántas veces por semana pasan. Después ubicalas en un cuadro de impacto contra facilidad y elegí una sola.",
+      },
+      {
+        tipo: "parrafo",
+        texto:
+          "**¿Necesito herramientas especiales para estos ejemplos?** Para la mayoría, no: alcanza con una herramienta general de IA, como ChatGPT, Claude o Gemini, en un plan de trabajo, más una planilla ordenada y una instrucción bien escrita. Las herramientas específicas o las automatizaciones tienen sentido después, cuando la tarea ya demostró que funciona y se quiere ahorrar más tiempo.",
+      },
+      {
+        tipo: "parrafo",
+        texto:
+          "**¿Cuánto tiempo se ahorra con estos ejemplos?** Depende de cómo se hace la tarea hoy, del volumen y de cuánto hay que revisar. Lo único confiable es medir en tu empresa: cuánto tarda la tarea antes y cuánto con IA, revisión incluida, durante dos o tres semanas. Así se sabe si el ahorro justifica adoptarla o conviene probar otra.",
+      },
+      {
         tipo: "fuentes",
         items: [
           {
@@ -3683,11 +4589,18 @@ export const blog: Post[] = [
     slug: "auditar-suscripciones-de-ia-pyme",
     titulo: "Por qué tu PyME paga suscripciones de IA que no usa",
     categoria: "Costos",
-    fecha: "2026-08-04",
-    fechaLabel: "4 de agosto de 2026",
-    lectura: "7 min de lectura",
+    fecha: "2026-09-13",
+    fechaLabel: "13 de septiembre de 2026",
+    lectura: "8 min de lectura",
     resumen:
       "Nadie decidió gastar eso. Se fue acumulando: una prueba acá, una licencia allá, un plan que se duplicó. Cómo hacer el inventario completo en una tarde y qué hacer con lo que aparece.",
+    paraQuien: "dueños, gerentes y responsables de área de PyMEs argentinas de 5 a 50 personas. Sirve a quien paga las tarjetas y las suscripciones de la empresa y sospecha que hay gastos de IA que nadie usa.",
+    claves: [
+      "**El gasto en IA está repartido en cinco lugares:** extractos, áreas, facturas de software, accesos y asientos contratados.",
+      "**El inventario se hace en una tarde,** con cuatro columnas que convierten la lista en una decisión.",
+      "**Gastar no es lo mismo que adoptar:** una licencia pagada no es una tarea que cambió.",
+      "**Qué hacer con lo que aparece:** dar de baja lo que nadie tocó en 60 días, consolidar en cuentas de empresa, ajustar asientos y poner un responsable por herramienta.",
+    ],
     img: "/images/blog/01-suscripciones-ia-no-usadas.png",
     imgLabel: "/images/blog/01-suscripciones-ia-no-usadas.png",
     cuerpo: [
@@ -3852,6 +4765,68 @@ export const blog: Post[] = [
           "Si al terminar la planilla te queda la sensación de que estás pagando bastante y decidiendo poco, ese es exactamente el punto de partida del [Método INTEGRA](/programa-integra): ordenar lo que ya hay antes de sumar una herramienta más.",
       },
       {
+        tipo: "subtitulo",
+        texto: "Un ejemplo de lo que suele aparecer",
+      },
+      {
+        tipo: "tabla",
+        titulo: "Inventario típico de una PyME de 25 personas",
+        columnas: ["Herramienta", "Quién la paga", "Uso real", "Decisión"],
+        filas: [
+          ["Plan de equipo de una herramienta general, 10 asientos", "Administración", "4 personas la usan todas las semanas", "Bajar a 5 asientos"],
+          ["Plan personal de otra herramienta, con tarjeta de la empresa", "Una vendedora", "Uso diario para presupuestos", "Pasar a cuenta de empresa"],
+          ["Herramienta de notas de reuniones", "Un gerente", "Sin uso en 90 días", "Dar de baja"],
+          ["Generador de imágenes", "Marketing", "Uso mensual", "Mantener, revisar en 3 meses"],
+        ],
+      },
+      {
+        tipo: "subtitulo",
+        texto: "Cómo evitar que vuelva a pasar",
+      },
+      {
+        tipo: "lista",
+        items: [
+          "**Una regla de compra:** ninguna suscripción nueva sin una tarea escrita que resuelve y un responsable.",
+          "**Todo con cuentas y tarjeta de la empresa,** nunca con cuentas personales.",
+          "**Una revisión cada tres meses,** de media hora, con el mismo inventario.",
+          "**Avisos de renovación** a una casilla que alguien lea.",
+        ],
+      },
+      {
+        tipo: "parrafo",
+        texto:
+          "Para comparar antes de pagar algo nuevo, usá la [grilla de ocho preguntas](/blog/grilla-de-8-preguntas-para-comparar-herramientas-de-ia). Para saber qué se puede hacer gratis y cuándo conviene pagar, mirá [qué se puede hacer gratis con IA](/blog/que-se-puede-hacer-gratis-con-ia-y-cuando-conviene-pagar). Y para el presupuesto completo, [cuánto cuesta implementar IA en una PyME](/blog/cuanto-cuesta-implementar-ia-pyme-2026).",
+      },
+      {
+        tipo: "subtitulo",
+        texto: "Preguntas frecuentes",
+      },
+      {
+        tipo: "parrafo",
+        texto:
+          "**¿Cómo sé cuánto gasta mi empresa en IA?** Revisando cinco lugares: los extractos de tarjetas de los últimos doce meses, una pregunta a cada responsable de área, las facturas de proveedores de software, la lista de accesos a herramientas y el detalle de asientos contratados contra asientos activos. El gasto casi nunca está en una sola línea del presupuesto: está repartido.",
+      },
+      {
+        tipo: "parrafo",
+        texto:
+          "**¿Qué suscripciones de IA conviene dar de baja?** Las que nadie usó en los últimos 60 días, las duplicadas que resuelven la misma tarea y los asientos de personas que no las usan. Antes de dar de baja, conviene preguntar al responsable de cada herramienta para qué se contrató y si hay algo guardado que haya que exportar, como instrucciones o documentos.",
+      },
+      {
+        tipo: "parrafo",
+        texto:
+          "**¿Cuánto tiempo lleva hacer el inventario?** Una tarde: dos o tres horas para juntar los extractos, preguntar a cada área y armar la planilla con cuatro columnas —herramienta, quién la paga, uso real y decisión—, y una hora para decidir. Después, una revisión de media hora cada tres meses mantiene el inventario al día sin esfuerzo.",
+      },
+      {
+        tipo: "parrafo",
+        texto:
+          "**¿Por qué aparecen suscripciones que nadie usa?** Porque nadie decidió gastar eso: se fue acumulando. Alguien contrató una prueba que siguió debitándose, otro sumó un plan personal con la tarjeta de la empresa, un plan de equipo se compró con más asientos de los necesarios. Sin un responsable por herramienta y una revisión periódica, el gasto crece solo.",
+      },
+      {
+        tipo: "parrafo",
+        texto:
+          "**¿Gastar más en IA significa usarla más?** No. Gastar no es lo mismo que adoptar: una licencia pagada no es una tarea que cambió. Muchas empresas con varias suscripciones tienen poco uso real, y otras con una sola herramienta bien usada ahorran mucho tiempo. Lo que importa es cuántas tareas se hacen distinto, no cuántas herramientas se pagan.",
+      },
+      {
         tipo: "fuentes",
         items: [
           {
@@ -3874,11 +4849,18 @@ export const blog: Post[] = [
     slug: "capacitacion-de-ia-no-alcanza",
     titulo: "Tu equipo usa ChatGPT pero nada cambió",
     categoria: "Adopción",
-    fecha: "2026-07-31",
-    fechaLabel: "31 de julio de 2026",
-    lectura: "7 min de lectura",
+    fecha: "2026-09-12",
+    fechaLabel: "12 de septiembre de 2026",
+    lectura: "8 min de lectura",
     resumen:
       "Capacitaste a cuarenta personas, salieron entusiasmadas y tres meses después los indicadores son idénticos. No es que la capacitación esté mal: es que sola no alcanza. Qué le falta alrededor.",
+    paraQuien: "dueños, gerentes y responsables de área de PyMEs argentinas de 5 a 50 personas. Sirve si ya capacitaste a tu equipo en IA y los resultados no cambiaron.",
+    claves: [
+      "**La capacitación sola no alcanza:** el problema es lo que pasa el lunes siguiente.",
+      "**Tres razones por las que el efecto se apaga:** no hay dónde aplicarlo, nadie decidió qué se hace distinto y no hay quien lo sostenga.",
+      "**El test de las dos semanas:** si a los quince días nadie cambió una tarea, la capacitación quedó en entusiasmo.",
+      "**Una formación que sí funciona** está atada a tareas reales, tiene seguimiento y empieza por la dirección.",
+    ],
     img: "/images/blog/02-chatgpt-y-nada-cambio.png",
     imgLabel: "/images/blog/02-chatgpt-y-nada-cambio.png",
     cuerpo: [
@@ -3993,6 +4975,99 @@ export const blog: Post[] = [
           "Por eso, cuando me piden una capacitación, la primera pregunta que hago no es cuántas personas son ni cuántas horas quieren. Es qué proceso esperan que esté funcionando distinto dentro de dos meses. Si hay respuesta, la formación va a rendir. Si no la hay, lo que hace falta primero no es una [capacitación](/servicios/speaker-y-capacitador): es decidir.",
       },
       {
+        tipo: "subtitulo",
+        texto: "Cómo convertir una capacitación en tareas que cambian",
+      },
+      {
+        tipo: "parrafo",
+        texto:
+          "La diferencia entre una capacitación que se olvida y una que cambia el trabajo está en lo que pasa antes y después del curso:",
+      },
+      {
+        tipo: "lista",
+        items: [
+          "**Antes:** cada participante llega con una tarea propia que hoy le lleva mucho tiempo, elegida con su responsable.",
+          "**Durante:** los ejercicios se hacen con esas tareas, no con ejemplos genéricos.",
+          "**Al terminar:** cada persona se va con una instrucción que funciona para su tarea y un compromiso de usarla dos semanas.",
+          "**Después:** una revisión corta a las dos semanas, con números: cuántas veces la usó, cuánto tiempo ahorró, qué falló.",
+        ],
+      },
+      {
+        tipo: "subtitulo",
+        texto: "Qué tiene que saber cada puesto",
+      },
+      {
+        tipo: "parrafo",
+        texto:
+          "No todos necesitan aprender lo mismo. Quien atiende clientes necesita redactar respuestas con el tono de la empresa y saber qué no prometer; quien hace administración, extraer datos y revisar números; quien dirige, decidir con evidencia y sostener el método. Lo desarrollamos en [capacitación en IA por puesto](/blog/capacitacion-en-ia-por-puesto-que-tiene-que-saber-cada-rol).",
+      },
+      {
+        tipo: "cita",
+        texto:
+          "Una capacitación funcionó si, dos semanas después, al menos una tarea de cada participante se hace distinto. Todo lo demás es entusiasmo.",
+      },
+      {
+        tipo: "parrafo",
+        texto:
+          "En el [Programa INTEGRA](/programa-integra) la formación está atada desde el primer día a tareas reales del equipo, con una revisión semanal que sostiene el cambio. Es lo que hace que lo aprendido el martes se use el lunes siguiente.",
+      },
+      {
+        tipo: "subtitulo",
+        texto: "Qué preguntarle a quien te ofrece una capacitación",
+      },
+      {
+        tipo: "lista",
+        items: [
+          "**¿Trabajamos con tareas reales de mi equipo** o con ejemplos generales?",
+          "**¿Qué pasa después del curso:** hay seguimiento, revisión o acompañamiento?",
+          "**¿Cómo vamos a saber si sirvió,** con qué número y cuándo?",
+          "**¿Hay una parte para la dirección,** o sólo para el equipo?",
+        ],
+      },
+      {
+        tipo: "parrafo",
+        texto:
+          "Si las respuestas son vagas, la capacitación probablemente deje entusiasmo y poco más. Si son concretas, vale la pena.",
+      },
+      {
+        tipo: "subtitulo",
+        texto: "Un ejemplo de lo que cambia con el seguimiento",
+      },
+      {
+        tipo: "parrafo",
+        texto:
+          "Una empresa de servicios capacitó a sus doce administrativos en una jornada. A las dos semanas, sólo dos usaban la IA en su trabajo. En lugar de volver a capacitar, eligieron una tarea por persona —el informe semanal, los recordatorios de pago, la carga de facturas—, le dieron a cada uno una hora protegida por semana para probar y armaron una revisión de quince minutos los viernes. Al mes, nueve de los doce tenían al menos una tarea que hacían distinto. El contenido de la capacitación era el mismo; lo que cambió fue lo que pasaba después.",
+      },
+      {
+        tipo: "subtitulo",
+        texto: "Preguntas frecuentes",
+      },
+      {
+        tipo: "parrafo",
+        texto:
+          "**¿Por qué la capacitación en IA no cambia los resultados?** Porque sola no alcanza: después del curso, la gente vuelve a su trabajo y no hay una tarea concreta donde aplicar lo aprendido, nadie decidió qué se hace distinto y no hay quien sostenga el cambio. La capacitación da habilidades y entusiasmo, pero el cambio en el trabajo necesita tareas elegidas, tiempo y seguimiento.",
+      },
+      {
+        tipo: "parrafo",
+        texto:
+          "**¿Qué es el test de las dos semanas?** Es una forma simple de saber si una capacitación funcionó: a los quince días, preguntar a cada participante qué tarea hace distinto gracias a lo aprendido. Si nadie puede nombrar una, la capacitación quedó en entusiasmo. Si la mayoría puede, el efecto está andando y conviene sostenerlo con una revisión periódica.",
+      },
+      {
+        tipo: "parrafo",
+        texto:
+          "**¿Cómo debería ser una buena capacitación en IA para una PyME?** Atada a tareas reales de los participantes, con ejercicios sobre esas tareas y no sobre ejemplos genéricos, diferenciada por puesto, con un compromiso de uso al terminar y una revisión a las dos semanas. Y que empiece por la dirección: si quien dirige no usa la IA, el equipo entiende que no es prioridad.",
+      },
+      {
+        tipo: "parrafo",
+        texto:
+          "**¿Conviene capacitar a toda la empresa de una vez?** Pocas veces. Funciona mejor empezar con las personas que hacen una tarea elegida para probar, capacitarlas sobre esa tarea y medir. Cuando la tarea funciona, esas personas ayudan a capacitar al resto con ejemplos propios. Capacitar a todos juntos sin tareas concretas suele generar mucho entusiasmo y poco cambio. Así el cambio se apoya en casos de la propia empresa.",
+      },
+      {
+        tipo: "parrafo",
+        texto:
+          "**¿Qué hago si ya capacité al equipo y nada cambió?** No hace falta volver a capacitar. Conviene elegir una tarea por área, pedirle a quien la hace que la pruebe durante dos semanas con lo que ya aprendió, darle tiempo para hacerlo y revisar los resultados en una reunión corta. Lo que faltaba no era conocimiento, sino el lugar donde aplicarlo.",
+      },
+      {
         tipo: "fuentes",
         items: [
           {
@@ -4015,11 +5090,18 @@ export const blog: Post[] = [
     slug: "limite-de-iniciativas-de-ia-en-curso",
     titulo: "Cinco iniciativas de IA abiertas y ninguna cierra",
     categoria: "Método",
-    fecha: "2026-07-28",
-    fechaLabel: "28 de julio de 2026",
-    lectura: "6 min de lectura",
+    fecha: "2026-09-11",
+    fechaLabel: "11 de septiembre de 2026",
+    lectura: "8 min de lectura",
     resumen:
       "Empezar una prueba es gratis y se siente como avanzar. Cerrarla obliga a decidir. Por qué limitar a una prueba activa por área no es una restricción burocrática, sino lo único que hace que las cosas terminen.",
+    paraQuien: "dueños, gerentes y responsables de área de PyMEs argentinas de 5 a 50 personas. Sirve si en tu empresa hay varias pruebas de IA abiertas y ninguna termina.",
+    claves: [
+      "**Empezar es gratis; terminar cuesta,** porque obliga a decidir.",
+      "**Una prueba activa por área:** el límite no frena, acelera.",
+      "**Qué cambia con el límite:** la prioridad se vuelve explícita, el cierre es la condición para empezar lo próximo, nadie queda esperando y el equipo ve resultados.",
+      "**Congelar no es cancelar:** lo que queda en espera se anota y se retoma.",
+    ],
     img: "/images/blog/03-cinco-iniciativas-ninguna-cierra.png",
     imgLabel: "/images/blog/03-cinco-iniciativas-ninguna-cierra.png",
     cuerpo: [
@@ -4151,6 +5233,86 @@ export const blog: Post[] = [
           "Vale la pena mirar el contexto: el [State of AI de McKinsey](https://www.mckinsey.com/capabilities/quantumblack/our-insights/the-state-of-ai) encontró que el 88 % de las organizaciones ya usa IA en al menos una función, pero solo alrededor de un tercio logró escalarla. La distancia entre esos dos números no se explica por falta de ideas. Se explica por falta de cierres.",
       },
       {
+        tipo: "subtitulo",
+        texto: "Un tablero simple para ver lo que está abierto",
+      },
+      {
+        tipo: "parrafo",
+        texto:
+          "Para aplicar el límite hay que ver todo lo que está en curso. Alcanza con una planilla de tres columnas, revisada en la reunión semanal:",
+      },
+      {
+        tipo: "tabla",
+        titulo: "Tablero de pruebas de IA",
+        columnas: ["En espera", "En prueba (máximo una por área)", "Cerradas"],
+        filas: [
+          ["Ideas anotadas, con área y responsable propuesto", "Tarea, responsable, fecha de cierre y criterio de corte", "Decisión tomada: adoptada, ajustada o cortada, con fecha"],
+        ],
+      },
+      {
+        tipo: "parrafo",
+        texto:
+          "Una prueba sólo pasa de «En espera» a «En prueba» cuando se libera el lugar de su área. Y sólo pasa a «Cerradas» con una decisión escrita. La columna de cerradas es la que más motiva: muestra que las cosas terminan.",
+      },
+      {
+        tipo: "subtitulo",
+        texto: "Qué hacer con las cinco pruebas abiertas que ya tenés",
+      },
+      {
+        tipo: "lista",
+        items: [
+          "**Listalas todas,** con quién las lleva y desde cuándo.",
+          "**Para cada una, preguntá:** ¿hay un resultado medido? ¿Tiene fecha de cierre?",
+          "**Elegí una por área para seguir,** la de mayor impacto y más avanzada.",
+          "**Las demás pasan a «En espera»,** con lo aprendido anotado. No se borran: se congelan.",
+          "**Fijá la fecha de cierre** de las que siguen, con un criterio de corte escrito.",
+        ],
+      },
+      {
+        tipo: "parrafo",
+        texto:
+          "El criterio de corte se escribe antes de seguir, como explicamos en [la pregunta que hay que hacerse antes de empezar una prueba](/blog/cuando-abandonar-una-prueba-de-ia). Y la revisión semanal del tablero entra en los [sesenta minutos por semana](/blog/reunion-semanal-de-adopcion-de-ia).",
+      },
+      {
+        tipo: "parrafo",
+        texto:
+          "Al principio, el límite puede generar resistencia: cada área quiere su prueba ya. Lo que suele convencer es ver el primer cierre. Cuando una prueba termina con números en cuatro semanas y la siguiente arranca enseguida, el equipo entiende que el límite no posterga sus ideas, sino que las hace llegar antes. Conviene contar ese primer cierre a toda la empresa.",
+      },
+      {
+        tipo: "parrafo",
+        texto:
+          "El límite también protege a las personas: quien lleva una prueba sabe que tiene la atención de la dirección y el tiempo asignado, en lugar de competir con otras cuatro iniciativas por los mismos quince minutos de la reunión. Con menos frentes abiertos, cada prueba se hace mejor y la decisión final es más clara.",
+      },
+      {
+        tipo: "subtitulo",
+        texto: "Preguntas frecuentes",
+      },
+      {
+        tipo: "parrafo",
+        texto:
+          "**¿Por qué conviene limitar las pruebas de IA en curso?** Porque cada prueba abierta consume atención, tiempo y credibilidad, y cuantas más hay, menos probable es que alguna termine con una decisión. Con una prueba activa por área, la prioridad se vuelve explícita, el equipo se concentra y los resultados llegan antes. El límite no frena: hace que las cosas terminen.",
+      },
+      {
+        tipo: "parrafo",
+        texto:
+          "**¿Cuántas pruebas de IA puede tener abiertas una PyME?** Una por área como máximo, y al principio, una o dos en toda la empresa. Una PyME de 20 personas rara vez tiene capacidad para sostener más de dos pruebas a la vez con medición y revisión semanal. Mejor dos que cierran en un mes que cinco que siguen abiertas en tres.",
+      },
+      {
+        tipo: "parrafo",
+        texto:
+          "**¿Qué hago con las ideas que quedan esperando?** Anotarlas en una lista de espera, con el área y quién la propuso, y revisarla cada vez que se cierra una prueba. Congelar no es cancelar: las ideas se retoman en orden de prioridad. Tener la lista visible también calma la ansiedad del equipo, porque sabe que su propuesta no se perdió.",
+      },
+      {
+        tipo: "parrafo",
+        texto:
+          "**¿Cómo cierro una prueba que lleva meses abierta?** Fijando una fecha de cierre cercana y un criterio escrito: qué resultado haría adoptarla y cuál cortarla. Si no hay medición, se hace durante las dos semanas que quedan. En la fecha, se decide con lo que haya. Una prueba larga sin decisión cuesta más que un corte a tiempo.",
+      },
+      {
+        tipo: "parrafo",
+        texto:
+          "**¿Qué pasa si un área quiere probar dos cosas a la vez?** Tiene que elegir. Si las dos son importantes, se elige la de mayor impacto o la que se puede probar más rápido, y la otra pasa primera en la lista de espera. Elegir es incómodo, pero es exactamente lo que el límite busca: que la prioridad sea una decisión explícita y no una consecuencia del desorden.",
+      },
+      {
         tipo: "fuentes",
         items: [
           {
@@ -4173,11 +5335,18 @@ export const blog: Post[] = [
     slug: "de-la-idea-al-proyecto-de-ia",
     titulo: "Una idea no se puede probar si sigue siendo una frase",
     categoria: "Método",
-    fecha: "2026-07-24",
-    fechaLabel: "24 de julio de 2026",
+    fecha: "2026-09-10",
+    fechaLabel: "10 de septiembre de 2026",
     lectura: "8 min de lectura",
     resumen:
       "«Usemos IA en compras» no es una oportunidad: es un deseo. Ocho preguntas que convierten una frase de pasillo en algo que se puede probar, medir y decidir — con ejemplos en compras, administración y atención.",
+    paraQuien: "dueños, gerentes y responsables de área de PyMEs argentinas de 5 a 50 personas. Sirve si en tu empresa hay muchas ideas de «usar IA en algo» y ninguna se convierte en una prueba concreta.",
+    claves: [
+      "**Una idea no es una oportunidad:** «usemos IA en compras» es un deseo, no algo que se pueda probar.",
+      "**Ocho preguntas** convierten una frase de pasillo en algo que se puede probar, medir y decidir.",
+      "**Los mismos filtros sirven en cualquier área:** compras, administración o atención.",
+      "**La prueba del sobre cerrado y el filtro de la frontera:** escribir antes qué se espera y comprobar que la tarea está dentro de lo que la IA hace bien.",
+    ],
     img: "/images/blog/04-idea-a-prueba-aplicada.png",
     imgLabel: "/images/blog/04-idea-a-prueba-aplicada.png",
     cuerpo: [
@@ -4328,6 +5497,75 @@ export const blog: Post[] = [
           "Cuando una empresa arma el hábito de hacer pasar cada idea por estas ocho preguntas, cambia algo más de fondo que la calidad de los proyectos: deja de depender de que aparezca alguien iluminado. Las oportunidades empiezan a salir de donde tienen que salir, que es de la gente que hace el trabajo todos los días. Ese es, exactamente, el sistema que instalo en el [Programa INTEGRA](/programa-integra).",
       },
       {
+        tipo: "subtitulo",
+        texto: "Un ejemplo completo: de «IA en compras» a una prueba",
+      },
+      {
+        tipo: "lista",
+        items: [
+          "**Idea:** «usemos IA en compras».",
+          "**Tarea concreta:** preparar cada lunes los pedidos a proveedores a partir del stock mínimo y el consumo del mes.",
+          "**Quién la hace hoy:** el encargado de compras, unas tres horas por semana.",
+          "**Datos:** planilla de stock y consumo, actualizada semanalmente.",
+          "**Resultado esperado:** que la preparación baje a una hora, con revisión.",
+          "**Riesgo:** pedir de más o de menos; se controla con la revisión del encargado.",
+          "**Prueba:** cuatro semanas, comparando los pedidos de la IA con los que habría hecho el encargado.",
+          "**Decisión:** si en cuatro semanas el tiempo baja y los pedidos coinciden en lo importante, se adopta.",
+        ],
+      },
+      {
+        tipo: "parrafo",
+        texto:
+          "La frase de pasillo pasó a ser una prueba con fecha, número y responsable. Y si al final no funciona, se sabe por qué.",
+      },
+      {
+        tipo: "subtitulo",
+        texto: "Dónde se cae la mayoría de las ideas",
+      },
+      {
+        tipo: "lista",
+        items: [
+          "**No hay una tarea concreta:** la idea es un área entera.",
+          "**Los datos no existen** o están en la cabeza de una persona.",
+          "**Nadie la quiere llevar:** la propuso alguien que no hace la tarea.",
+          "**No hay forma de medirla:** no se sabe cuánto tarda hoy.",
+        ],
+      },
+      {
+        tipo: "parrafo",
+        texto:
+          "Para juntar las ideas y elegir entre ellas, usá el [mapa de tareas](/blog/mapa-de-tareas-para-elegir-que-automatizar-primero). Y para lo que sigue después de elegir, la [guía para implementar IA en una PyME](/blog/como-implementar-inteligencia-artificial-en-una-pyme).",
+      },
+      {
+        tipo: "subtitulo",
+        texto: "Preguntas frecuentes",
+      },
+      {
+        tipo: "parrafo",
+        texto:
+          "**¿Cómo convierto una idea de IA en un proyecto?** Respondiendo ocho preguntas: qué tarea concreta se cambia, quién la hace hoy y cuánto tarda, qué datos necesita y dónde están, qué resultado se espera, qué riesgo tiene, cómo se prueba, cuánto dura la prueba y qué resultado haría adoptarla o cortarla. Si alguna pregunta no tiene respuesta, la idea todavía no está lista.",
+      },
+      {
+        tipo: "parrafo",
+        texto:
+          "**¿Qué diferencia hay entre una idea y una oportunidad?** Una idea es una frase general, como «usemos IA en compras». Una oportunidad es una tarea concreta, con una persona que la hace, datos disponibles, un resultado esperado y una forma de medirlo. La primera no se puede probar; la segunda sí. Pasar de una a otra es el trabajo que casi nadie hace.",
+      },
+      {
+        tipo: "parrafo",
+        texto:
+          "**¿Qué es la prueba del sobre cerrado?** Es escribir, antes de empezar la prueba, qué resultado esperamos y qué haría cortarla, y guardarlo «en un sobre cerrado» hasta el final. Así, la decisión no se acomoda a los resultados: se compara lo que pasó con lo que se había escrito. Evita que cualquier resultado parezca «prometedor». Es simple y evita discusiones al final de la prueba.",
+      },
+      {
+        tipo: "parrafo",
+        texto:
+          "**¿Qué es el filtro de la frontera?** Es preguntarse si la tarea está dentro de lo que la IA hace bien hoy. La IA rinde mucho en tareas de texto, orden y resumen, y falla sin avisar en otras que parecen parecidas, como cálculos complejos o datos que no tiene. Si la tarea está del lado incierto, la prueba necesita más revisión o conviene elegir otra.",
+      },
+      {
+        tipo: "parrafo",
+        texto:
+          "**¿Dónde conviene hacer el ejercicio de las ocho preguntas?** En una reunión corta con quien propuso la idea y quien hace la tarea, con la dirección presente si es posible. Una hora alcanza para dos o tres ideas. Las que pasan las ocho preguntas van a la lista de pruebas; las que no, quedan anotadas con lo que les falta para estar listas.",
+      },
+      {
         tipo: "fuentes",
         items: [
           {
@@ -4350,13 +5588,20 @@ export const blog: Post[] = [
     slug: "adopcion-ia-empresas-latinoamerica-datos",
     titulo: "La región que más usa la IA y menos invierte en ella",
     categoria: "Datos",
-    fecha: "2026-07-21",
-    fechaLabel: "21 de julio de 2026",
+    fecha: "2026-09-09",
+    fechaLabel: "9 de septiembre de 2026",
     lectura: "8 min de lectura",
     resumen:
       "América Latina aporta el 14 % de las visitas mundiales a herramientas de IA y el 1,12 % de la inversión. Los números detrás de una adopción entusiasta que todavía no se traduce en valor.",
     // ⚠️ Esta imagen es una vista previa de stock CON MARCA DE AGUA de 123RF.
     // Reemplazala por la versión licenciada antes de publicar el sitio.
+    paraQuien: "dueños, gerentes y responsables de área de PyMEs argentinas de 5 a 50 personas. Sirve si querés entender dónde está la región frente al resto del mundo y qué significa para tu empresa.",
+    claves: [
+      "**América Latina aporta el 14 % de las visitas mundiales a herramientas de IA y el 1,12 % de la inversión.**",
+      "**Una de cada diez empresas la usa; seis de cada cien le sacan provecho.**",
+      "**No es un problema latinoamericano, es de gestión:** pasa en todo el mundo.",
+      "**Lo que sí es nuestro:** menos inversión, menos datos ordenados y más dependencia de pocas personas.",
+    ],
     img: "/images/blog/adopcion-latam.jpg",
     imgLabel: "/images/blog/adopcion-latam.jpg",
     cuerpo: [
@@ -4519,6 +5764,66 @@ export const blog: Post[] = [
           "La buena noticia escondida en estos informes es que la mayor parte de la brecha no depende de comprar tecnología de frontera. Depende de decisiones de gestión que están al alcance de cualquier empresa que se lo tome en serio. Y en una región donde el 90 % todavía no arrancó, eso es una ventaja competitiva enorme para el que arranque primero.",
       },
       {
+        tipo: "subtitulo",
+        texto: "Qué significan estos datos para una PyME argentina",
+      },
+      {
+        tipo: "parrafo",
+        texto:
+          "Los números regionales se parecen a los de la encuesta nacional de PyMEs argentinas de [nadIA](https://nadia.ar/investigacion/encuesta-pymes.html): el 41,6 % de las PyMEs industriales y de software usa al menos una tecnología de IA, pero el 56 % de las que la usan sigue en etapa de prueba, sólo el 4 % tiene presupuesto asignado y el 3,3 % tiene reglas escritas. La foto es la misma a escala regional y local: mucho uso, poco método.",
+      },
+      {
+        tipo: "subtitulo",
+        texto: "Tres cosas que una PyME puede hacer sin esperar a nadie",
+      },
+      {
+        tipo: "lista",
+        items: [
+          "**Medir una tarea.** Pasar de «la usamos» a «sabemos cuánto ahorra». Lo explicamos en [cómo medir si la IA le sirve a tu PyME](/blog/como-medir-si-ia-sirve-pyme).",
+          "**Escribir reglas en una página.** Con eso ya se está entre la minoría que gestiona la IA. El modelo está en [la política de uso de IA en una página](/blog/politica-de-uso-de-ia-en-una-pagina).",
+          "**Asignar un presupuesto chico pero propio,** para que las pruebas no mueran por falta de continuidad.",
+        ],
+      },
+      {
+        tipo: "cita",
+        texto:
+          "La brecha entre usar IA y sacarle provecho no se cierra con más herramientas: se cierra con método, y el método no depende del país.",
+      },
+      {
+        tipo: "parrafo",
+        texto:
+          "Para más datos sobre las PyMEs argentinas, mirá [las PyMEs argentinas ya usan IA, pero casi ninguna sabe si les sirve](/blog/datos-ia-pymes-argentinas-usan-pero-no-miden).",
+      },
+      {
+        tipo: "subtitulo",
+        texto: "Preguntas frecuentes",
+      },
+      {
+        tipo: "parrafo",
+        texto:
+          "**¿Cuánto usa América Latina la inteligencia artificial?** Mucho en uso y poco en inversión: la región aporta alrededor del 14 % de las visitas mundiales a herramientas de IA, pero sólo el 1,12 % de la inversión. Es decir, las personas y las empresas usan la IA con entusiasmo, pero se invierte poco en convertir ese uso en cambios reales en la forma de trabajar.",
+      },
+      {
+        tipo: "parrafo",
+        texto:
+          "**¿Cuántas empresas latinoamericanas le sacan provecho a la IA?** Según los datos citados en el artículo, una de cada diez empresas usa IA y sólo seis de cada cien le sacan un provecho real. La diferencia entre usar y aprovechar no está en la tecnología, sino en la gestión: tareas elegidas, medición, reglas y una dirección involucrada. Es una brecha que también aparece en Argentina.",
+      },
+      {
+        tipo: "parrafo",
+        texto:
+          "**¿Es un problema propio de la región?** En buena parte, no: la distancia entre usar IA y sacarle provecho aparece en empresas de todo el mundo y es, sobre todo, un problema de gestión. Lo que sí es más propio de la región es la menor inversión, los datos menos ordenados y la mayor dependencia de pocas personas en cada empresa.",
+      },
+      {
+        tipo: "parrafo",
+        texto:
+          "**¿Cómo están las PyMEs argentinas?** Según la encuesta de nadIA, el 41,6 % de las PyMEs industriales y de software usa al menos una tecnología de IA, pero más de la mitad de las que la usan sigue en etapa de prueba, sólo el 4 % tiene presupuesto para IA y el 3,3 % tiene una política escrita. La foto local se parece a la regional.",
+      },
+      {
+        tipo: "parrafo",
+        texto:
+          "**¿Qué puede hacer una PyME con estos datos?** Usarlos como señal de oportunidad: si la mayoría usa sin método, las empresas que miden, escriben reglas y asignan presupuesto se separan rápido del resto. Tres pasos simples alcanzan para empezar: medir una tarea, escribir las reglas de uso en una página y asignar un presupuesto propio, aunque sea chico.",
+      },
+      {
         tipo: "fuentes",
         items: [
           {
@@ -4551,11 +5856,18 @@ export const blog: Post[] = [
     titulo: "La pregunta que hay que hacerse antes de empezar cualquier prueba de IA",
     tituloSeo: "Antes de empezar una prueba de IA: la pregunta clave",
     categoria: "Decisiones",
-    fecha: "2026-07-17",
-    fechaLabel: "17 de julio de 2026",
-    lectura: "6 min de lectura",
+    fecha: "2026-09-08",
+    fechaLabel: "8 de septiembre de 2026",
+    lectura: "8 min de lectura",
     resumen:
       "¿Qué tendría que pasar para que digamos que no? Definir de antemano qué evidencia te haría abandonar una prueba es la decisión más barata de todo el proceso — y la que casi nadie toma.",
+    paraQuien: "dueños, gerentes y responsables de área de PyMEs argentinas de 5 a 50 personas. Sirve a quien está por empezar una prueba de IA, o tiene una abierta que no termina de decidirse.",
+    claves: [
+      "**La pregunta clave antes de empezar:** ¿qué tendría que pasar para que digamos que no?",
+      "**Una prueba que no se corta a tiempo** ocupa el cupo, gasta credibilidad y contamina la próxima decisión.",
+      "**Cuidado con las tareas donde la IA acierta con seguridad cosas equivocadas.**",
+      "**Cuatro cosas que se escriben antes:** qué decisión toma la prueba, qué se mide y contra qué, cuánto dura y quién la lleva, y qué resultado nos hace cortar.",
+    ],
     img: "/images/blog/05-pregunta-antes-de-empezar.png",
     imgLabel: "/images/blog/05-pregunta-antes-de-empezar.png",
     cuerpo: [
@@ -4681,6 +5993,85 @@ export const blog: Post[] = [
           "Escribir esas cuatro líneas lleva veinte minutos. Es, de lejos, la mejor relación entre esfuerzo y riesgo evitado de todo el proceso de adopción — y lo que convierte una prueba en algo que efectivamente termina, en lugar de en una actividad que se va apagando sin que nadie recuerde bien cómo empezó.",
       },
       {
+        tipo: "subtitulo",
+        texto: "Tres ejemplos de criterios de corte bien escritos",
+      },
+      {
+        tipo: "lista",
+        items: [
+          "**Presupuestos:** «Si después de tres semanas el tiempo por presupuesto, con revisión incluida, no baja al menos un 40 %, cortamos».",
+          "**Respuestas a clientes:** «Si más de uno de cada cinco borradores hay que reescribirlo entero, cortamos».",
+          "**Extracción de datos de facturas:** «Si aparece un solo error de importe que no detectó la revisión, frenamos y revisamos el proceso antes de seguir».",
+        ],
+      },
+      {
+        tipo: "parrafo",
+        texto:
+          "Los tres tienen un número, un plazo y una consecuencia. Y los tres se escribieron antes de ver los resultados, cuando nadie estaba enamorado de la prueba.",
+      },
+      {
+        tipo: "subtitulo",
+        texto: "Las señales de que una prueba hay que cortarla antes",
+      },
+      {
+        tipo: "lista",
+        items: [
+          "**Nadie la usa** aunque esté disponible: el problema no era el que creíamos.",
+          "**El tiempo de revisión se come el ahorro:** la IA hace rápido algo que hay que corregir despacio.",
+          "**Los errores son graves y difíciles de ver,** como números mal copiados que parecen correctos.",
+          "**Los datos que necesita no existen** o están demasiado desordenados.",
+        ],
+      },
+      {
+        tipo: "cita",
+        texto:
+          "Cortar una prueba con evidencia no es fracasar: es comprar información barata antes de gastar plata cara.",
+      },
+      {
+        tipo: "parrafo",
+        texto:
+          "Cómo cerrar bien una prueba que no funcionó, y por qué vale tanto como una que sí, lo contamos en [descartar una iniciativa de IA con evidencia](/blog/descartar-una-iniciativa-de-ia-con-evidencia). Y para medir con orden, [cómo medir si la IA le sirve a tu PyME](/blog/como-medir-si-ia-sirve-pyme).",
+      },
+      {
+        tipo: "parrafo",
+        texto:
+          "Un detalle que ayuda mucho: que el criterio de corte lo escriba quien va a llevar la prueba, no la dirección. Así, si llega el momento de cortar, la decisión no se siente como una imposición, sino como el cumplimiento de algo que esa persona misma propuso. Y la dirección sólo tiene que ratificarlo con los números sobre la mesa.",
+      },
+      {
+        tipo: "parrafo",
+        texto:
+          "Por último, anotá la fecha de corte en el calendario de todos los que participan, con la reunión de decisión ya agendada. Una prueba sin fecha de decisión en el calendario tiende a estirarse sola, semana tras semana, hasta que nadie se acuerda de por qué empezó.",
+      },
+      {
+        tipo: "subtitulo",
+        texto: "Preguntas frecuentes",
+      },
+      {
+        tipo: "parrafo",
+        texto:
+          "**¿Cuándo conviene abandonar una prueba de IA?** Cuando no llega al resultado mínimo que se había escrito antes de empezar: por ejemplo, si el tiempo con revisión no baja lo suficiente, si los errores aumentan o si nadie la usa. También conviene cortar antes si aparecen errores graves y difíciles de detectar. La clave es haber fijado el criterio de corte antes de ver los resultados.",
+      },
+      {
+        tipo: "parrafo",
+        texto:
+          "**¿Por qué hay que definir el criterio de corte antes de empezar?** Porque después de semanas de trabajo, todos quieren que la prueba funcione, y cualquier resultado parece «prometedor». Con el criterio escrito antes, la decisión no depende del humor de la reunión ni del entusiasmo de quien la llevó. Es la decisión más barata de todo el proceso y la que casi nadie toma.",
+      },
+      {
+        tipo: "parrafo",
+        texto:
+          "**¿Qué tiene que tener un buen criterio de corte?** Un número, un plazo y una consecuencia: qué se mide, contra qué línea de base, en cuánto tiempo y qué se hace si no se alcanza. Por ejemplo: «si en tres semanas el tiempo por presupuesto no baja un 40 %, cortamos y probamos la siguiente tarea». Sin número, el criterio se puede reinterpretar.",
+      },
+      {
+        tipo: "parrafo",
+        texto:
+          "**¿Qué cuesta no cortar a tiempo una prueba que no funciona?** Ocupa el lugar de otra prueba que podría funcionar, gasta la credibilidad de la IA dentro del equipo y contamina la próxima decisión, porque la gente se acuerda de «la prueba que nunca terminó». Además, consume horas de personas que podrían estar en otra tarea. Cortar rápido sale mucho más barato.",
+      },
+      {
+        tipo: "parrafo",
+        texto:
+          "**¿Qué hago con lo aprendido en una prueba cortada?** Escribirlo en una página: qué se probó, con qué datos, qué se midió, qué dio, por qué se cortó y en qué condiciones se volvería a probar. Esa página evita repetir el mismo error y, a veces, muestra que la tarea sí funcionaría con datos ordenados o con otra herramienta más adelante.",
+      },
+      {
         tipo: "fuentes",
         items: [
           {
@@ -4704,13 +6095,20 @@ export const blog: Post[] = [
     titulo: "El cuello de botella de la IA está en la oficina de dirección",
     tituloSeo: "El cuello de botella de la IA está en la dirección",
     categoria: "Liderazgo",
-    fecha: "2026-07-14",
-    fechaLabel: "14 de julio de 2026",
-    lectura: "7 min de lectura",
+    fecha: "2026-09-07",
+    fechaLabel: "7 de septiembre de 2026",
+    lectura: "8 min de lectura",
     resumen:
       "Solo el 10 % del valor de la inteligencia artificial viene de los algoritmos. El otro 70 % sale de personas, procesos y cultura: el territorio exacto donde manda la dirección.",
     // 672x378 px: se ve algo blanda al ancho completo del artículo (~1080 px).
     // Si tenés el original más grande, reemplazala.
+    paraQuien: "dueños, gerentes y responsables de área de PyMEs argentinas de 5 a 50 personas. Sirve especialmente a dueños y directores que sienten que la IA es «un tema de sistemas».",
+    claves: [
+      "**Sólo el 10 % del valor de la IA viene de los algoritmos:** el 70 % sale de personas, procesos y cultura, donde manda la dirección.",
+      "**Las empresas que escalan tienen líderes que usan la IA,** no que sólo la aprueban.",
+      "**Tu gente probablemente ya la usa** sin que lo sepas.",
+      "**Cuatro preguntas** para llevar a la próxima reunión de dirección.",
+    ],
     img: "/images/blog/liderazgo-ia.png",
     imgLabel: "/images/blog/liderazgo-ia.png",
     cuerpo: [
@@ -4843,6 +6241,82 @@ export const blog: Post[] = [
           "Volviendo a la pregunta del gerente general del principio. La respuesta es que no alcanza con entenderla. No porque haya que convertirse en técnico, sino porque las decisiones que definen el 70 % del valor —qué se rediseña, qué se automatiza, dónde está el límite, cómo se forma el equipo— no se pueden delegar a alguien que no las va a tomar.",
       },
       {
+        tipo: "subtitulo",
+        texto: "Qué hace, en concreto, un líder que usa IA",
+      },
+      {
+        tipo: "lista",
+        items: [
+          "**La usa en sus propias tareas** —preparar una reunión, resumir un informe, ordenar ideas— y lo cuenta.",
+          "**Dice en voz alta qué está permitido** y qué no, antes de que el equipo tenga que adivinar.",
+          "**Elige con el equipo qué tarea probar** y le da tiempo para hacerlo.",
+          "**Participa cada quince días** en la revisión de lo que se está probando y decide con números.",
+          "**Responde la pregunta del reemplazo** antes de que la hagan.",
+        ],
+      },
+      {
+        tipo: "subtitulo",
+        texto: "Una agenda de 30 minutos para la próxima reunión de dirección",
+      },
+      {
+        tipo: "lista",
+        items: [
+          "**Diez minutos:** ¿qué uso de IA hay hoy en la empresa, con qué herramientas y con qué datos?",
+          "**Diez minutos:** ¿qué resultado del negocio queremos mejorar este trimestre, y qué tarea lo mueve?",
+          "**Cinco minutos:** ¿quién se hace cargo y con cuántas horas por semana?",
+          "**Cinco minutos:** ¿cuándo revisamos y con qué número decidimos?",
+        ],
+      },
+      {
+        tipo: "cita",
+        texto:
+          "La IA no se delega como se delega la compra de una impresora. Se lidera, como cualquier cambio en la forma de trabajar.",
+      },
+      {
+        tipo: "parrafo",
+        texto:
+          "Si la dirección no tiene claro por dónde empezar, el [plan desde «el dueño quiere hacer algo con IA»](/blog/el-dueno-quiere-hacer-algo-con-ia) ordena la urgencia en siete preguntas. Y el recorrido completo está en la [guía para implementar IA en una PyME](/blog/como-implementar-inteligencia-artificial-en-una-pyme).",
+      },
+      {
+        tipo: "parrafo",
+        texto:
+          "Una prueba simple para la dirección: ¿podrías nombrar, hoy, una tarea de tu empresa que se hace distinto gracias a la IA, con cuánto tiempo ahorra? Si la respuesta es no, el próximo paso no es comprar nada, sino elegir esa tarea con tu equipo esta semana.",
+      },
+      {
+        tipo: "parrafo",
+        texto:
+          "Y si la respuesta es sí, el próximo paso es contarlo: en la reunión de equipo, con el número del ahorro y el nombre de quien lo logró. Pocas cosas mueven tanto la adopción como un dueño que reconoce en público una tarea mejorada.",
+      },
+      {
+        tipo: "subtitulo",
+        texto: "Preguntas frecuentes",
+      },
+      {
+        tipo: "parrafo",
+        texto:
+          "**¿Por qué el liderazgo es clave para que funcione la IA en una empresa?** Porque la mayor parte del valor de la IA no viene de la tecnología, sino de cambiar cómo trabaja la gente, qué procesos se ordenan y qué cultura se construye. Eso depende de la dirección: qué se permite, qué se prioriza, cuánto tiempo se da y con qué criterio se decide. Sin dirección involucrada, la IA queda en pruebas sueltas.",
+      },
+      {
+        tipo: "parrafo",
+        texto:
+          "**¿Qué significa que el 70 % del valor esté en personas, procesos y cultura?** Que, según estudios de consultoras que analizaron cientos de empresas, la mayor parte de lo que se gana con IA viene de cambiar la forma de trabajar, no de elegir el mejor algoritmo. La tecnología aporta una parte chica; el resto lo aportan las decisiones sobre tareas, roles, reglas y hábitos del equipo.",
+      },
+      {
+        tipo: "parrafo",
+        texto:
+          "**¿El dueño tiene que saber usar IA?** No hace falta que sea experto, pero sí que la use en sus propias tareas. Cuando quien dirige la usa y lo cuenta, el equipo entiende que está permitido y que es prioridad. Cuando sólo la aprueba desde lejos, la adopción depende de entusiastas aislados y se apaga con la primera urgencia.",
+      },
+      {
+        tipo: "parrafo",
+        texto:
+          "**¿Qué preguntas tiene que hacerse la dirección sobre IA?** Qué uso de IA hay hoy en la empresa y con qué datos, qué resultado del negocio se quiere mejorar este trimestre, qué tarea lo mueve, quién se hace cargo y con cuántas horas, y cuándo y con qué número se decide si funcionó. Con esas respuestas, la IA deja de ser un tema de sistemas.",
+      },
+      {
+        tipo: "parrafo",
+        texto:
+          "**¿Cuánto tiempo tiene que dedicarle la dirección?** Menos de lo que parece: alrededor de una hora cada quince días para revisar lo que se está probando y decidir, más el tiempo de usar la IA en sus propias tareas. Lo importante no es la cantidad de horas, sino la constancia: una dirección que aparece cada quince días sostiene el método mejor que una que hace un gran anuncio.",
+      },
+      {
         tipo: "fuentes",
         items: [
           {
@@ -4873,11 +6347,18 @@ export const blog: Post[] = [
     slug: "descartar-una-iniciativa-de-ia-con-evidencia",
     titulo: "«Probamos IA, no funcionó y lo cerramos en dos semanas»",
     categoria: "Decisiones",
-    fecha: "2026-07-10",
-    fechaLabel: "10 de julio de 2026",
-    lectura: "6 min de lectura",
+    fecha: "2026-09-06",
+    fechaLabel: "6 de septiembre de 2026",
+    lectura: "8 min de lectura",
     resumen:
       "Me lo contaron con vergüenza, como si fuera una confesión. Les dije que era el mejor resultado del trimestre. Por qué un descarte bien cerrado vale más que una iniciativa que sigue abierta porque nadie se anima a matarla.",
+    paraQuien: "dueños, gerentes y responsables de área de PyMEs argentinas de 5 a 50 personas. Sirve si tenés una prueba de IA que no termina de funcionar y nadie se anima a cerrarla.",
+    claves: [
+      "**Una iniciativa que nadie cierra cuesta más que un fracaso:** ocupa lugar, tiempo y credibilidad.",
+      "**Tres descartes que valieron lo que costaron:** lectura automática de remitos, contenido para redes y un asistente interno de consultas de RRHH.",
+      "**Cómo se cierra bien:** qué se probó, con qué información, qué se midió, por qué se corta y en qué condiciones se revisaría.",
+      "**Lo que le hace a la cultura:** cerrar con evidencia enseña que probar es seguro.",
+    ],
     img: "/images/blog/06-probamos-ia-y-cerramos.png",
     imgLabel: "/images/blog/06-probamos-ia-y-cerramos.png",
     cuerpo: [
@@ -5004,6 +6485,72 @@ export const blog: Post[] = [
           "Por eso, cuando alguien me cuenta un cierre en dos semanas con la voz baja, lo primero que hago es pedirle que lo cuente en la reunión siguiente en voz alta. No para hacer terapia de grupo: porque descartar con evidencia es un resultado, y los resultados se comunican.",
       },
       {
+        tipo: "subtitulo",
+        texto: "Una plantilla para el cierre",
+      },
+      {
+        tipo: "parrafo",
+        texto:
+          "El cierre de una iniciativa entra en media página. Escribirlo lleva veinte minutos y evita repetir el mismo error dentro de un año:",
+      },
+      {
+        tipo: "cita",
+        texto:
+          "Iniciativa: lectura automática de remitos. Qué probamos: extraer cliente, productos y cantidades de 200 remitos escaneados. Con qué: remitos de tres proveedores, escaneados con el celular. Qué medimos: errores por remito y tiempo de revisión. Qué dio: uno de cada cuatro remitos con algún error; la revisión llevaba casi lo mismo que cargar a mano. Por qué cortamos: no llegó al mínimo de un error cada veinte. Cuándo lo revisaríamos: si los proveedores envían remitos digitales.",
+      },
+      {
+        tipo: "subtitulo",
+        texto: "Cómo comunicarlo al equipo",
+      },
+      {
+        tipo: "lista",
+        items: [
+          "**Contarlo como un resultado,** no como un fracaso: «probamos, medimos y decidimos».",
+          "**Reconocer a quienes lo llevaron,** sobre todo si propusieron cortar ellos mismos.",
+          "**Mostrar qué se libera:** qué prueba entra en su lugar.",
+          "**Guardar el cierre** en la [biblioteca del equipo](/blog/biblioteca-de-ia-del-equipo-donde-guardar-lo-que-funciona), junto a lo que sí funcionó.",
+        ],
+      },
+      {
+        tipo: "parrafo",
+        texto:
+          "La mejor forma de que el cierre sea fácil es haber escrito el criterio de corte antes de empezar, como explicamos en [la pregunta que hay que hacerse antes de cualquier prueba de IA](/blog/cuando-abandonar-una-prueba-de-ia). Y para no tener varias iniciativas zombis a la vez, el [límite de una prueba por área](/blog/limite-de-iniciativas-de-ia-en-curso).",
+      },
+      {
+        tipo: "parrafo",
+        texto:
+          "Una práctica que recomendamos: una vez por trimestre, en la reunión de dirección, repasar las iniciativas cerradas en el período, las adoptadas y las descartadas, con una línea sobre qué se aprendió de cada una. Ese repaso muestra que la empresa avanza aunque no todo funcione, y ayuda a elegir mejor la próxima prueba.",
+      },
+      {
+        tipo: "subtitulo",
+        texto: "Preguntas frecuentes",
+      },
+      {
+        tipo: "parrafo",
+        texto:
+          "**¿Está mal descartar una prueba de IA?** No. Descartar con evidencia es uno de los mejores resultados posibles: se aprendió algo, se liberó tiempo y presupuesto, y se evitó seguir gastando en algo que no funciona. Lo que está mal es dejar abierta una prueba que no funciona porque nadie se anima a cerrarla: eso cuesta más que cualquier fracaso.",
+      },
+      {
+        tipo: "parrafo",
+        texto:
+          "**¿Qué es una iniciativa zombi?** Es una prueba de IA que no funciona pero sigue abierta: nadie la usa del todo, nadie la cierra y sigue ocupando tiempo, licencias y atención. Además, gasta la credibilidad de la IA dentro del equipo, porque todos la ven como algo que «nunca terminó». Se evita con un criterio de corte escrito antes de empezar.",
+      },
+      {
+        tipo: "parrafo",
+        texto:
+          "**¿Cómo se cierra bien una iniciativa de IA?** Escribiendo en media página qué se probó exactamente, con qué información y en qué condiciones, qué se midió y qué dio, por qué se corta y en qué condiciones se volvería a revisar. Después se comunica al equipo como un resultado y se guarda junto a lo que sí funcionó, para no repetir el error.",
+      },
+      {
+        tipo: "parrafo",
+        texto:
+          "**¿Qué ejemplos de descartes valieron la pena?** La lectura automática de remitos en una distribuidora, que tenía demasiados errores con remitos escaneados; la generación de contenido para redes en una empresa de servicios, que no sonaba a la empresa; y un asistente interno de consultas de RRHH en una industria, que respondía con información desactualizada. Los tres se cortaron rápido y dejaron aprendizajes.",
+      },
+      {
+        tipo: "parrafo",
+        texto:
+          "**¿Cómo convenzo al equipo de que cortar está bien?** Con el ejemplo de la dirección: reconociendo públicamente a quienes propusieron cortar, presentando el cierre como un resultado y mostrando qué prueba entra en su lugar. Si cortar se castiga, nadie va a proponerlo y las iniciativas zombis se van a acumular. Si se valora, el equipo prueba con más confianza.",
+      },
+      {
         tipo: "fuentes",
         items: [
           {
@@ -5026,11 +6573,18 @@ export const blog: Post[] = [
     slug: "como-cambian-los-roles-con-ia",
     titulo: "Tu puesto no va a desaparecer: se va a reescribir",
     categoria: "Futuro del trabajo",
-    fecha: "2026-07-07",
-    fechaLabel: "7 de julio de 2026",
+    fecha: "2026-09-05",
+    fechaLabel: "5 de septiembre de 2026",
     lectura: "8 min de lectura",
     resumen:
       "El Foro Económico Mundial proyecta 170 millones de empleos nuevos y 92 millones desplazados hacia 2030. El dato que más importa no es ese: es que el 39 % de las competencias de tu puesto van a cambiar.",
+    paraQuien: "dueños, gerentes y responsables de área de PyMEs argentinas de 5 a 50 personas. Sirve si te preguntás cómo va a cambiar cada puesto de tu empresa, o te lo pregunta tu equipo.",
+    claves: [
+      "**El Foro Económico Mundial proyecta 170 millones de empleos nuevos y 92 millones desplazados hacia 2030.**",
+      "**El dato que más importa:** el 39 % de las competencias de cada puesto va a cambiar.",
+      "**Qué crece y qué se apaga:** crecen los perfiles de datos, tecnología y seguridad; se apagan las tareas administrativas repetitivas.",
+      "**Cómo se reescribe un puesto:** tareas que se delegan, tareas que se amplifican y tareas que son de la persona y no se negocian.",
+    ],
     img: "/images/blog/roles-ia.png",
     imgLabel: "/images/blog/roles-ia.png",
     cuerpo: [
@@ -5187,6 +6741,72 @@ export const blog: Post[] = [
           "Porque la reconversión no la va a resolver ninguna empresa por vos, aunque el 77 % diga que va a invertir en su gente. La va a acompañar. La decisión de qué columna querés que crezca en tu semana sigue siendo, todavía, bastante personal.",
       },
       {
+        tipo: "subtitulo",
+        texto: "Un ejemplo: cómo se reescribe el puesto de administración",
+      },
+      {
+        tipo: "tabla",
+        titulo: "Puesto de administración en una PyME, antes y después",
+        columnas: ["Tipo de tarea", "Ejemplos", "Qué cambia"],
+        filas: [
+          ["Se delega en la IA, con revisión", "Cargar facturas, preparar recordatorios de cobranza, armar el informe mensual", "La persona revisa en lugar de hacer"],
+          ["Se amplifica con la IA", "Analizar atrasos de pago, detectar errores en conciliaciones", "La persona ve más y antes"],
+          ["Sigue siendo de la persona", "Negociar con un cliente moroso, decidir excepciones, cuidar la relación con proveedores", "Gana tiempo para hacerlo mejor"],
+        ],
+      },
+      {
+        tipo: "subtitulo",
+        texto: "Cómo hacer el ejercicio con tu equipo",
+      },
+      {
+        tipo: "lista",
+        items: [
+          "**Elegí dos o tres puestos clave** y pedile a cada persona que liste sus tareas de una semana típica.",
+          "**Clasificá cada tarea** en las tres columnas: delegar, amplificar o propia.",
+          "**Elegí una tarea para delegar** y probala durante tres semanas, con medición.",
+          "**Decidí qué se hace con el tiempo liberado** y decíselo a la persona.",
+        ],
+      },
+      {
+        tipo: "cita",
+        texto:
+          "Un puesto no desaparece cuando cambian sus tareas: cambia lo que hace la persona con su tiempo. La pregunta es si esa decisión la toma la empresa o la deja librada al azar.",
+      },
+      {
+        tipo: "parrafo",
+        texto:
+          "Para pensar qué tiene que aprender cada rol, mirá [capacitación en IA por puesto](/blog/capacitacion-en-ia-por-puesto-que-tiene-que-saber-cada-rol). Y para los datos sobre empleo, [¿la IA va a reemplazar empleados? Lo que dicen los datos](/blog/ia-reemplazar-empleados-datos-2026).",
+      },
+      {
+        tipo: "subtitulo",
+        texto: "Preguntas frecuentes",
+      },
+      {
+        tipo: "parrafo",
+        texto:
+          "**¿Cómo van a cambiar los puestos de trabajo con la IA?** Más por tareas que por puestos completos: según el Foro Económico Mundial, el 39 % de las competencias de cada puesto va a cambiar hacia 2030. Las tareas repetitivas pasan a hacerse con IA y revisión humana, algunas tareas se amplifican y las que requieren criterio, relación y decisión siguen siendo de las personas.",
+      },
+      {
+        tipo: "parrafo",
+        texto:
+          "**¿Cuántos empleos crea y destruye la IA?** El Foro Económico Mundial proyecta, hacia 2030, 170 millones de empleos nuevos y 92 millones desplazados en el mundo, por la combinación de tecnología, cambios económicos y demográficos. El saldo neto es positivo, pero el movimiento debajo es enorme: mucha gente va a tener que aprender tareas nuevas o cambiar de puesto.",
+      },
+      {
+        tipo: "parrafo",
+        texto:
+          "**¿Qué tareas se delegan, cuáles se amplifican y cuáles no se negocian?** Se delegan las tareas repetitivas que la IA puede preparar para que una persona revise, como cargar datos o redactar respuestas tipo. Se amplifican las de análisis, donde la IA ayuda a ver más y antes. Y no se negocian las de criterio, relación y responsabilidad: decidir excepciones, negociar, cuidar clientes y equipos.",
+      },
+      {
+        tipo: "parrafo",
+        texto:
+          "**¿Qué puestos de una PyME cambian primero?** Los que tienen más tareas administrativas y repetitivas: administración, atención al cliente, carga de pedidos y armado de presupuestos. En esos puestos, una parte importante de la semana se va en tareas que la IA puede preparar. Eso no los hace desaparecer, pero sí cambia qué hace la persona con su tiempo.",
+      },
+      {
+        tipo: "parrafo",
+        texto:
+          "**¿Cómo preparo a mi equipo para estos cambios?** Haciendo con cada persona el ejercicio de clasificar sus tareas en delegar, amplificar y propias, probando una tarea por vez con medición, capacitando por puesto con tareas reales y decidiendo, antes de empezar, qué se va a hacer con el tiempo liberado. Y hablándolo con claridad, porque el silencio genera miedo.",
+      },
+      {
         tipo: "fuentes",
         items: [
           {
@@ -5214,11 +6834,18 @@ export const blog: Post[] = [
     titulo: "Sesenta minutos por semana es lo que sostiene una adopción de IA",
     tituloSeo: "60 minutos por semana para sostener la adopción de IA",
     categoria: "Método",
-    fecha: "2026-07-03",
-    fechaLabel: "3 de julio de 2026",
-    lectura: "6 min de lectura",
+    fecha: "2026-09-04",
+    fechaLabel: "4 de septiembre de 2026",
+    lectura: "8 min de lectura",
     resumen:
       "Las adopciones de IA no se caen por falta de plan. Se caen en la semana cuatro, cuando aparece la primera urgencia. La cadencia fija es lo único que las sostiene: qué pasa en esa reunión, quién va y qué se revisa.",
+    paraQuien: "dueños, gerentes y responsables de área de PyMEs argentinas de 5 a 50 personas. Sirve a quien coordina la adopción de IA en la empresa y ve que las pruebas se caen con la primera urgencia.",
+    claves: [
+      "**Las adopciones de IA se caen en la semana cuatro,** cuando aparece la primera urgencia; la cadencia fija es lo que las sostiene.",
+      "**Sesenta minutos por semana,** con un orden fijo: resultados, problemas, decisiones.",
+      "**Quién va:** el referente de adopción, un responsable por área con prueba activa y alguien de dirección cada quince días.",
+      "**Tres reglas:** día y hora fijos, se hace aunque no haya novedades y termina con decisiones escritas.",
+    ],
     img: "/images/blog/07-sesenta-minutos-por-semana.png",
     imgLabel: "/images/blog/07-sesenta-minutos-por-semana.png",
     cuerpo: [
@@ -5346,6 +6973,86 @@ export const blog: Post[] = [
           "Instalar esa cadencia, y dejarla funcionando con gente de la casa, es literalmente el objetivo del [Programa INTEGRA](/programa-integra). Todo lo demás —el tablero, el protocolo, los roles— existe para darle contenido a esos sesenta minutos.",
       },
       {
+        tipo: "subtitulo",
+        texto: "Una plantilla para el acta de la reunión",
+      },
+      {
+        tipo: "parrafo",
+        texto:
+          "El acta no tiene que ser larga. Una página con cuatro partes alcanza, y la IA puede armarla a partir de las notas:",
+      },
+      {
+        tipo: "lista",
+        items: [
+          "**Pruebas activas:** una línea por prueba, con el número de la semana (tiempo, errores o uso).",
+          "**Problemas:** qué trabó a alguien y quién lo destraba.",
+          "**Decisiones:** qué se adopta, qué se ajusta, qué se corta, qué entra a prueba.",
+          "**Tareas:** cada una con responsable y fecha.",
+        ],
+      },
+      {
+        tipo: "cita",
+        texto:
+          "Con estas notas de la reunión semanal de IA, armá el acta en cuatro partes: pruebas activas con su número de la semana, problemas con quién los destraba, decisiones tomadas y tareas con responsable y fecha. Si algo no tiene responsable, marcalo.",
+      },
+      {
+        tipo: "subtitulo",
+        texto: "Qué hacer cuando la reunión empieza a perder fuerza",
+      },
+      {
+        tipo: "lista",
+        items: [
+          "**Si no hay novedades,** la reunión dura quince minutos, pero se hace: el hábito vale más que el contenido.",
+          "**Si siempre se habla de lo mismo,** revisá si hay una prueba que hay que cerrar.",
+          "**Si falta la dirección,** la reunión pierde poder de decisión: conviene acordar una fecha fija cada quince días.",
+          "**Si sólo habla el referente,** cada responsable de área tiene que traer su número.",
+        ],
+      },
+      {
+        tipo: "parrafo",
+        texto:
+          "Las notas se pueden hacer con IA; lo comparamos en [notas de reuniones con IA](/blog/notas-de-reuniones-con-ia-otter-fathom-google-meet-comparativa). Y para que de cada reunión salgan tareas que se cumplan, mirá [reuniones que terminan en tareas](/blog/reuniones-con-ia-actas-y-tareas).",
+      },
+      {
+        tipo: "parrafo",
+        texto:
+          "Si la empresa es chica, de diez personas o menos, la reunión puede durar treinta minutos y hacerse dentro de otra reunión de equipo que ya exista. Lo que no se negocia es que sea fija, que se revisen números y que termine con decisiones escritas, aunque sean pocas.",
+      },
+      {
+        tipo: "parrafo",
+        texto:
+          "La reunión también sirve para algo que no se ve en el acta: que el equipo escuche lo que funcionó en otras áreas. Muchas de las mejores tareas nuevas aparecen cuando alguien de administración escucha cómo ventas resolvió un problema parecido al suyo.",
+      },
+      {
+        tipo: "subtitulo",
+        texto: "Preguntas frecuentes",
+      },
+      {
+        tipo: "parrafo",
+        texto:
+          "**¿Por qué hace falta una reunión semanal para adoptar IA?** Porque las pruebas de IA casi nunca se caen por falta de plan, sino por falta de continuidad: en la cuarta semana aparece una urgencia y la prueba queda para después. Una reunión fija, corta y con decisiones escritas mantiene la prueba viva, destraba problemas a tiempo y obliga a decidir con números.",
+      },
+      {
+        tipo: "parrafo",
+        texto:
+          "**¿Quién tiene que ir a la reunión semanal de IA?** El referente de adopción, que la coordina; un responsable por cada área que tenga una prueba activa, que trae su número de la semana; y alguien de la dirección, al menos cada quince días, para tomar decisiones. Conviene que no vaya todo el equipo: con más gente, la reunión se alarga y se decide menos.",
+      },
+      {
+        tipo: "parrafo",
+        texto:
+          "**¿Qué se revisa en la reunión?** Las pruebas activas con su número de la semana —tiempo, errores o uso—, los problemas que trabaron a alguien, las decisiones pendientes —adoptar, ajustar, cortar o arrancar algo nuevo— y las tareas de la semana siguiente con responsable y fecha. Todo queda escrito en un acta de una página. Así nadie depende de su memoria.",
+      },
+      {
+        tipo: "parrafo",
+        texto:
+          "**¿Qué pasa si una semana no hay novedades?** La reunión se hace igual, aunque dure quince minutos. El hábito es lo que sostiene la adopción: si se suspende una vez por falta de novedades, se suspende la siguiente por una urgencia y en un mes ya no existe. Una semana sin novedades también es información: puede indicar que una prueba está trabada.",
+      },
+      {
+        tipo: "parrafo",
+        texto:
+          "**¿Cómo se ve la adopción a los tres meses con esta reunión?** Con varias pruebas cerradas con decisión, al menos una o dos tareas adoptadas y documentadas, una lista de espera ordenada y un equipo que trae números sin que se los pidan. La reunión se vuelve más corta y más útil, porque el método ya está incorporado y las discusiones se resuelven con datos.",
+      },
+      {
         tipo: "fuentes",
         items: [
           {
@@ -5368,11 +7075,18 @@ export const blog: Post[] = [
     slug: "criterio-comun-de-ia-en-la-empresa",
     titulo: "De «cada uno usa una IA distinta» a tener un criterio común",
     categoria: "Adopción",
-    fecha: "2026-06-30",
-    fechaLabel: "30 de junio de 2026",
-    lectura: "7 min de lectura",
+    fecha: "2026-09-03",
+    fechaLabel: "3 de septiembre de 2026",
+    lectura: "8 min de lectura",
     resumen:
       "Seis herramientas, ninguna regla y datos de clientes viajando por chats que nadie audita. El recorrido de una empresa que pasó del uso disperso a un método común, y los tres pasos que marcaron la diferencia.",
+    paraQuien: "dueños, gerentes y responsables de área de PyMEs argentinas de 5 a 50 personas. Sirve si en tu empresa cada persona usa una herramienta de IA distinta y nadie sabe qué datos andan dando vueltas.",
+    claves: [
+      "**El punto de partida típico:** seis herramientas, ninguna regla y datos de clientes en chats que nadie revisa.",
+      "**Tres pasos que marcan la diferencia:** mapear el uso real sin castigar a nadie, escribir un criterio de una página y sostenerlo con una revisión periódica.",
+      "**Lo que no hace falta:** prohibir, comprar una plataforma cara ni armar un comité.",
+      "**Lo que cambia de fondo:** la IA deja de ser un hábito individual y pasa a ser una forma de trabajar del equipo.",
+    ],
     img: "/images/blog/08-de-fragmentacion-a-criterio-comun.png",
     imgLabel: "/images/blog/08-de-fragmentacion-a-criterio-comun.png",
     cuerpo: [
@@ -5491,6 +7205,96 @@ export const blog: Post[] = [
           "Y ninguna de las tres cosas que hicieron requería tecnología. Requerían estructura: alguien que decida, algo escrito y un lugar donde las cosas se junten. Eso es lo que hay que instalar antes —no después— de comprar la próxima herramienta.",
       },
       {
+        tipo: "subtitulo",
+        texto: "Cómo hacer el mapa del uso real en una semana",
+      },
+      {
+        tipo: "parrafo",
+        texto:
+          "El primer paso es saber qué se usa, y eso sólo se consigue si nadie tiene miedo de contarlo. Proponemos una encuesta anónima de cinco preguntas, que se completa en tres minutos:",
+      },
+      {
+        tipo: "lista",
+        items: [
+          "**¿Qué herramientas de IA usás para trabajar?** (con opciones y un campo libre)",
+          "**¿Con qué cuenta?** Personal gratuita, personal paga o de la empresa.",
+          "**¿Para qué tareas?** Las tres más frecuentes.",
+          "**¿Qué tipo de información pegás?** Pública, interna, de clientes, números de la empresa.",
+          "**¿Qué te gustaría poder hacer y no sabés si está permitido?**",
+        ],
+      },
+      {
+        tipo: "parrafo",
+        texto:
+          "Con las respuestas, en una tarde se arma una tabla: herramienta, cuántas personas la usan, para qué y con qué datos. Casi siempre aparecen sorpresas: más uso del que la dirección creía, cuentas personales con datos de clientes y una o dos personas que ya resolvieron tareas que podrían servirle a todo el equipo.",
+      },
+      {
+        tipo: "subtitulo",
+        texto: "Qué tiene que decir el criterio común",
+      },
+      {
+        tipo: "parrafo",
+        texto:
+          "El criterio entra en una página y contesta seis preguntas: qué herramientas usamos, qué no se sube nunca, qué se revisa siempre, quién decide, a quién se pregunta y cuándo se revisa la hoja. El modelo completo está en [la política de uso de IA entra en una página](/blog/politica-de-uso-de-ia-en-una-pagina).",
+      },
+      {
+        tipo: "cita",
+        texto:
+          "Un criterio común no es una lista de prohibiciones: es la respuesta escrita a «¿esto lo puedo hacer?», para que nadie tenga que adivinar.",
+      },
+      {
+        tipo: "subtitulo",
+        texto: "Cómo se sostiene después",
+      },
+      {
+        tipo: "lista",
+        items: [
+          "**Una persona a cargo de las dudas,** con nombre y forma de contacto.",
+          "**Una revisión cada tres meses,** porque las herramientas cambian.",
+          "**Las mejores instrucciones, compartidas** en la [biblioteca del equipo](/blog/biblioteca-de-ia-del-equipo-donde-guardar-lo-que-funciona).",
+          "**Un espacio fijo** en la [reunión semanal](/blog/reunion-semanal-de-adopcion-de-ia) para contar qué funcionó.",
+        ],
+      },
+      {
+        tipo: "parrafo",
+        texto:
+          "Una señal de que el criterio común está funcionando: cuando alguien nuevo entra a la empresa, en su primera semana recibe la hoja con las reglas, una cuenta de la empresa y dos o tres instrucciones para su puesto. Si en lugar de eso descubre por su cuenta qué herramienta usa cada compañero, el criterio todavía no llegó al día a día y conviene revisarlo.",
+      },
+      {
+        tipo: "parrafo",
+        texto:
+          "Conviene, además, que la hoja tenga fecha y versión. Cuando cambia una herramienta o una regla, se actualiza la hoja, se avisa al equipo en la reunión semanal y se guarda la versión anterior. Así nadie trabaja con reglas viejas sin saberlo, y se puede ver cómo fue cambiando el criterio.",
+      },
+      {
+        tipo: "subtitulo",
+        texto: "Preguntas frecuentes",
+      },
+      {
+        tipo: "parrafo",
+        texto:
+          "**¿Por qué es un problema que cada uno use una IA distinta?** Por tres motivos: los datos de la empresa terminan en cuentas personales que nadie controla, lo que una persona aprende no le sirve al resto y se paga más de lo necesario por herramientas duplicadas. Además, sin un criterio común, cada uno decide solo qué se puede subir, y eso es un riesgo para la empresa y sus clientes.",
+      },
+      {
+        tipo: "parrafo",
+        texto:
+          "**¿Hay que elegir una sola herramienta para todos?** No necesariamente, pero conviene tener pocas y con cuentas de la empresa. Para la mayoría de las PyMEs alcanza con una herramienta general y, si hace falta, alguna específica para una tarea concreta. Lo importante no es la cantidad, sino que estén elegidas, que se sepa quién las usa y que los datos queden en cuentas de la empresa.",
+      },
+      {
+        tipo: "parrafo",
+        texto:
+          "**¿Cómo averiguo qué usa el equipo sin que se asusten?** Con una encuesta anónima y un mensaje claro de la dirección: el objetivo es ordenar, no castigar. Hay que preguntar qué herramientas se usan, con qué cuenta, para qué tareas y con qué datos. Si la gente siente que contar lo que hace tiene consecuencias, va a seguir usando IA a escondidas.",
+      },
+      {
+        tipo: "parrafo",
+        texto:
+          "**¿Qué tiene que tener un criterio común de uso de IA?** Las respuestas a seis preguntas: qué herramientas se usan y con qué cuentas, qué datos no se suben nunca, qué se revisa siempre antes de enviarlo, qué decisiones toma una persona, a quién preguntar ante una duda y cada cuánto se revisa. Con eso, cada persona del equipo sabe qué puede hacer sin preguntar.",
+      },
+      {
+        tipo: "parrafo",
+        texto:
+          "**¿Cuánto tiempo lleva pasar del uso disperso a un criterio común?** El mapa del uso real se hace en una semana y el criterio, en otra. En un mes, con una revisión semanal corta, el equipo suele estar usando las mismas herramientas con las mismas reglas. Lo que lleva más tiempo es la costumbre: que las mejores instrucciones se compartan y que las dudas se pregunten en lugar de resolverse solas.",
+      },
+      {
         tipo: "fuentes",
         items: [
           {
@@ -5513,11 +7317,18 @@ export const blog: Post[] = [
     slug: "el-dueno-quiere-hacer-algo-con-ia",
     titulo: "Del «el dueño quiere hacer algo con IA» a un plan ejecutable",
     categoria: "Liderazgo",
-    fecha: "2026-06-26",
-    fechaLabel: "26 de junio de 2026",
-    lectura: "7 min de lectura",
+    fecha: "2026-09-02",
+    fechaLabel: "2 de septiembre de 2026",
+    lectura: "8 min de lectura",
     resumen:
       "Vuelve de un congreso convencido de que se están quedando atrás y baja la orden. La ansiedad es buen combustible y pésima brújula: siete preguntas que la convierten en una dirección concreta.",
+    paraQuien: "dueños, gerentes y responsables de área de PyMEs argentinas de 5 a 50 personas. Sirve al dueño que siente que se está quedando atrás, y al equipo que recibe la orden de «hacer algo con IA».",
+    claves: [
+      "**La ansiedad es buen combustible y pésima brújula:** hay que convertirla en una dirección concreta.",
+      "**Siete preguntas** transforman la urgencia en un plan ejecutable.",
+      "**Tres decisiones para arrancar:** un área y no la empresa, un responsable interno con horas asignadas y una primera prueba con fecha de cierre.",
+      "**El error más caro:** contestar la urgencia comprando una herramienta.",
+    ],
     img: "/images/blog/09-de-idea-del-dueno-a-plan.png",
     imgLabel: "/images/blog/09-de-idea-del-dueno-a-plan.png",
     cuerpo: [
@@ -5636,6 +7447,88 @@ export const blog: Post[] = [
           "Por eso, cuando me llaman con el pedido del título, mi primera propuesta nunca es un plan de trabajo. Es una reunión de una hora con el dueño y estas siete preguntas. En la mayoría de los casos, de esa hora sale un proyecto bastante más chico, bastante más concreto y bastante más ambicioso que el que estaba en la cabeza de todos.",
       },
       {
+        tipo: "subtitulo",
+        texto: "Un ejemplo de cómo se ve el plan al final",
+      },
+      {
+        tipo: "parrafo",
+        texto:
+          "Así quedó el plan de una empresa de servicios de 30 personas cuyo dueño volvió de un congreso con la orden de «meter IA en todo»:",
+      },
+      {
+        tipo: "lista",
+        items: [
+          "**Área:** atención al cliente, porque ahí estaba la queja más repetida: respuestas lentas.",
+          "**Resultado buscado:** responder todas las consultas por correo en menos de cuatro horas hábiles.",
+          "**Responsable:** la coordinadora de atención, con dos horas por semana asignadas para la prueba.",
+          "**Primera prueba:** borradores de respuesta con IA para las diez consultas más frecuentes, durante cuatro semanas.",
+          "**Cierre:** una reunión con números el último viernes del mes, con el dueño presente.",
+        ],
+      },
+      {
+        tipo: "parrafo",
+        texto:
+          "El dueño no perdió la urgencia: la canalizó. Y en lugar de cinco iniciativas sin terminar, tuvo una con resultado en un mes. Para elegir con qué área empezar, usá el [mapa de tareas](/blog/mapa-de-tareas-para-elegir-que-automatizar-primero) y el [cuadro de impacto contra facilidad](/blog/por-donde-empezar-a-implementar-ia-en-una-empresa).",
+      },
+      {
+        tipo: "subtitulo",
+        texto: "Qué puede hacer el equipo cuando llega la orden",
+      },
+      {
+        tipo: "parrafo",
+        texto:
+          "Si sos gerente o responsable de área y te llega el pedido, la mejor respuesta no es una lista de herramientas: es una propuesta chica y medible. Llevá a la reunión una tarea de tu área que hoy lleve mucho tiempo, cuánto tarda, cómo se probaría en cuatro semanas y qué resultado haría seguir o cortar. Es la forma más rápida de que la urgencia del dueño se convierta en algo útil para tu equipo.",
+      },
+      {
+        tipo: "cita",
+        texto:
+          "Propuesta: probar durante cuatro semanas borradores de presupuesto con IA en ventas. Hoy cada presupuesto lleva 25 minutos. Si con la IA y la revisión baja a menos de 12, lo adoptamos; si no, lo cortamos y probamos otra tarea.",
+      },
+      {
+        tipo: "parrafo",
+        texto:
+          "El recorrido completo, de la urgencia a una tarea funcionando, está en la [guía para implementar IA en una PyME](/blog/como-implementar-inteligencia-artificial-en-una-pyme).",
+      },
+      {
+        tipo: "parrafo",
+        texto:
+          "Un último consejo para el dueño: compartí el plan con todo el equipo, no sólo con quienes participan. Saber qué se está probando, por qué y cuándo se decide baja la ansiedad de los demás, evita rumores sobre reemplazos y hace que aparezcan ideas para la próxima tarea desde áreas que no se esperaban.",
+      },
+      {
+        tipo: "parrafo",
+        texto:
+          "Y después del primer cierre, conviene que el dueño cuente en sus propias palabras qué aprendió. Cuando quien empujó la urgencia muestra que entiende por qué se eligió esa tarea y no otra, el resto del equipo deja de ver la IA como un capricho y empieza a verla como una forma de trabajar.",
+      },
+      {
+        tipo: "subtitulo",
+        texto: "Preguntas frecuentes",
+      },
+      {
+        tipo: "parrafo",
+        texto:
+          "**¿Por dónde empiezo si el dueño quiere hacer algo con IA?** Por convertir la urgencia en preguntas concretas: qué resultado del negocio se quiere mejorar, en qué área, quién se va a ocupar y con cuántas horas, y cómo se va a saber si funcionó. Con esas respuestas se elige una sola tarea para probar con fecha de cierre. Empezar por una herramienta casi siempre termina en una suscripción que nadie usa.",
+      },
+      {
+        tipo: "parrafo",
+        texto:
+          "**¿Por qué no conviene empezar comprando una herramienta?** Porque la herramienta no dice qué tarea cambiar ni quién la va a usar. Sin una tarea elegida, la licencia se usa un par de semanas por curiosidad y después se olvida. Comprar primero da la sensación de avanzar, pero el trabajo de fondo —elegir, probar, medir y decidir— sigue sin hacerse.",
+      },
+      {
+        tipo: "parrafo",
+        texto:
+          "**¿Cuántas iniciativas de IA conviene arrancar a la vez?** Una por área como máximo, y al principio, una sola en toda la empresa. Varias pruebas simultáneas dispersan la atención y ninguna termina. Con una prueba que cierra con resultado en cuatro semanas, la empresa aprende el método y puede arrancar la siguiente más rápido y con más confianza. Así el equipo ve resultados antes.",
+      },
+      {
+        tipo: "parrafo",
+        texto:
+          "**¿Quién debería ser el responsable interno?** Alguien que conozca bien la tarea que se va a probar y que tenga horas asignadas para hacerlo, no necesariamente quien más sabe de IA. Si el responsable es «el que sabe» y no tiene tiempo, la prueba se frena. Y la dirección tiene que participar, al menos cada quince días, para decidir con los resultados.",
+      },
+      {
+        tipo: "parrafo",
+        texto:
+          "**¿Qué hago si el dueño quiere resultados ya?** Mostrar un plan con fecha: una tarea, cuatro semanas de prueba y una reunión de decisión con números. Para un dueño ansioso, una fecha concreta y un resultado medible tranquilizan más que una lista de herramientas. Y si la primera prueba funciona, la siguiente se arranca enseguida con lo aprendido.",
+      },
+      {
         tipo: "fuentes",
         items: [
           {
@@ -5658,11 +7551,18 @@ export const blog: Post[] = [
     slug: "adopcion-de-ia-sin-depender-de-una-persona",
     titulo: "Si el experto en IA se va, se cae todo",
     categoria: "Equipos",
-    fecha: "2026-06-23",
-    fechaLabel: "23 de junio de 2026",
-    lectura: "7 min de lectura",
+    fecha: "2026-09-01",
+    fechaLabel: "1 de septiembre de 2026",
+    lectura: "8 min de lectura",
     resumen:
       "Toda empresa que arrancó con IA tiene un entusiasta que sabe más que el resto. Es el mejor activo del proceso y su punto más frágil. Cómo pasar de excepciones personales a un sistema que sobrevive a las vacaciones.",
+    paraQuien: "dueños, gerentes y responsables de área de PyMEs argentinas de 5 a 50 personas. Sirve si en tu empresa la IA depende de una persona entusiasta y te preocupa qué pasa si se va.",
+    claves: [
+      "**El entusiasta es el mejor activo y el punto más frágil:** hay que pasar de excepciones personales a un sistema.",
+      "**La documentación que importa:** la instrucción que funciona, qué información entra, qué se revisa, qué se descartó y el error típico.",
+      "**Roles, no héroes:** referente de adopción, responsable de cada tarea y dirección.",
+      "**La prueba de las tres semanas:** si la persona se va de vacaciones, ¿la tarea sigue igual?",
+    ],
     img: "/images/blog/10-si-el-experto-se-va.png",
     imgLabel: "/images/blog/10-si-el-experto-se-va.png",
     cuerpo: [
@@ -5803,6 +7703,89 @@ export const blog: Post[] = [
           "El principio 10-20-70 de BCG dice que el 70 % del valor de la IA sale de personas, procesos y cultura. Lo que casi nunca se aclara es que ese 70 % es también la parte más frágil: los algoritmos no renuncian, la gente sí. Por eso la meta no puede ser que alguien de la casa sepa mucho de IA. Tiene que ser que la empresa sepa — que es una cosa distinta y bastante más difícil de construir.",
       },
       {
+        tipo: "subtitulo",
+        texto: "Una ficha de tarea, completa",
+      },
+      {
+        tipo: "parrafo",
+        texto:
+          "Así se ve la documentación mínima de una tarea con IA, para que la pueda hacer otra persona:",
+      },
+      {
+        tipo: "lista",
+        items: [
+          "**Tarea:** borradores de respuesta a consultas de envío.",
+          "**Responsable:** coordinadora de atención.",
+          "**Instrucción:** el texto completo, con el tono, los límites y un ejemplo bueno.",
+          "**Qué entra:** el mensaje del cliente y el número de pedido. **Qué no entra:** datos de pago ni direcciones completas.",
+          "**Qué se revisa antes de enviar:** fechas, número de pedido y que no se prometa nada fuera de la política.",
+          "**Error típico:** inventar una fecha de entrega cuando el pedido no tiene fecha confirmada.",
+          "**Qué se probó y se descartó:** respuestas automáticas sin revisión; generaban reclamos.",
+        ],
+      },
+      {
+        tipo: "parrafo",
+        texto:
+          "Las fichas se guardan juntas en la [biblioteca del equipo](/blog/biblioteca-de-ia-del-equipo-donde-guardar-lo-que-funciona). La estructura de la instrucción, en la [plantilla en siete partes](/blog/plantilla-de-instrucciones-para-tareas-repetidas-con-ia).",
+      },
+      {
+        tipo: "subtitulo",
+        texto: "Cómo pasarle el conocimiento al resto sin frenar al entusiasta",
+      },
+      {
+        tipo: "lista",
+        items: [
+          "**Que enseñe con sus tareas,** en la reunión semanal: diez minutos para mostrar una instrucción que funciona.",
+          "**Que acompañe a otra persona** a probar una tarea de su área, en lugar de hacerla él.",
+          "**Que su aporte se reconozca:** que figure como autor de las fichas.",
+          "**Que tenga tiempo asignado** para esto, no que lo haga en los ratos libres.",
+        ],
+      },
+      {
+        tipo: "parrafo",
+        texto:
+          "Si el problema se nota más en vacaciones, mirá [enero sin que se frene nada](/blog/vacaciones-sin-que-se-frene-la-empresa-ia).",
+      },
+      {
+        tipo: "parrafo",
+        texto:
+          "Hacé la prueba de las tres semanas con una tarea por vez, empezando por la más importante. Si la persona que la armó se va de vacaciones y la tarea sigue funcionando con la misma calidad, está lista. Si no, anotá qué preguntas surgieron en su ausencia: son exactamente lo que falta escribir en la ficha.",
+      },
+      {
+        tipo: "parrafo",
+        texto:
+          "Las fichas, además, sirven para algo más que las vacaciones: cuando entra alguien nuevo al área, la ficha es su primera guía. Y cuando la tarea cambia, la ficha muestra exactamente qué hay que actualizar, en lugar de depender de lo que alguien recuerde de memoria.",
+      },
+      {
+        tipo: "subtitulo",
+        texto: "Preguntas frecuentes",
+      },
+      {
+        tipo: "parrafo",
+        texto:
+          "**¿Qué pasa si la persona que sabe de IA se va de la empresa?** Si lo que sabe no está escrito, la empresa vuelve a cero: las instrucciones que funcionaban, los errores ya aprendidos y las tareas que hacía con IA se pierden. Por eso conviene documentar cada tarea en una ficha, repartir roles y comprobar, con una prueba de vacaciones, que otra persona puede hacerla igual.",
+      },
+      {
+        tipo: "parrafo",
+        texto:
+          "**¿Qué hay que documentar de cada tarea con IA?** La instrucción que funciona y por qué, qué información entra y cuál no, qué se revisa antes de que el resultado salga, qué se probó y se descartó, y cuál es el error típico. No hace falta un manual largo: una ficha de una página por tarea alcanza para que otra persona la pueda hacer con la misma calidad.",
+      },
+      {
+        tipo: "parrafo",
+        texto:
+          "**¿Qué roles hacen falta para que la IA no dependa de una persona?** Tres: un referente de adopción que sostiene el método y la revisión semanal; un responsable por cada tarea, que decide cómo se hace en su área; y la dirección, que prioriza y participa en las decisiones. Repartir los roles evita que todo recaiga en el entusiasta, que suele terminar saturado.",
+      },
+      {
+        tipo: "parrafo",
+        texto:
+          "**¿Qué es la prueba de las tres semanas?** Es comprobar si una tarea con IA sigue funcionando cuando la persona que la armó no está, por ejemplo, durante sus vacaciones. Si otra persona puede hacerla con la ficha y obtiene el mismo resultado, la tarea es de la empresa. Si no, todavía es de una persona y falta documentar o enseñar.",
+      },
+      {
+        tipo: "parrafo",
+        texto:
+          "**¿Cómo evito que el entusiasta se sienta desplazado?** Reconociendo su aporte y dándole un rol mejor: que enseñe, que acompañe a otros y que figure como autor de las fichas. Su valor no está en ser el único que sabe, sino en ayudar a que todos sepan. Conviene asignarle tiempo para eso, en lugar de pedirle que lo haga en los ratos libres.",
+      },
+      {
         tipo: "fuentes",
         items: [
           {
@@ -5818,5 +7801,9 @@ export const blog: Post[] = [
     ],
   },
 ];
+
+/* Siempre del más nuevo al más viejo, sin importar en qué archivo vive cada
+   artículo. El orden es estable: a igual fecha se respeta el de arriba. */
+export const blog: Post[] = [...blogSinOrdenar].sort((a, b) => b.fecha.localeCompare(a.fecha));
 
 export const getPost = (slug: string) => blog.find((p) => p.slug === slug);

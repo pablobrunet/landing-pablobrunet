@@ -69,6 +69,7 @@ export interface Servicio {
       titulo?: string;
       subtitulo?: string;
       pos?: string; // encuadre, si el recorte centrado no sirve
+      entera?: boolean; // sin recorte: la foto completa, arriba, sobre fondo oscuro
     }[];
   };
 }
@@ -136,6 +137,29 @@ export const servicios: Servicio[] = [
          se dibujan sobre la foto, abajo a la izquierda.
          Mientras el array esté vacío, la sección no se dibuja. */
       fotos: [
+        {
+          img: "/images/pablo/santa-maria.webp",
+          imgLabel: "/images/pablo/santa-maria.webp",
+          titulo: "Grupo Santa María",
+          subtitulo: "Capacitación en Inteligencia Artificial",
+          alt: "Equipo de Grupo Santa María en la capacitación de inteligencia artificial",
+          /* Foto grupal 16:9: en 4:3 el recorte deja gente afuera. */
+          entera: true,
+        },
+        {
+          img: "/images/pablo/sauce-viejo-automatizaciones.webp",
+          imgLabel: "/images/pablo/sauce-viejo-automatizaciones.webp",
+          titulo: "Parque Industrial Sauce Viejo",
+          subtitulo: "Curso de Automatizaciones",
+          alt: "Pablo Brunet dictando el curso de automatizaciones en el Parque Industrial Sauce Viejo",
+        },
+        {
+          img: "/images/pablo/demos-emprendedores.webp",
+          imgLabel: "/images/pablo/demos-emprendedores.webp",
+          titulo: "DEMOS",
+          subtitulo: "Charla de IA para emprendedores",
+          alt: "Pablo Brunet presentando sobre inteligencia artificial para emprendedores en DEMOS",
+        },
         {
           img: "/images/capacitaciones/venado-tuerto.jpg",
           imgLabel: "/images/capacitaciones/venado-tuerto.jpg",

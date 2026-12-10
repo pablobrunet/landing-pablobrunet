@@ -155,6 +155,13 @@ ul {
 .section {
   padding-block: var(--section-y);
 }
+/* Justo debajo del encabezado de página el contenido arranca más cerca:
+   el encabezado ya tiene su propio aire y sumar los dos dejaba un hueco
+   vacío. Lo mismo entre dos secciones seguidas del mismo fondo blanco. */
+.pagehero + .section,
+.section:not(.section--tint):not(.section--dark) + .section:not(.section--tint):not(.section--dark) {
+  padding-top: clamp(1.75rem, 3.5vw, 2.5rem);
+}
 .section--tint {
   background: var(--gris-claro);
 }

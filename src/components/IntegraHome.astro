@@ -1,204 +1,471 @@
 ---
 /* =====================================================================
    PROGRAMA INTEGRA — bloque de la portada
-   Va después de "Sobre mí" y antes del muro de comentarios. Fondo oscuro
-   para que corte entre dos secciones blancas y se lea como la propuesta
-   principal. Texto en data/site.ts (integraHome); los pasos salen de
+   Va después de "Sobre mí" y antes del muro de comentarios. Usa la
+   identidad "en papel" de la nueva landing (/programa-integra-2,
+   styles/integra-papel.css): hoja hueso con grano, cuadrícula de cuaderno
+   que se desvanece, foto en marco de papel con una hoja ultramar detrás
+   y cinta, marcador celeste en el título, DM Sans y el botón oscuro.
+
+   integra-papel.css no se importa acá (cuelga todo de `.ip` y pesa casi
+   3.000 líneas): los pocos tokens y piezas que hacen falta se copian,
+   locales a este bloque. Si cambia la paleta de la landing en papel,
+   actualizarla también acá.
+
+   Texto en data/site.ts (integraHome); los pasos salen de
    data/integra2.ts para que la home y la landing digan lo mismo.
    ===================================================================== */
 import { Image } from "astro:assets";
 import { site } from "../data/site";
 import { integra2 } from "../data/integra2";
-import Icon from "./Icon.astro";
 import foto from "../assets/hero/integra1.jpg";
-import logoIntegra from "../assets/integra/integra-lockup-blanco.png";
+import logoIntegra from "../assets/integra/integra-lockup-color.png";
 
 const b = site.integraHome;
 const pasos = integra2.programa.tramos;
+const flecha = `<svg aria-hidden="true" viewBox="0 0 24 24" width="19" height="19" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14M13 6l6 6-6 6"/></svg>`;
 ---
 
-<section class="ih-home section section--dark" id="programa-integra" aria-label={b.eyebrow}>
-  <span class="ih-home__trama" aria-hidden="true"></span>
-  <div class="container ih-home__inner">
-    <div class="ih-home__copy">
-      <Image
-        class="ih-home__logo"
-        src={logoIntegra}
-        alt="Programa INTEGRA"
-        widths={[200, 400]}
-        sizes="200px"
-        formats={["webp"]}
-      />
-      <h2 class="t-h2 ih-home__titulo">{b.titulo}</h2>
-      {b.parrafos.map((p) => <p class="text-muted ih-home__p">{p}</p>)}
+<section class="ihp" id="programa-integra" aria-label={b.eyebrow}>
+  <div class="ihp__wrap">
+    <div class="ihp__top">
+      <div class="ihp__copy">
+        <Image
+          class="ihp__logo"
+          src={logoIntegra}
+          alt="Programa INTEGRA"
+          widths={[180, 360]}
+          sizes="180px"
+          formats={["webp"]}
+        />
+        <p class="ihp__kick">{b.kicker}</p>
+        <h2 class="ihp__titulo">
+          {b.tituloAntes} <span class="ihp__resalte">{b.tituloResalte}</span>
+        </h2>
+        {b.parrafos.map((p) => <p class="ihp__p">{p}</p>)}
 
-      <ol class="ih-home__pasos">
+        <div class="ihp__ctas">
+          <a href={b.ctaPrimario.href} class="ihp__cta">
+            {b.ctaPrimario.label} <Fragment set:html={flecha} />
+          </a>
+          <a href={b.ctaSecundario.href} class="ihp__lnk"><span>{b.ctaSecundario.label}</span></a>
+        </div>
+      </div>
+
+      <a class="ihp__art" href={b.ctaPrimario.href} tabindex="-1" aria-hidden="true">
+        <span class="ihp__hoja-foto"></span>
+        <span class="ihp__frame">
+          <span class="ihp__foto">
+            <Image
+              src={foto}
+              alt={b.imgAlt}
+              width={1100}
+              widths={[600, 900, 1100]}
+              sizes="(min-width: 980px) 45vw, 92vw"
+              formats={["webp"]}
+              quality={72}
+            />
+          </span>
+        </span>
+        <span class="ihp__adh ihp__adh--foto"></span>
+      </a>
+    </div>
+
+    {/* Los cuatro tramos en una hoja de cuaderno: cara blanca, hoja celeste
+        asomando detrás y cinta arriba, como las tarjetas de la landing. */}
+    <div class="ihp__hoja">
+      <span class="ihp__hoja-atras" aria-hidden="true"></span>
+      <span class="ihp__hoja-cara" aria-hidden="true"></span>
+      <span class="ihp__adh ihp__adh--hoja" aria-hidden="true"></span>
+      <p class="ihp__kick ihp__hoja-kick">{b.pasosTitulo}</p>
+      <ol class="ihp__pasos">
         {
           pasos.map((p, i) => (
             <li>
-              <span class="ih-home__num">{String(i + 1).padStart(2, "0")}</span>
-              <span>
-                <strong>{p.titulo}</strong>
-                <span class="ih-home__queda">{p.queda}</span>
-              </span>
+              <span class="ihp__num" aria-hidden="true">{String(i + 1).padStart(2, "0")}</span>
+              <strong>{p.titulo}</strong>
+              <span class="ihp__queda">{p.queda}</span>
             </li>
           ))
         }
       </ol>
-
-      <div class="ih-home__ctas">
-        <a href={b.ctaPrimario.href} class="btn btn--primary">
-          {b.ctaPrimario.label}
-          <Icon name="arrow" size={18} />
-        </a>
-        <a href={b.ctaSecundario.href} class="btn btn--ghost">{b.ctaSecundario.label}</a>
-      </div>
     </div>
-
-    <a class="ih-home__media" href={b.ctaPrimario.href} tabindex="-1" aria-hidden="true">
-      <Image
-        class="ih-home__foto"
-        src={foto}
-        alt={b.imgAlt}
-        width={1100}
-        widths={[600, 900, 1100]}
-        sizes="(min-width: 980px) 45vw, 100vw"
-        formats={["webp"]}
-        quality={72}
-      />
-    </a>
   </div>
 </section>
 
 <style>
-  /* Paleta de INTEGRA (styles/integra.css), local a este bloque: integra.css
-     no se puede importar en la home porque pisa los colores de todo el sitio. */
-  .ih-home {
-    --ih-noche: #0a1430;
-    --ih-acento: #4c86f5;
-    --ih-celeste: #a9c8f5;
-    --ih-linea: rgba(169, 200, 245, 0.18);
-    --ih-grad: linear-gradient(135deg, #4c86f5 0%, #1e5cf2 55%, #17408f 100%);
-    --ih-grad-hover: linear-gradient(135deg, #4c86f5 0%, #1747c2 55%, #12306b 100%);
-    --ih-glow: 0 18px 44px rgba(30, 92, 242, 0.32);
+  @font-face {
+    font-family: "DM Sans";
+    font-style: normal;
+    font-weight: 100 1000;
+    font-display: swap;
+    src: url("/fonts/dm-sans/dm-sans-latin.woff2") format("woff2");
+  }
+
+  /* Tokens de la landing en papel, locales al bloque. */
+  .ihp {
+    --hueso: #f8f7f3;
+    --noche: #0a1230;
+    --ultramar: #14245c;
+    --azul: #2b49d6;
+    --celeste: #c9daf0;
+    --niebla: #dde5f2;
+    --tinta: #2a3a66;
+    --g-ultramar: linear-gradient(162deg, #1c3074 0%, #14245c 48%, #101e50 100%);
+    --g-celeste: linear-gradient(160deg, #d8e5f5 0%, #c9daf0 100%);
+    --g-blanco: linear-gradient(180deg, #ffffff 0%, #fbf9f4 100%);
+    --g-boton: linear-gradient(180deg, #17224f 0%, #0a1230 100%);
+    --s-suave: 0 1px 2px rgba(10, 18, 48, 0.05), 0 10px 24px -12px rgba(10, 18, 48, 0.2);
+    --s-pesado: 0 2px 4px rgba(10, 18, 48, 0.08), 0 30px 54px -24px rgba(10, 18, 48, 0.45);
+    --ease: cubic-bezier(0.2, 0.7, 0.2, 1);
+    --radio: 6px;
+    --radio-chico: 4px;
+    --font-ip: "DM Sans", system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
+
     position: relative;
     overflow: hidden;
-    background: var(--ih-noche);
+    padding-block: clamp(4rem, 8vw, 6.5rem);
+    background: url("/images/integra-papel/grano.svg") repeat, var(--hueso);
+    background-size: 256px 256px, auto;
+    color: var(--noche);
+    font-family: var(--font-ip);
+    font-size: 17px;
+    line-height: 1.6;
   }
-  /* La misma trama de puntos celestes que el hero de /programa-integra,
-     que se desvanece desde arriba. */
-  .ih-home__trama {
+  .ihp h2,
+  .ihp p,
+  .ihp ol {
+    font-family: var(--font-ip);
+  }
+
+  /* Cuadrícula de cuaderno: una mancha grande detrás de la foto y una
+     chica abajo a la izquierda; se apaga arriba y abajo para no cortar
+     en recto contra las secciones blancas. */
+  .ihp::before {
+    content: "";
     position: absolute;
     inset: 0;
-    background-image: radial-gradient(circle at 1.5px 1.5px, rgba(169, 200, 245, 0.35) 1.5px, transparent 0);
-    background-size: 14px 14px;
-    opacity: 0.5;
     pointer-events: none;
-    -webkit-mask-image: radial-gradient(80% 60% at 50% 0%, #000 0%, transparent 75%);
-    mask-image: radial-gradient(80% 60% at 50% 0%, #000 0%, transparent 75%);
+    background: url("/images/integra-papel/cuadricula.svg") 0 0 / 26px 26px repeat;
+    opacity: 0.85;
+    -webkit-mask-image: linear-gradient(180deg, transparent 0, #000 70px, #000 calc(100% - 70px), transparent 100%),
+      radial-gradient(ellipse 70% 75% at 72% 38%, #000 35%, transparent 80%),
+      radial-gradient(ellipse 45% 40% at 6% 90%, #000 10%, transparent 75%);
+    mask-image: linear-gradient(180deg, transparent 0, #000 70px, #000 calc(100% - 70px), transparent 100%),
+      radial-gradient(ellipse 70% 75% at 72% 38%, #000 35%, transparent 80%),
+      radial-gradient(ellipse 45% 40% at 6% 90%, #000 10%, transparent 75%);
+    -webkit-mask-composite: source-in, source-over, source-over;
+    mask-composite: intersect, add, add;
   }
-  .ih-home__inner {
+
+  .ihp__wrap {
     position: relative;
+    max-width: 1200px;
+    margin: 0 auto;
+    padding: 0 clamp(20px, 4vw, 40px);
+  }
+  .ihp__top {
     display: grid;
-    gap: clamp(2rem, 5vw, 4rem);
+    gap: clamp(2.5rem, 5vw, 4rem);
     align-items: center;
   }
-  .ih-home__logo {
-    height: 44px;
-    width: auto;
+
+  /* ---- Texto ---- */
+  .ihp__logo {
+    display: block;
+    width: 168px;
+    height: auto;
     margin-bottom: 1.5rem;
   }
-  .ih-home__titulo {
-    color: var(--blanco);
+  .ihp__kick {
+    font-size: 12px;
+    font-weight: 700;
+    line-height: 1.2;
+    letter-spacing: 0.16em;
+    text-transform: uppercase;
+    color: var(--azul);
+  }
+  /* Rótulo en papelito celeste, apenas torcido, como el del hero. */
+  .ihp__copy > .ihp__kick {
+    display: inline-block;
+    padding: 8px 14px;
+    background: var(--g-celeste);
+    color: var(--noche);
+    border-radius: var(--radio);
+    transform: rotate(-1.5deg);
+    box-shadow: var(--s-suave);
+  }
+  .ihp__titulo {
+    margin: 22px 0 0;
     max-width: 22ch;
-    margin-bottom: 1.25rem;
+    font-size: clamp(28px, 2.9vw, 42px);
+    font-weight: 600;
+    line-height: 1.1;
+    letter-spacing: -0.03em;
+    text-wrap: balance;
+    color: var(--noche);
   }
-  .ih-home__p {
-    max-width: 56ch;
+  /* Marcador: franja celeste sólo en la mitad baja del texto. */
+  .ihp__resalte {
+    background: linear-gradient(transparent 52%, var(--celeste) 52%, var(--celeste) 92%, transparent 92%);
+    padding: 0 0.08em;
+    box-decoration-break: clone;
+    -webkit-box-decoration-break: clone;
   }
-  .ih-home__p + .ih-home__p {
-    margin-top: 0.85rem;
+  .ihp__p {
+    max-width: 54ch;
+    margin: 1rem 0 0;
+    font-size: 18px;
+    line-height: 1.6;
+    color: var(--tinta);
   }
-
-  /* Los cuatro pasos como lista numerada con reglas finas, sin tarjetas. */
-  .ih-home__pasos {
-    list-style: none;
-    margin: 2rem 0 0;
-    padding: 0;
-    display: grid;
-    border-top: 1px solid var(--ih-linea);
-  }
-  .ih-home__pasos li {
-    display: grid;
-    grid-template-columns: 2.5rem 1fr;
-    gap: 0.75rem;
-    padding: 0.9rem 0;
-    border-bottom: 1px solid var(--ih-linea);
-  }
-  .ih-home__num {
-    font-family: var(--font-title);
-    font-weight: var(--w-display);
-    color: var(--ih-acento);
-    line-height: 1.5;
-  }
-  .ih-home__pasos strong {
-    display: block;
-    color: var(--blanco);
-    font-weight: var(--w-headline);
-  }
-  .ih-home__queda {
-    display: block;
-    margin-top: 0.15rem;
-    font-size: 0.92rem;
-    color: rgba(220, 230, 246, 0.72);
+  .ihp__titulo + .ihp__p {
+    margin-top: 1.25rem;
   }
 
-  .ih-home__ctas .btn--primary {
-    background: var(--ih-grad) border-box;
-    color: #ffffff;
-    box-shadow: var(--ih-glow);
-  }
-  .ih-home__ctas .btn--primary:hover {
-    background: var(--ih-grad-hover) border-box;
-  }
-  .ih-home__ctas {
+  /* ---- Botones ---- */
+  .ihp__ctas {
     display: flex;
     flex-wrap: wrap;
-    gap: 0.85rem;
+    align-items: center;
+    gap: 12px 22px;
     margin-top: 2rem;
   }
-
-  .ih-home__media {
-    display: block;
-    border-radius: var(--radius-lg);
-    overflow: hidden;
+  .ihp__cta {
+    display: inline-flex;
+    align-items: center;
+    gap: 10px;
+    min-height: 48px;
+    padding: 15px 24px;
+    border-radius: var(--radio);
+    background: var(--g-boton);
+    color: var(--hueso);
+    font-size: 16px;
+    font-weight: 700;
+    line-height: 1.15;
+    text-decoration: none;
+    box-shadow: 0 1px 2px rgba(10, 18, 48, 0.2), 0 12px 22px -10px rgba(10, 18, 48, 0.5);
+    transition: transform 0.25s var(--ease), box-shadow 0.25s var(--ease);
   }
-  .ih-home__foto {
+  .ihp__cta :global(svg) {
+    flex-shrink: 0;
+    transition: transform 0.25s var(--ease);
+  }
+  .ihp__cta:hover {
+    color: var(--hueso);
+    transform: translateY(-3px) rotate(-1deg);
+    box-shadow: 0 2px 4px rgba(10, 18, 48, 0.2), 0 18px 28px -10px rgba(10, 18, 48, 0.55);
+  }
+  .ihp__cta:hover :global(svg) {
+    transform: translateX(3px);
+  }
+  .ihp__lnk {
+    display: inline-flex;
+    align-items: center;
+    min-height: 44px;
+    font-size: 16px;
+    font-weight: 700;
+    line-height: 1.25;
+    color: var(--noche);
+    text-decoration: none;
+  }
+  .ihp__lnk span {
+    border-bottom: 2px solid var(--azul);
+    padding-bottom: 2px;
+  }
+  .ihp__lnk:hover {
+    color: var(--azul);
+  }
+  .ihp :focus-visible {
+    outline: 3px solid var(--azul);
+    outline-offset: 4px;
+  }
+
+  /* ---- Foto: marco de papel con la hoja ultramar detrás y cinta ---- */
+  .ihp__art {
+    position: relative;
+    display: block;
+    aspect-ratio: 4 / 3.15;
+    width: 100%;
+    max-width: 620px;
+    justify-self: center;
+  }
+  .ihp__hoja-foto {
+    position: absolute;
+    left: 6%;
+    right: -8px;
+    top: 0;
+    bottom: 0;
+    border-radius: var(--radio);
+    background: var(--g-ultramar);
+    transform: rotate(2.4deg);
+    box-shadow: var(--s-suave);
+  }
+  .ihp__frame {
+    position: absolute;
+    left: 0;
+    right: 10px;
+    top: 10px;
+    bottom: 6px;
+    padding: 10px;
+    border-radius: var(--radio);
+    background: var(--g-blanco);
+    box-shadow: var(--s-pesado);
+    transform: rotate(-1.6deg);
+    transition: transform 0.5s var(--ease);
+  }
+  .ihp__art:hover .ihp__frame {
+    transform: rotate(-0.8deg) translateY(-4px);
+  }
+  .ihp__foto {
+    position: relative;
+    display: block;
+    height: 100%;
+    overflow: hidden;
+    border-radius: var(--radio-chico);
+    background: var(--niebla);
+  }
+  .ihp__foto img {
     display: block;
     width: 100%;
     height: 100%;
-    aspect-ratio: 4 / 3;
     object-fit: cover;
-    object-position: 70% center;
+    object-position: 72% 50%;
+    filter: saturate(0.9) contrast(1.02);
+  }
+  /* Leve viraje hacia la paleta, como en la landing. */
+  .ihp__foto::after {
+    content: "";
+    position: absolute;
+    inset: 0;
+    background: var(--ultramar);
+    mix-blend-mode: screen;
+    opacity: 0.1;
+    pointer-events: none;
+  }
+  .ihp__adh {
+    position: absolute;
+    z-index: 3;
+    width: 92px;
+    height: 26px;
+    border-radius: 2px;
+    background: rgba(201, 218, 240, 0.86);
+    box-shadow: 0 1px 2px rgba(10, 18, 48, 0.08);
+    pointer-events: none;
+  }
+  .ihp__adh--foto {
+    left: calc(50% - 46px);
+    top: -4px;
+    transform: rotate(-5deg);
+  }
+
+  /* ---- Hoja con los cuatro tramos ---- */
+  .ihp__hoja {
+    position: relative;
+    margin-top: clamp(3.5rem, 7vw, 5rem);
+    padding: clamp(1.75rem, 3.5vw, 2.5rem);
+    transform: rotate(-0.4deg);
+  }
+  .ihp__hoja-atras,
+  .ihp__hoja-cara {
+    position: absolute;
+    pointer-events: none;
+    border-radius: var(--radio);
+  }
+  .ihp__hoja-atras {
+    inset: -5px -9px -11px -5px;
+    background: var(--g-celeste);
+    transform: rotate(1.2deg);
+  }
+  .ihp__hoja-cara {
+    inset: 0;
+    background: var(--g-blanco);
+    border: 1px solid rgba(10, 18, 48, 0.06);
+    box-shadow: 0 1px 2px rgba(10, 18, 48, 0.05), 0 12px 24px -16px rgba(10, 18, 48, 0.3);
+  }
+  .ihp__hoja > :not(.ihp__hoja-atras):not(.ihp__hoja-cara):not(.ihp__adh) {
+    position: relative;
+  }
+  .ihp__adh--hoja {
+    left: 38px;
+    top: -12px;
+    transform: rotate(-3deg);
+  }
+  .ihp__pasos {
+    list-style: none;
+    padding: 0;
+    margin: 1.25rem 0 0;
+    display: grid;
+    gap: 0;
+  }
+  .ihp__pasos li {
+    display: grid;
+    grid-template-columns: 2.6rem 1fr;
+    column-gap: 0.5rem;
+    padding: 1rem 0;
+    border-top: 1px solid var(--celeste);
+  }
+  .ihp__num {
+    grid-row: span 2;
+    font-size: 15px;
+    font-weight: 700;
+    letter-spacing: 0.04em;
+    line-height: 1.6;
+    color: var(--azul);
+  }
+  .ihp__pasos strong {
+    font-size: 17px;
+    font-weight: 700;
+    line-height: 1.35;
+    color: var(--noche);
+  }
+  .ihp__queda {
+    margin-top: 0.25rem;
+    font-size: 15px;
+    line-height: 1.5;
+    color: var(--tinta);
   }
 
   @media (min-width: 980px) {
-    .ih-home__inner {
+    .ihp__top {
       grid-template-columns: 1.05fr 0.95fr;
     }
-    /* Vertical en escritorio: acompaña la columna de texto sin estirarse. */
-    .ih-home__foto {
-      aspect-ratio: 4 / 5;
+    /* Los cuatro tramos uno al lado del otro, separados por reglas finas. */
+    .ihp__pasos {
+      grid-template-columns: repeat(4, minmax(0, 1fr));
+      gap: 0 1.75rem;
+    }
+    .ihp__pasos li {
+      grid-template-columns: 1fr;
+      align-content: start;
+      padding: 1.1rem 0 0.25rem;
+    }
+    .ihp__num {
+      grid-row: auto;
+      margin-bottom: 0.35rem;
     }
   }
-  /* En celular los botones van a lo ancho: el largo del secundario no
-     queda tapado por el botón flotante de WhatsApp. */
+
+  /* En celular los botones van a lo ancho: el secundario no queda tapado
+     por el botón flotante de WhatsApp. */
   @media (max-width: 520px) {
-    .ih-home__ctas .btn {
+    .ihp__cta {
       width: 100%;
       justify-content: center;
-      white-space: normal;
       text-align: center;
+    }
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    .ihp__cta,
+    .ihp__frame {
+      transition: none;
+    }
+    .ihp__cta:hover {
+      transform: none;
+    }
+    .ihp__art:hover .ihp__frame {
+      transform: rotate(-1.6deg);
     }
   }
 </style>

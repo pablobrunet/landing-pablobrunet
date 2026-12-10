@@ -404,8 +404,10 @@ const pie = (c: Comentario) => [c.rol, c.origen].filter(Boolean).join(" · ");
 
   .muro {
     /* Alto de la tira y ancho de la tarjeta: de acá sale todo el tamaño. */
-    --muro-alto: clamp(154px, 16.5vw, 172px);
-    --muro-ancho: clamp(296px, 82vw, 410px);
+    --muro-alto: clamp(160px, 16.5vw, 176px);
+    /* Angostas a propósito: los comentarios son de dos o tres renglones y
+       con tarjetas más anchas quedaba mucho blanco a la derecha del texto. */
+    --muro-ancho: clamp(260px, 72vw, 318px);
     /* Pegadas: el mismo aire entre filas y entre tarjetas. */
     --muro-aire: 0.85rem;
     /* Aire que cada fila reserva adentro para su propia sombra: la fila
@@ -470,7 +472,7 @@ const pie = (c: Comentario) => [c.rol, c.origen].filter(Boolean).join(" · ");
     border-radius: var(--radius);
     box-shadow: var(--shadow-sm);
   }
-  /* Cuatro líneas como máximo: sin el recorte, un comentario largo
+  /* Cinco líneas como máximo: sin el recorte, un comentario largo
      estiraría su tarjeta y rompería la línea de la tira. El ancho y el alto
      de arriba están calculados para que el mensaje más largo de los que hay
      hoy entre entero; si suma uno bastante más largo, se corta con puntos
@@ -483,8 +485,8 @@ const pie = (c: Comentario) => [c.rol, c.origen].filter(Boolean).join(" · ");
     color: var(--azul-petroleo);
     display: -webkit-box;
     -webkit-box-orient: vertical;
-    -webkit-line-clamp: 4;
-    line-clamp: 4;
+    -webkit-line-clamp: 5;
+    line-clamp: 5;
     overflow: hidden;
   }
   /* Las comillas las pone el diseño, no el texto del comentario. */

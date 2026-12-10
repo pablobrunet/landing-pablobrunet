@@ -288,6 +288,13 @@ export const ejecutivos = {
          (las de él salen de su dossier, public/images/rostagno) */
       fotos: [
         {
+          src: "/images/pablo/santa-maria.webp",
+          titulo: "Capacitación en IA en Grupo Santa María",
+          subtitulo:
+            "Capacitación en inteligencia artificial con el equipo de la empresa.",
+          alt: "Equipo de Grupo Santa María en la capacitación de inteligencia artificial",
+        },
+        {
           src: "https://assets.cdn.filesafe.space/wSkZuDdnT8tbCo2X89Pu/media/69c92a8f9dbb423b2be83974.jpg",
           titulo: "Workshop de Ventas Modernas con Inteligencia Artificial",
           subtitulo:
@@ -300,6 +307,13 @@ export const ejecutivos = {
           subtitulo:
             "Workshop para vender entendiendo primero qué necesita el cliente, a cargo de Alejandro Rostagno.",
           alt: "Workshop de venta consultiva con el equipo de Grupo Sancor Seguros en Buenos Aires",
+        },
+        {
+          src: "/images/pablo/sauce-viejo-automatizaciones.webp",
+          titulo: "Curso de Automatizaciones en el Parque Industrial Sauce Viejo",
+          subtitulo:
+            "Taller para dejar de hacer a mano las tareas que se repiten todas las semanas.",
+          alt: "Curso de automatizaciones con empresas del Parque Industrial Sauce Viejo",
         },
         {
           src: "https://assets.cdn.filesafe.space/wSkZuDdnT8tbCo2X89Pu/media/69c92b73e025690abce9f1c5.jpeg",

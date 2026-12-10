@@ -48,8 +48,8 @@ export const pablo = {
   /* Las mismas cifras que el home (data/sobreMi.ts) + la credencial */
   cifras: [
     { valor: "+16", label: "años trabajando con pymes", detalle: "8 de ellos como consultor" },
-    { valor: "+3.000", label: "personas capacitadas", detalle: "en empresas, cámaras y universidades" },
-    { valor: "+50", label: "charlas y eventos", detalle: "como speaker, ante públicos muy distintos" },
+    { valor: "+5.000", label: "personas capacitadas", detalle: "en empresas, cámaras y universidades" },
+    { valor: "+60", label: "charlas y eventos", detalle: "como speaker, ante públicos muy distintos" },
     { valor: "Select", label: "Partner de OpenAI", detalle: "nivel con el que está acreditada InnerFlow AI" },
   ],
 
@@ -76,7 +76,7 @@ export const pablo = {
   logos: {
     eyebrow: "Organizaciones",
     titulo: "Empresas, cámaras e instituciones donde trabajó.",
-    items: empresas.map(({ nombre, img }) => ({ nombre, img: img || undefined })),
+    items: empresas.map(({ nombre, img, anchoMax, url }) => ({ nombre, img: img || undefined, anchoMax, url })),
   },
 
   /* Galería: la primera foto de cada fila de seis va en grande */
@@ -96,6 +96,9 @@ export const pablo = {
       { src: `${IMG}/capital-activa.webp`, pie: "Capital Activa · Automatizaciones inteligentes" },
       { src: `${IMG}/cefose-galvez.webp`, pie: "CeFoSe Gálvez · IA y Ventas para empresas" },
       { src: `${IMG}/espacio-demos.webp`, pie: "Espacio DEMOS · Taller de Agentes de IA" },
+      { src: `${IMG}/demos-emprendedores.webp`, pie: "DEMOS · Charla de IA para emprendedores" },
+      { src: `${IMG}/sauce-viejo-automatizaciones.webp`, pie: "Parque Industrial Sauce Viejo · Curso de Automatizaciones" },
+      { src: `${IMG}/santa-maria.webp`, pie: "Grupo Santa María · Capacitación en IA" },
     ],
   },
 

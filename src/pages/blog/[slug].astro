@@ -4,8 +4,12 @@ import PageHero from "../../components/PageHero.astro";
 import Frame from "../../components/Frame.astro";
 import Icon from "../../components/Icon.astro";
 import Prose from "../../components/Prose.astro";
+import Compartir from "../../components/Compartir.astro";
 import { blog } from "../../data/blog";
-import { ID, canonica, migas, recortar, absoluta } from "../../lib/seo";
+import { site } from "../../data/site";
+import { ID, canonica, migas, preguntas, recortar, absoluta } from "../../lib/seo";
+import { armarCuerpo, relacionados } from "../../lib/articulo";
+import { enriquecer } from "../../lib/texto";
 
 export function getStaticPaths() {
   return blog.map((post) => ({
@@ -15,7 +19,8 @@ export function getStaticPaths() {
 }
 
 const { post } = Astro.props;
-const otros = blog.filter((p) => p.slug !== post.slug).slice(0, 2);
+const otros = relacionados(post, blog, 3);
+const { cuerpo, faq } = armarCuerpo(post.cuerpo);
 
 /* Título para Google: el del artículo y, si entra en 60 caracteres, la
    firma. El " — Blog" de antes no le decía nada a nadie y cortaba títulos. */
@@ -26,6 +31,13 @@ const ruta = `/blog/${post.slug}`;
 const publicado = new Date(post.fecha).toISOString();
 const actualizado = new Date(post.actualizado ?? post.fecha).toISOString();
 const imagen = post.img || undefined;
+const urlCompleta = canonica(ruta);
+const ultimaActualizacion = post.actualizadoLabel ?? post.fechaLabel;
+const asuntoError = encodeURIComponent(`Corrección en: ${post.titulo}`);
+const cuerpoError = encodeURIComponent(`Artículo: ${urlCompleta}
+
+Lo que vi:
+`);
 
 const articulo = {
   "@type": "BlogPosting",
@@ -57,17 +69,34 @@ const articulo = {
       { nombre: "Blog", ruta: "/blog" },
       { nombre: post.titulo, ruta },
     ]),
+    ...(faq.length > 0 ? [preguntas(faq)] : []),
   ]}
 >
   <PageHero
     eyebrow={post.categoria}
     title={post.titulo}
-    subtitle={post.resumen}
     crumbs={[{ label: "Blog", href: "/blog" }, { label: post.titulo }]}
+    limpio
   >
+    <div class="firma">
+      <a href="/sobre-mi" rel="author" class="firma__autor">
+        <img
+          class="firma__foto"
+          src="/images/pablo/avatar.webp"
+          width="44"
+          height="44"
+          alt="Pablo Brunet"
+          loading="eager"
+          decoding="async"
+        />
+        <span class="firma__texto">
+          <span class="firma__nombre">Pablo Brunet</span>
+          <span class="firma__rol">Consultor en IA para PyMEs</span>
+        </span>
+      </a>
+      <Compartir url={urlCompleta} titulo={post.titulo} />
+    </div>
     <p class="meta t-caption text-muted">
-      <span>Por <a href="/sobre-mi" rel="author" class="meta__autor">Pablo Brunet</a></span>
-      <span aria-hidden="true">·</span>
       <time datetime={post.fecha}>{post.fechaLabel}</time>
       {post.actualizado && (
         <>
@@ -82,9 +111,24 @@ const articulo = {
 
   <section class="section">
     <div class="container article">
-      <Frame src={post.img} label={post.imgLabel} alt={post.titulo} ratio="16/9" />
       <div class="article__body">
-        <Prose blocks={post.cuerpo} />
+        {/* El resumen va aparte, con su rótulo: es lo primero que lee quien
+            tiene poco tiempo y lo que toma un asistente de IA para citar. */}
+        <aside class="resumen" aria-label="En resumen">
+          <p class="resumen__rotulo">En resumen</p>
+          <p class="resumen__texto">{post.resumen}</p>
+          {post.paraQuien && (
+            <p class="resumen__para"><strong>Para quién es:</strong> {post.paraQuien}</p>
+          )}
+          {post.claves && post.claves.length > 0 && (
+            <ul class="resumen__claves">
+              {post.claves.map((c) => (
+                <li set:html={enriquecer(c)} />
+              ))}
+            </ul>
+          )}
+        </aside>
+        <Prose blocks={cuerpo} articulo={{ titulo: post.titulo, url: urlCompleta }} />
         {/* Quién escribe: para el lector y para los buscadores, que le dan
             más peso a un texto firmado por alguien con trayectoria visible. */}
         <p class="autor">
@@ -92,6 +136,15 @@ const articulo = {
           artificial para PyMEs en Santa Fe. Hace más de 16 años que trabaja con
           PyMEs y creó el <a href="/programa-integra">Método INTEGRA</a>.
         </p>
+        <div class="pie">
+          <p class="pie__fecha">
+            Última actualización: <time datetime={post.actualizado ?? post.fecha}>{ultimaActualizacion}</time>
+          </p>
+          <p class="pie__error">
+            ¿Viste un error o un dato que cambió? <a href={`mailto:${site.email}?subject=${asuntoError}&body=${cuerpoError}`}>Escribinos con el enlace de este artículo</a> y lo corregimos.
+          </p>
+          <Compartir url={urlCompleta} titulo={post.titulo} etiqueta="¿Le sirve a alguien? Compartilo" />
+        </div>
       </div>
     </div>
   </section>
@@ -129,10 +182,112 @@ const articulo = {
     gap: 0.5rem;
     margin-top: 1rem;
   }
-  .article__body {
-    margin-top: 2.5rem;
+  /* Misma columna que el título del encabezado, para que todo arranque
+     en la misma línea vertical. */
+  .article {
+    max-width: 780px;
   }
-  .meta__autor {
+  .article__body {
+    margin-top: 0;
+  }
+  .firma {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    justify-content: space-between;
+    gap: 0.75rem 1.5rem;
+    margin-top: 1.25rem;
+  }
+  .firma__autor {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.75rem;
+    color: inherit;
+    text-decoration: none;
+  }
+  .firma__foto {
+    width: 2.75rem;
+    height: 2.75rem;
+    border-radius: 50%;
+    object-fit: cover;
+    border: 2px solid var(--blanco);
+    box-shadow: 0 0 0 1px var(--borde);
+    background: var(--gris-claro);
+  }
+  .firma__texto {
+    display: grid;
+    line-height: 1.3;
+  }
+  .firma__nombre {
+    font-weight: var(--w-headline);
+    color: var(--azul-petroleo);
+  }
+  .firma__autor:hover .firma__nombre {
+    color: var(--verde-resalte);
+  }
+  .firma__rol {
+    font-size: var(--fs-caption);
+    color: var(--texto-suave);
+  }
+  /* Resumen: caja muy clara con borde fino, sin color de acento. El detalle
+     es la rayita corta delante del rótulo, la misma de los rótulos del sitio. */
+  .resumen {
+    max-width: 68ch;
+    margin-bottom: 2.25rem;
+    padding: 1.25rem 1.5rem 1.35rem;
+    background: color-mix(in srgb, var(--gris-claro) 55%, var(--blanco));
+    border: 1px solid var(--borde);
+    border-radius: var(--radius);
+  }
+  .resumen__rotulo {
+    display: flex;
+    align-items: center;
+    gap: 0.6rem;
+    font-size: 0.72rem;
+    font-weight: var(--w-subheadline);
+    letter-spacing: 0.14em;
+    text-transform: uppercase;
+    color: var(--azul-pizarra);
+  }
+  .resumen__rotulo::before {
+    content: "";
+    width: 1.5rem;
+    height: 1px;
+    background: currentColor;
+    opacity: 0.55;
+  }
+  .resumen__texto {
+    margin-top: 0.7rem;
+    color: var(--azul-petroleo);
+    line-height: 1.65;
+  }
+  .resumen__para {
+    margin-top: 0.85rem;
+    font-size: var(--fs-caption);
+    color: var(--azul-pizarra);
+  }
+  .resumen__claves {
+    margin: 0.75rem 0 0;
+    padding-left: 1.15rem;
+    display: grid;
+    gap: 0.4rem;
+    color: var(--azul-petroleo);
+    line-height: 1.55;
+  }
+  .resumen__claves :global(a) {
+    color: inherit;
+    text-decoration: underline;
+    text-underline-offset: 0.2em;
+  }
+  .pie {
+    display: grid;
+    gap: 0.85rem;
+    max-width: 68ch;
+    margin-top: 1.5rem;
+    font-size: var(--fs-caption);
+    color: var(--texto-suave);
+  }
+  .pie a {
     color: inherit;
     font-weight: var(--w-subheadline);
     text-decoration: underline;
@@ -185,6 +340,11 @@ const articulo = {
   @media (min-width: 720px) {
     .more {
       grid-template-columns: 1fr 1fr;
+    }
+  }
+  @media (min-width: 1000px) {
+    .more {
+      grid-template-columns: repeat(3, 1fr);
     }
   }
 </style>

@@ -182,9 +182,9 @@ export const integra2 = {
       },
       {
         escena: "decision",
-        titulo: "Dirección decide con lo que se vio",
+        titulo: "Con dirección, para que se sostenga",
         texto:
-          "Una reunión corta con dirección para decidir qué se adopta, qué se ajusta y qué se descarta, con el motivo por escrito.",
+          "Trabajamos junto a quienes toman las decisiones: qué se adopta, ajusta o descarta, cómo incorporarlo y desplegar bien el sistema, y qué capacidades desarrollar para que el proceso se mantenga en el futuro.",
       },
     ],
   },

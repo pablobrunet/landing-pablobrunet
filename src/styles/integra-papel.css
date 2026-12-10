@@ -1,0 +1,2815 @@
+/* =====================================================================
+   LANDING EN PAPEL — /programa-integra-2  (v2)
+   ---------------------------------------------------------------------
+   Se importa SOLO desde src/pages/programa-integra-2. Todo cuelga de
+   `.ip` (la raíz de la página) para no tocar el resto del sitio.
+
+   Concepto: un cuaderno de trabajo. Fondo de hoja cuadriculada que
+   aparece y se desvanece por sección, papeles en azules con degradés
+   leves, cinta adhesiva, esquinas apenas redondeadas y líneas punteadas
+   de anotación que unen una cosa con otra.
+
+   CAPAS (de atrás hacia adelante; las secciones no crean contexto de
+   apilamiento a propósito):
+     0  cuadrícula de cada sección
+     1  el trazo que baja del hero (pasa por detrás de los logos)
+     2  fondo de las bandas de color y de la tira de logos
+     3  los demás trazos y, por encima, el contenido (.ip-wrap, álbum)
+    50  navegación
+
+   Tipografía: sólo DM Sans, variable y autoalojada (public/fonts).
+   Color: la paleta de ocho azules y sus degradés leves (tonos vecinos
+   del mismo azul, nunca otro color). Única excepción: las cruces
+   rojas de "Hoy → Día 60".
+   Movimiento: sólo transform y opacity. Primero CSS (animaciones atadas
+   al scroll dentro de @supports); el script hace de respaldo. Con
+   "reducir movimiento" la página queda completa y quieta.
+   ===================================================================== */
+
+@font-face {
+  font-family: "DM Sans";
+  font-style: normal;
+  font-weight: 100 1000;
+  font-display: swap;
+  src: url("/fonts/dm-sans/dm-sans-latin.woff2") format("woff2");
+  unicode-range: U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC,
+    U+0304, U+0308, U+0329, U+2000-206F, U+20AC, U+2122, U+2191, U+2193, U+2212, U+2215,
+    U+FEFF, U+FFFD;
+}
+@font-face {
+  font-family: "DM Sans";
+  font-style: italic;
+  font-weight: 100 1000;
+  font-display: swap;
+  src: url("/fonts/dm-sans/dm-sans-latin-italic.woff2") format("woff2");
+  unicode-range: U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC,
+    U+0304, U+0308, U+0329, U+2000-206F, U+20AC, U+2122, U+2191, U+2193, U+2212, U+2215,
+    U+FEFF, U+FFFD;
+}
+
+/* ============================== TOKENS ============================== */
+.ip {
+  /* Fondo general: el mismo matiz y saturación del #f2eee3 original (el rosado que gusta), sólo más claro. */
+  --hueso: #f7f5f0;
+  --noche: #0a1230;
+  --ultramar: #14245c;
+  --azul: #2b49d6;
+  --celeste: #c9daf0;
+  --niebla: #dde5f2;
+  --tinta: #2a3a66;
+  --blanco: #ffffff;
+
+  /* Degradés leves: el mismo azul, apenas más claro arriba. */
+  --g-ultramar: linear-gradient(162deg, #1c3074 0%, #14245c 48%, #101e50 100%);
+  --g-noche: linear-gradient(174deg, #15224f 0%, #0a1230 55%, #080f29 100%);
+  --g-azul: linear-gradient(150deg, #3a58e2 0%, #2b49d6 55%, #2442c6 100%);
+  --g-celeste: linear-gradient(160deg, #d8e5f5 0%, #c9daf0 100%);
+  --g-niebla: linear-gradient(165deg, #e7edf7 0%, #dde5f2 100%);
+  --g-blanco: linear-gradient(180deg, #ffffff 0%, #fbf9f4 100%);
+  --g-boton: linear-gradient(180deg, #17224f 0%, #0a1230 100%);
+
+  /* Sombras: suaves y en capas. "Papel" = un borde sólido corrido
+     detrás (como la hoja celeste del video) + una sombra apenas visible. */
+  --s-suave: 0 1px 2px rgba(10, 18, 48, 0.05), 0 10px 24px -12px rgba(10, 18, 48, 0.2);
+  --s-papel: 5px 6px 0 0 var(--celeste), 0 1px 2px rgba(10, 18, 48, 0.05),
+    0 16px 30px -18px rgba(10, 18, 48, 0.28);
+  --s-papel-oscuro: 5px 6px 0 0 rgba(20, 36, 92, 0.28), 0 1px 2px rgba(10, 18, 48, 0.05),
+    0 16px 30px -18px rgba(10, 18, 48, 0.28);
+  --s-pesado: 0 2px 4px rgba(10, 18, 48, 0.08), 0 30px 54px -24px rgba(10, 18, 48, 0.45);
+  --ease: cubic-bezier(0.2, 0.7, 0.2, 1);
+
+  /* Esquinas apenas redondeadas, como las ventanas animadas. El chico
+     es para lo que va adentro de otra pieza. */
+  --radio: 6px;
+  --radio-chico: 4px;
+
+  /* El sitio usa Sora en títulos: acá todo es DM Sans. */
+  --font-base: "DM Sans", system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
+  --font-title: var(--font-base);
+
+  position: relative;
+  overflow-x: clip;
+  background: url("/images/integra-papel/grano.svg") repeat, var(--hueso);
+  background-size: 256px 256px, auto;
+  color: var(--noche);
+  font-family: var(--font-base);
+  font-optical-sizing: auto;
+  font-size: 17px;
+  line-height: 1.6;
+}
+/* `:where` deja la especificidad en una clase: cualquier regla de abajo
+   puede darles margen sin pelearse con este reseteo. */
+.ip :where(h1, h2, h3, p, figure, blockquote, ul, ol) {
+  font-family: var(--font-base);
+  margin: 0;
+}
+.ip :where(a) {
+  color: inherit;
+  text-decoration: none;
+}
+.ip ::selection {
+  background: var(--celeste);
+  color: var(--noche);
+}
+
+.ip-sec {
+  position: relative;
+}
+.ip .sr-only {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  padding: 0;
+  margin: -1px;
+  overflow: hidden;
+  clip: rect(0, 0, 0, 0);
+  white-space: nowrap;
+  border: 0;
+}
+.ip-wrap {
+  position: relative;
+  z-index: 3;
+  max-width: 1200px;
+  margin: 0 auto;
+  padding: 0 40px;
+}
+
+/* ===================== CUADRÍCULA DE CUADERNO =====================
+   Cada sección clara elige cómo se ve la hoja: una mancha grande y una o
+   dos chicas del lado opuesto, que se desvanecen. Cubre buena parte del
+   fondo pero deja claros (Pablo, 2026-11-28). Además se apaga apenas en
+   el borde de arriba y de abajo, para que no haya cortes rectos entre
+   secciones: la primera capa (--borde-suave) recorta a las demás. */
+.ip-cuad::before {
+  --borde-suave: linear-gradient(180deg, transparent 0, #000 70px, #000 calc(100% - 70px), transparent 100%);
+  content: "";
+  position: absolute;
+  inset: 0;
+  z-index: 0;
+  pointer-events: none;
+  background: url("/images/integra-papel/cuadricula.svg") 0 0 / 26px 26px repeat;
+  opacity: 0.85;
+  -webkit-mask-image: var(--borde-suave), var(--mascara);
+  mask-image: var(--borde-suave), var(--mascara);
+  -webkit-mask-composite: source-in, source-over, source-over;
+  mask-composite: intersect, add, add;
+}
+.cuad--radial {
+  --mascara: radial-gradient(ellipse 90% 95% at 66% 46%, #000 40%, transparent 80%),
+    radial-gradient(ellipse 50% 55% at 6% 88%, #000 10%, transparent 75%);
+}
+.cuad--centro {
+  --mascara: radial-gradient(ellipse 82% 80% at 50% 50%, #000 38%, transparent 82%),
+    radial-gradient(ellipse 45% 45% at 94% 10%, #000 10%, transparent 75%);
+}
+.cuad--arriba {
+  --mascara: linear-gradient(180deg, #000 30%, transparent 98%),
+    radial-gradient(ellipse 55% 55% at 88% 88%, #000 10%, transparent 75%);
+}
+.cuad--abajo {
+  --mascara: linear-gradient(180deg, transparent 0%, #000 72%),
+    radial-gradient(ellipse 55% 50% at 10% 14%, #000 10%, transparent 75%);
+}
+.cuad--izq {
+  --mascara: linear-gradient(90deg, #000 25%, transparent 85%),
+    radial-gradient(ellipse 45% 55% at 96% 82%, #000 10%, transparent 75%);
+}
+.cuad--der {
+  --mascara: linear-gradient(270deg, #000 25%, transparent 85%),
+    radial-gradient(ellipse 50% 24% at 6% 24%, #000 10%, transparent 75%),
+    radial-gradient(ellipse 45% 22% at 10% 78%, #000 10%, transparent 75%);
+}
+
+/* ============================= TRAZOS =============================
+   Líneas punteadas de anotación (las crea lib/trazosPapel.ts). Finas,
+   por detrás de textos y tarjetas. */
+.ip-trazo {
+  position: absolute;
+  overflow: visible;
+  pointer-events: none;
+  --trazo: color-mix(in srgb, var(--azul) 62%, var(--celeste));
+}
+.ip-trazo path {
+  fill: none;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+}
+.ip-trazo__linea {
+  stroke: var(--trazo);
+  stroke-width: 2.2;
+  stroke-dasharray: 3.5 7.5;
+}
+/* El dibujo progresivo es la única excepción a "sólo transform y
+   opacity": son curvas chicas. */
+.ip-trazo__pincel {
+  stroke: #fff;
+  stroke-width: 14;
+  stroke-dasharray: 1 1;
+}
+.ip-trazo__punta {
+  stroke: var(--trazo);
+  stroke-width: 2.2;
+  transition: opacity 0.2s;
+}
+
+/* ============================ ESQUINAS ============================
+   Una sola lista para todas las piezas de la página. */
+.ip
+  :is(.ip-cta, .ip-hero__hoja, .ip-hero__kick, .ip-frame, .ip-hoja__atras, .ip-hoja__cara,
+    .ip-vsl__fondo, .ip-vsl__pantalla, .ip-test__video, .ip-paso__meta,
+    .ip-certificado, .ip-cierre__et, .ip-cal__papel, .ip-cal__papel iframe) {
+  border-radius: var(--radio);
+}
+.ip :is(.ip-frame__foto, .ip-insignia img),
+.ip .ip-certificado::before {
+  border-radius: var(--radio-chico);
+}
+.ip .ip-adh {
+  border-radius: 2px;
+}
+
+/* ============================== TEXTO ============================== */
+.ip-kick {
+  font-size: 12px;
+  font-weight: 700;
+  line-height: 1.2;
+  letter-spacing: 0.16em;
+  text-transform: uppercase;
+  color: var(--azul);
+}
+.ip-h1 {
+  font-size: clamp(32px, 3.25vw, 48px);
+  font-weight: 600;
+  line-height: 1.07;
+  letter-spacing: -0.035em;
+  text-wrap: balance;
+}
+.ip-h2 {
+  font-size: clamp(28px, 2.7vw, 40px);
+  font-weight: 600;
+  line-height: 1.12;
+  letter-spacing: -0.03em;
+  text-wrap: balance;
+}
+.ip-cab {
+  max-width: 760px;
+}
+.ip-cab .ip-h2 {
+  margin-top: 14px;
+}
+.ip-frase {
+  font-size: clamp(21px, 2.1vw, 28px);
+  font-weight: 600;
+  line-height: 1.3;
+  letter-spacing: -0.02em;
+  text-wrap: balance;
+}
+.ip-grande {
+  font-size: 18px;
+  line-height: 1.6;
+  color: var(--tinta);
+}
+.ip-azul {
+  color: var(--azul);
+}
+/* Marcador: una franja celeste sólo en la mitad baja del texto. */
+.ip-resalte {
+  background: linear-gradient(transparent 52%, var(--celeste) 52%, var(--celeste) 92%, transparent 92%);
+  padding: 0 0.08em;
+  box-decoration-break: clone;
+  -webkit-box-decoration-break: clone;
+}
+
+/* ============================== BOTONES ============================== */
+.ip-cta {
+  display: inline-flex;
+  align-items: center;
+  gap: 10px;
+  min-height: 48px;
+  padding: 15px 24px;
+  border-radius: 3px;
+  background: var(--g-boton);
+  color: var(--hueso) !important;
+  font-size: 16px;
+  font-weight: 700;
+  line-height: 1.15;
+  box-shadow: 0 1px 2px rgba(10, 18, 48, 0.2), 0 12px 22px -10px rgba(10, 18, 48, 0.5);
+  transition: transform 0.25s var(--ease), box-shadow 0.25s var(--ease);
+}
+.ip-cta svg {
+  flex-shrink: 0;
+  transition: transform 0.25s var(--ease);
+}
+.ip-cta:hover {
+  transform: translateY(-3px) rotate(-1deg);
+  box-shadow: 0 2px 4px rgba(10, 18, 48, 0.2), 0 18px 28px -10px rgba(10, 18, 48, 0.55);
+}
+.ip-cta:hover svg {
+  transform: translateX(3px);
+}
+.ip-cta--chico {
+  min-height: 44px;
+  padding: 11px 18px;
+  font-size: 14px;
+}
+.ip-lnk {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  min-height: 44px;
+  font-weight: 700;
+  font-size: 16px;
+  line-height: 1.2;
+}
+.ip-lnk span {
+  border-bottom: 2px solid var(--azul);
+  padding-bottom: 2px;
+}
+.ip-lnk:hover {
+  color: var(--azul);
+}
+.ip :focus-visible {
+  outline: 3px solid var(--azul);
+  outline-offset: 4px;
+}
+.ip-oscuro :focus-visible {
+  outline-color: var(--celeste);
+}
+
+/* Insignia de OpenAI: en una tarjetita de papel, a buen tamaño. */
+.ip-insignia {
+  display: inline-flex;
+  align-items: center;
+  gap: 14px;
+  padding: 9px 18px 9px 9px;
+  background: var(--g-blanco);
+  border: 1px solid rgba(10, 18, 48, 0.08);
+  box-shadow: var(--s-suave);
+  font-size: 14px;
+  font-weight: 600;
+  line-height: 1.3;
+  color: var(--noche);
+  transform: rotate(-0.8deg);
+}
+.ip-insignia img {
+  height: 54px;
+  width: auto;
+}
+/* En el hero va suelta, sin tarjeta alrededor. */
+.ip-insignia--suelta {
+  padding: 0;
+  background: none;
+  border: 0;
+  box-shadow: none;
+  transform: none;
+  color: var(--tinta);
+}
+
+/* ============================== PAPELES ============================== */
+.ip-frame {
+  position: relative;
+  background: var(--g-blanco);
+  padding: 10px 10px 40px;
+  box-shadow: var(--s-pesado);
+}
+.ip-frame__foto {
+  position: relative;
+  height: 100%;
+  background: var(--niebla);
+  overflow: hidden;
+}
+.ip-frame__foto img {
+  display: block;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  filter: saturate(0.9) contrast(1.02);
+}
+/* Leve viraje hacia la paleta: algo de azul en las sombras de la foto. */
+.ip-frame__foto::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  background: var(--ultramar);
+  mix-blend-mode: screen;
+  opacity: 0.1;
+  pointer-events: none;
+}
+.ip-cap {
+  position: absolute;
+  left: 12px;
+  right: 12px;
+  bottom: 10px;
+  font-style: italic;
+  font-weight: 500;
+  font-size: 15px;
+  line-height: 1.2;
+  color: var(--ultramar);
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+.ip-adh {
+  position: absolute;
+  z-index: 3;
+  width: 92px;
+  height: 26px;
+  background: rgba(201, 218, 240, 0.86);
+  box-shadow: 0 1px 2px rgba(10, 18, 48, 0.08);
+  pointer-events: none;
+}
+/* Pendiente: sólo se ve en `npm run dev`. */
+.ip-pend {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  padding: 7px 11px;
+  border: 2px dashed var(--azul);
+  background: rgba(247, 245, 240, 0.94);
+  color: var(--azul);
+  font-size: 12px;
+  font-weight: 700;
+  letter-spacing: 0.03em;
+  line-height: 1.3;
+}
+.ip-pend--oscuro {
+  border-color: var(--celeste);
+  background: rgba(10, 18, 48, 0.6);
+  color: var(--celeste);
+}
+
+/* ============================== BANDAS ==============================
+   El fondo de color va en una capa aparte (de borde recto), así
+   la cinta puede pasar por encima del color y por debajo del texto. */
+.ip-banda__fondo {
+  position: absolute;
+  inset: 0;
+  z-index: 2;
+  pointer-events: none;
+}
+
+/* ============================== HOJAS ==============================
+   Una tarjeta = la cara (el papel de adelante) + una hoja detrás, más
+   grande y con otro ángulo, como la hoja celeste que
+   asoma detrás del video. Nada de sombras paralelas al borde. */
+.ip-hoja {
+  position: relative;
+}
+.ip-hoja__atras,
+.ip-hoja__cara {
+  position: absolute;
+  pointer-events: none;
+}
+.ip-hoja__atras {
+  inset: -5px -9px -11px -5px;
+  background: var(--atras, var(--g-celeste));
+  transform: rotate(var(--ar, 1.8deg));
+}
+.ip-hoja__cara {
+  inset: 0;
+  background: var(--cara, var(--g-blanco));
+  border: 1px solid rgba(10, 18, 48, 0.06);
+  box-shadow: 0 1px 2px rgba(10, 18, 48, 0.05), 0 12px 24px -16px rgba(10, 18, 48, 0.3);
+}
+.ip-hoja > :not(.ip-hoja__atras):not(.ip-hoja__cara) {
+  position: relative;
+}
+.ip-oscuro {
+  color: var(--hueso);
+}
+
+/* ============================== NAV ============================== */
+.ip-nav {
+  position: sticky;
+  top: 0;
+  z-index: 50;
+  background: rgba(247, 245, 240, 0.9);
+  -webkit-backdrop-filter: blur(10px);
+  backdrop-filter: blur(10px);
+  border-bottom: 1px solid rgba(10, 18, 48, 0.07);
+}
+.ip-nav__in {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 20px;
+  padding-top: 10px;
+  padding-bottom: 10px;
+}
+/* Logo de INTEGRA (sube al inicio) + firma "por Pablo Brunet" (va a la
+   página principal). Lado a lado en pantallas anchas; en las angostas la
+   firma pasa abajo del logo (ver ≤ 1100 px). */
+.ip-nav__marcas {
+  display: flex;
+  align-items: center;
+  gap: 14px;
+}
+.ip-nav__marca {
+  display: inline-flex;
+  align-items: center;
+  min-height: 44px;
+}
+.ip-nav__firma {
+  display: inline-flex;
+  align-items: center;
+  min-height: 44px;
+  font-size: 14px;
+  line-height: 1.2;
+  white-space: nowrap;
+}
+.ip .ip-nav__firma {
+  color: var(--tinta);
+}
+/* La línea fina que separa va en el texto: así mide lo que el logo y no
+   todo el alto táctil del enlace. */
+.ip-nav__firma span {
+  padding: 5px 0 5px 14px;
+  border-left: 1px solid rgba(10, 18, 48, 0.2);
+}
+.ip-nav__firma strong {
+  font-weight: 600;
+}
+.ip .ip-nav__firma:hover {
+  color: var(--azul);
+}
+.ip-nav__marca img {
+  display: block;
+  width: 132px;
+  height: auto;
+}
+.ip-nav__links {
+  display: flex;
+  gap: 28px;
+  font-size: 15px;
+}
+.ip-nav__links a {
+  display: inline-flex;
+  align-items: center;
+  min-height: 44px;
+}
+.ip-nav__links a:hover {
+  color: var(--azul);
+}
+
+/* ============================== 1 · HERO ============================== */
+/* Entra completo en la primera pantalla: los tamaños miran también el
+   ALTO de la ventana. La foto ocupa todo el alto de la columna de texto.
+   El hero y la navegación son un poco más anchos que el resto, para que
+   la foto tenga lugar sin apretar el texto. */
+.ip-nav .ip-wrap,
+.ip-hero .ip-wrap {
+  max-width: 1320px;
+}
+.ip-hero {
+  display: flex;
+  align-items: center;
+  min-height: min(760px, calc(100svh - 65px));
+}
+.ip-hero__in {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  align-items: center;
+  gap: 40px;
+  width: 100%;
+  padding-top: 28px;
+  padding-bottom: 36px;
+}
+.ip-hero__kick {
+  display: inline-block;
+  padding: 8px 14px;
+  background: var(--g-celeste);
+  color: var(--noche);
+  transform: rotate(-1.5deg);
+  box-shadow: var(--s-suave);
+}
+.ip-hero .ip-h1 {
+  margin-top: 22px;
+  font-size: clamp(32px, min(3vw, 6vh), 48px);
+}
+.ip-h1 .ip-resalte {
+  white-space: nowrap;
+}
+.ip-hero .ip-grande {
+  margin-top: 16px;
+  max-width: 540px;
+}
+.ip-hero .ip-insignia {
+  margin-top: 20px;
+}
+/* El botón y "Mirá cómo lo hacemos" en la misma línea. */
+.ip-hero__acciones {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 12px 18px;
+  margin-top: 24px;
+}
+.ip-hero__acciones .ip-cta {
+  padding-left: 22px;
+  padding-right: 22px;
+}
+.ip-hero__art {
+  position: relative;
+  align-self: stretch;
+  min-height: 420px;
+  --mx: 0;
+  --my: 0;
+}
+.ip-hero__hoja {
+  position: absolute;
+  left: 6%;
+  right: -8px;
+  top: 0;
+  bottom: 0;
+  background: var(--g-ultramar);
+  transform: rotate(2.4deg);
+  box-shadow: var(--s-suave);
+}
+.ip-hero__foto {
+  position: absolute;
+  padding-bottom: 10px; /* sin epígrafe: marco parejo */
+  left: 0;
+  right: 10px;
+  top: 10px;
+  bottom: 6px;
+  transform: rotate(-1.6deg) translate(calc(var(--mx) * -12px), calc(var(--my) * -8px));
+  transition: transform 0.5s var(--ease);
+}
+/* Al recortar a los costados, que queden la pantalla y quien expone. */
+.ip-hero__foto .ip-frame__foto img {
+  object-position: 72% 50%;
+}
+.ip-hero__cinta-adh {
+  left: calc(50% - 46px);
+  top: -4px;
+  transform: rotate(-5deg);
+}
+/* Pantallas bajas (notebooks): menos aire para que entre todo. */
+@media (min-width: 1001px) and (max-height: 760px) {
+  .ip-hero__in {
+    padding-top: 22px;
+    padding-bottom: 28px;
+  }
+  .ip-hero .ip-h1 {
+    margin-top: 16px;
+  }
+  .ip-hero .ip-grande {
+    margin-top: 12px;
+    font-size: 17px;
+  }
+  .ip-hero .ip-insignia {
+    margin-top: 14px;
+  }
+  .ip-hero .ip-insignia img {
+    height: 44px;
+  }
+  .ip-hero__acciones {
+    margin-top: 18px;
+  }
+}
+
+/* ============================== 2 · LOGOS ============================== */
+/* Tira opaca y por encima de la cinta: la cinta pasa por debajo. */
+.ip-logos {
+  z-index: 2;
+  padding: 30px 0 34px;
+  border-top: 1px solid rgba(10, 18, 48, 0.08);
+  border-bottom: 1px solid rgba(10, 18, 48, 0.08);
+  background: linear-gradient(180deg, #faf8f4 0%, #f7f5f0 100%);
+  box-shadow: 0 10px 24px -20px rgba(10, 18, 48, 0.35);
+}
+.ip-logos .ip-kick {
+  color: var(--ultramar);
+  text-align: center;
+  margin-bottom: 22px;
+}
+.ip-mq {
+  position: relative;
+  z-index: 2;
+  display: grid;
+  gap: 18px;
+  -webkit-mask-image: linear-gradient(90deg, transparent, #000 7%, #000 93%, transparent);
+  mask-image: linear-gradient(90deg, transparent, #000 7%, #000 93%, transparent);
+}
+.ip-mq__fila {
+  overflow: hidden;
+}
+.ip-mq__pista {
+  display: flex;
+  align-items: center;
+  gap: 64px;
+  width: max-content;
+  padding: 0;
+  list-style: none;
+  animation: ip-mq 64s linear infinite;
+}
+.ip-mq__fila--b .ip-mq__pista {
+  animation-direction: reverse;
+  animation-duration: 72s;
+}
+/* En la web se frena con el mouse o con el teclado; en el celular sigue
+   andando aunque se apoye el dedo. */
+@media (hover: hover) and (pointer: fine) {
+  .ip-mq__fila:hover .ip-mq__pista {
+    animation-play-state: paused;
+  }
+}
+@media (hover: none) {
+  .ip-mq {
+    pointer-events: none;
+  }
+}
+.ip-mq:focus-visible .ip-mq__pista {
+  animation-play-state: paused;
+}
+.ip-mq__item {
+  flex: 0 0 auto;
+  display: grid;
+  place-items: center;
+  height: 54px;
+}
+/* Monocromo en ultramar (filtro SVG de la página); color con el mouse. */
+.ip-mq__item img {
+  height: 40px;
+  width: auto;
+  max-width: 190px;
+  object-fit: contain;
+  filter: url(#ip-tinta-ultramar);
+  opacity: 0.8;
+  transition: filter 0.25s, opacity 0.25s;
+}
+.ip-mq__item:hover img {
+  filter: none;
+  opacity: 1;
+}
+@keyframes ip-mq {
+  to {
+    transform: translateX(-50%);
+  }
+}
+
+/* ============================== 3 · VSL ============================== */
+.ip-vsl {
+  padding: 104px 0 96px;
+}
+/* Título centrado, el video y el botón debajo. */
+.ip-vsl__in {
+  display: grid;
+  justify-items: center;
+  text-align: center;
+}
+.ip-vsl__titulo {
+  max-width: 720px;
+}
+.ip-vsl__accion {
+  margin-top: 44px;
+}
+.ip-vsl__marco {
+  width: 100%;
+  max-width: 740px;
+  margin-top: 40px;
+  text-align: left;
+  position: relative;
+  --ax: 0;
+  --ay: 0;
+}
+.ip-vsl__fondo {
+  position: absolute;
+  left: -3%;
+  top: 5%;
+  width: 104%;
+  height: 98%;
+  background: var(--g-celeste);
+  transform: rotate(-1.6deg);
+}
+/* El marco guarda el lugar (16:9) y la pantalla va adentro: así, cuando la
+   pantalla pasa a flotar, la página no pega un salto. */
+.ip-vsl__marco {
+  aspect-ratio: 16 / 9;
+}
+.ip-vsl__pantalla {
+  position: absolute;
+  inset: 0;
+  background: var(--noche);
+  /* Marco azul noche: el video es claro (hoja crema) y sin borde se funde con
+     el papel. El borde lo separa y la sombra lo despega de la página. */
+  border: 7px solid var(--noche);
+  box-shadow: 0 2px 4px rgba(10, 18, 48, 0.12), 0 36px 60px -22px rgba(10, 18, 48, 0.6);
+  overflow: hidden;
+}
+/* Cartel "Tu video ya empezó": arriba del video en silencio. */
+.ip-sonido {
+  position: absolute;
+  z-index: 2;
+  left: 50%;
+  top: 50%;
+  transform: translate(-50%, -50%);
+  display: grid;
+  justify-items: center;
+  gap: 8px;
+  padding: 18px 30px 20px;
+  border: 1px solid rgba(255, 255, 255, 0.28);
+  border-radius: var(--radio);
+  /* Azul levemente transparente, con un degradé suave del mismo azul y un
+     desenfoque leve: deja ver el video detrás sin perder la lectura. */
+  background: linear-gradient(180deg, rgba(43, 73, 214, 0.78), rgba(30, 52, 168, 0.84));
+  -webkit-backdrop-filter: blur(6px);
+  backdrop-filter: blur(6px);
+  color: #fff;
+  font: inherit;
+  font-size: clamp(14px, 1.5vw, 18px);
+  font-weight: 700;
+  cursor: pointer;
+  box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.22), 0 18px 40px -14px rgba(10, 18, 48, 0.55);
+  transition: transform 0.25s var(--ease), background 0.25s;
+}
+.ip-sonido[hidden] {
+  display: none;
+}
+/* Arriba, la línea chica en mayúsculas; abajo, la acción en negrita. */
+.ip-sonido:not(.ip-sonido--retomar) .ip-sonido__t:first-child {
+  font-size: 0.68em;
+  font-weight: 600;
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+  opacity: 0.82;
+}
+/* El ícono va dentro de un círculo de trazo fino. */
+.ip-sonido:not(.ip-sonido--retomar) svg[data-ip-ico-sonido] {
+  box-sizing: border-box;
+  width: clamp(48px, 6vw, 64px);
+  height: clamp(48px, 6vw, 64px);
+  padding: clamp(11px, 1.4vw, 15px);
+  margin: 2px 0;
+  border: 1.5px solid rgba(255, 255, 255, 0.45);
+  border-radius: 50%;
+  background: rgba(255, 255, 255, 0.1);
+}
+/* Mientras el video corre en silencio, un velo azul casi transparente encima:
+   asienta el cartel y le da al video un tono de la paleta. */
+.ip-vsl__pantalla:has(.ip-sonido:not([hidden]):not(.ip-sonido--retomar))::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  z-index: 1;
+  background: linear-gradient(180deg, rgba(43, 73, 214, 0.12), rgba(10, 18, 48, 0.3));
+  pointer-events: none;
+}
+/* Video en pausa (se cerró la ventana flotante): atrás queda el cuadro donde
+   iba, con un velo azul suave, y adelante una tarjeta de papel para seguir. */
+.ip-vsl__pantalla.is-detenido::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  z-index: 1;
+  background: linear-gradient(180deg, rgba(10, 18, 48, 0.28), rgba(10, 18, 48, 0.55));
+  pointer-events: none;
+}
+.ip-sonido--retomar {
+  gap: 4px;
+  min-width: 232px;
+  padding: 22px 34px 24px;
+  background: var(--g-blanco);
+  color: var(--noche);
+  border: 1px solid rgba(10, 18, 48, 0.08);
+  box-shadow: 0 2px 4px rgba(10, 18, 48, 0.12), 0 26px 44px -16px rgba(10, 18, 48, 0.6);
+}
+/* El clic con mouse atraviesa la tarjeta y cae en el play del reproductor. */
+.ip-sonido--retomar {
+  pointer-events: none;
+}
+.ip-vsl__pantalla.is-detenido:hover .ip-sonido--retomar {
+  transform: translate(-50%, -50%) scale(1.03);
+}
+.ip-vsl__pantalla.is-detenido:hover .ip-sonido--retomar svg[data-ip-ico-play] {
+  transform: scale(1.06);
+}
+.ip-sonido--retomar .ip-sonido__t:first-child {
+  font-size: 12px;
+  font-weight: 600;
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+  color: var(--tinta);
+  opacity: 0.8;
+}
+.ip-sonido--retomar svg[data-ip-ico-play] {
+  box-sizing: border-box;
+  width: 64px;
+  height: 64px;
+  margin: 8px 0 6px;
+  padding: 19px 16px 19px 21px;
+  border-radius: 50%;
+  background: var(--azul);
+  color: #fff;
+  box-shadow: 0 8px 18px -8px rgba(43, 73, 214, 0.7);
+  transition: transform 0.25s var(--ease);
+}
+.ip-sonido--retomar .ip-sonido__t:last-child {
+  font-size: clamp(16px, 1.6vw, 19px);
+  font-weight: 700;
+  color: var(--noche);
+}
+.ip-sonido:hover {
+  transform: translate(-50%, -50%) scale(1.04);
+  background: linear-gradient(180deg, rgba(58, 88, 232, 0.86), rgba(43, 73, 214, 0.9));
+}
+.ip-sonido svg {
+  width: clamp(36px, 5vw, 56px);
+  height: auto;
+}
+.ip-vsl__marco.is-flotante .ip-sonido {
+  gap: 4px;
+  padding: 10px 14px 12px;
+  font-size: 11px;
+}
+.ip-vsl__marco.is-flotante .ip-sonido svg {
+  width: 26px;
+}
+.ip-vsl__marco.is-flotante .ip-sonido:not(.ip-sonido--retomar) svg[data-ip-ico-sonido] {
+  width: 30px;
+  height: 30px;
+  padding: 6px;
+  border-width: 1px;
+}
+/* Botón de agendar bajo el video: bloqueado hasta que se toca el video. */
+.ip-cta.is-bloqueado {
+  pointer-events: none;
+  cursor: not-allowed;
+  opacity: 0.5;
+  filter: grayscale(0.4);
+  box-shadow: none;
+}
+.ip-vsl__nota {
+  margin-top: 12px;
+  font-size: 14px;
+  color: var(--tinta);
+}
+.ip-vsl__nota[hidden] {
+  display: none;
+}
+.ip-vsl__escudo {
+  position: absolute;
+  z-index: 1;
+  inset: 0 0 auto 0;
+  height: 16%;
+}
+.ip-vsl__cerrar {
+  position: absolute;
+  z-index: 3;
+  top: 8px;
+  right: 8px;
+  display: none;
+  place-items: center;
+  width: 30px;
+  height: 30px;
+  border: 0;
+  border-radius: 50%;
+  background: rgba(10, 18, 48, 0.82);
+  color: #fff;
+  cursor: pointer;
+}
+.ip-vsl__cerrar:hover {
+  background: var(--azul);
+}
+/* Flotante: abajo a la derecha, encima del botón de WhatsApp. */
+/* Ancho de la ventana flotante: lo usa también el botón de WhatsApp para
+   correrse hacia el centro y dejarle el rincón. */
+:root {
+  --vsl-w: clamp(180px, 26vw, 320px);
+}
+/* Al flotar, el script la pasa a la capa superior del navegador (popover):
+   queda por encima de todo, menú incluido, sin depender de z-index. */
+.ip-vsl__marco.is-flotante .ip-vsl__pantalla {
+  position: fixed;
+  inset: auto;
+  z-index: 2147483000;
+  margin: 0;
+  padding: 0;
+  /* Mismo marco azul noche que el video grande, más fino por el tamaño. */
+  border: 4px solid var(--noche);
+  overflow: hidden;
+  right: clamp(16px, 3vw, 28px);
+  bottom: clamp(16px, 3vw, 28px);
+  width: var(--vsl-w);
+  aspect-ratio: 16 / 9;
+  animation: ip-vsl-entra 0.35s ease both;
+  transition: opacity 0.3s, transform 0.3s;
+}
+.ip-vsl__marco.is-flotante .ip-vsl__cerrar {
+  display: grid;
+}
+.ip-vsl__marco.is-flotante .ip-play {
+  transform: none;
+  width: 52px;
+  height: 52px;
+  margin: -26px 0 0 -26px;
+}
+.ip-vsl__marco.is-flotante .ip-play svg {
+  width: 22px;
+  height: 22px;
+}
+.ip-vsl__marco.is-cerrado .ip-vsl__pantalla {
+  display: none;
+}
+/* WhatsApp se desliza hacia el centro para dejarle el rincón al video. */
+body.ip-video-flotante .wa {
+  transform: translateX(calc(-1 * (var(--vsl-w) + 14px)));
+  transition: transform 0.7s cubic-bezier(0.22, 1, 0.36, 1), opacity 0.3s;
+}
+/* Al pasar el mouse, el botón conserva su lugar al costado del video (sin esto
+   el hover le pisa el desplazamiento y se mete detrás del video). El texto se
+   despliega igual que en su lugar original. */
+body.ip-video-flotante .wa:hover,
+body.ip-video-flotante .wa:focus-visible {
+  transform: translateX(calc(-1 * (var(--vsl-w) + 14px))) translateY(-2px);
+}
+/* Con el calendario a la vista se corre, igual que WhatsApp. */
+body.ip-calendario-visible .ip-vsl__marco.is-flotante .ip-vsl__pantalla {
+  opacity: 0;
+  transform: translateY(120%);
+  pointer-events: none;
+}
+@keyframes ip-vsl-entra {
+  from {
+    opacity: 0;
+    transform: translateY(16px);
+  }
+}
+@media (prefers-reduced-motion: reduce) {
+  .ip-vsl__marco.is-flotante .ip-vsl__pantalla {
+    animation: none;
+  }
+}
+@media print {
+  .ip-vsl__marco.is-flotante .ip-vsl__pantalla {
+    display: none;
+  }
+}
+.ip-vsl__pantalla > img,
+.ip-vsl__pantalla > iframe {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  border: 0;
+  object-fit: cover;
+}
+.ip-vsl__pend {
+  position: absolute;
+  left: 20px;
+  bottom: 20px;
+}
+.ip-play {
+  position: absolute;
+  left: 50%;
+  top: 50%;
+  display: grid;
+  place-items: center;
+  width: 96px;
+  height: 96px;
+  margin: -48px 0 0 -48px;
+  border: 0;
+  border-radius: 50%;
+  background: linear-gradient(180deg, #ffffff, var(--hueso));
+  color: var(--noche);
+  cursor: pointer;
+  box-shadow: 0 2px 4px rgba(0, 0, 0, 0.2), 0 18px 34px -10px rgba(0, 0, 0, 0.55);
+  transform: translate(calc(var(--ax) * 80px), calc(var(--ay) * 50px));
+  transition: transform 0.4s var(--ease);
+}
+.ip-play svg {
+  margin-left: 4px;
+}
+
+/* ============================== 4 · ÁLBUM ==============================
+   Fotos colgadas de una soga que cruza toda la pantalla. Al cargar
+   entran desde los costados; con las flechas la soga se corre de a una
+   foto, en loop infinito (ver el script). La soga queda quieta y las
+   fotos se deslizan colgadas de ella. */
+.ip-album {
+  padding: 24px 0 104px;
+  overflow: hidden;
+  view-timeline: --album block;
+}
+.ip-album__in {
+  position: relative;
+  z-index: 3;
+}
+.ip-album__hilo {
+  position: absolute;
+  left: 0;
+  top: 14px;
+  width: 100%;
+  height: 40px;
+  overflow: visible;
+}
+.ip-album__hilo path {
+  fill: none;
+  stroke: var(--tinta);
+  stroke-width: 1.6;
+  stroke-linecap: round;
+  opacity: 0.55;
+}
+/* Más ancha que la pantalla y centrada: las de las puntas quedan
+   cortadas por el borde, como si la soga siguiera. `translate` centra;
+   `transform` lo usa el script para correrla. */
+.ip-album__fotos {
+  position: relative;
+  left: 50%;
+  translate: -50% 0;
+  display: flex;
+  align-items: flex-start;
+  width: max-content;
+  padding: 26px 0 0;
+  list-style: none;
+  will-change: transform;
+}
+.ip-album__item {
+  --dist: var(--dist-d, 0);
+  position: relative;
+  flex: 0 0 auto;
+  /* Crece con la pantalla: en monitores grandes no queda chiquito. */
+  width: clamp(190px, 16.2vw, 360px);
+  margin-right: -26px;
+  margin-top: var(--y, 0px);
+  transform: rotate(var(--r, 0deg));
+  transform-origin: 50% 0;
+}
+.ip-album__item .ip-frame {
+  aspect-ratio: 1 / 1.13;
+  transition: transform 0.3s var(--ease);
+}
+.ip-album__item:hover .ip-frame {
+  transform: translateY(-6px) rotate(-1deg);
+}
+/* Broche que la sostiene de la soga. */
+.ip-broche {
+  position: absolute;
+  z-index: 3;
+  left: 50%;
+  top: -16px;
+  width: 14px;
+  height: 34px;
+  margin-left: -7px;
+  border-radius: 3px;
+  background: var(--g-ultramar);
+  box-shadow: 0 2px 4px rgba(10, 18, 48, 0.3);
+}
+.ip-broche::after {
+  content: "";
+  position: absolute;
+  left: 3px;
+  right: 3px;
+  top: 12px;
+  height: 2px;
+  background: rgba(201, 218, 240, 0.6);
+}
+/* Flechas: dos papelitos redondos a los costados, a media altura de
+   las fotos. */
+.ip-album__flecha {
+  position: absolute;
+  z-index: 5;
+  top: calc(26px + clamp(190px, 16.2vw, 360px) * 0.56);
+  display: grid;
+  place-items: center;
+  width: 52px;
+  height: 52px;
+  margin-top: -26px;
+  padding: 0;
+  border: 1px solid rgba(10, 18, 48, 0.08);
+  border-radius: 50%;
+  background: var(--g-blanco);
+  color: var(--ultramar);
+  box-shadow: var(--s-suave);
+  cursor: pointer;
+  transition: transform 0.25s var(--ease), background 0.25s var(--ease), color 0.25s var(--ease);
+}
+.ip-album__flecha svg {
+  fill: none;
+  stroke: currentColor;
+  stroke-width: 2.2;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+}
+.ip-album__flecha--izq {
+  left: clamp(12px, 2.4vw, 40px);
+}
+.ip-album__flecha--der {
+  right: clamp(12px, 2.4vw, 40px);
+}
+.ip-album__flecha:hover {
+  background: var(--g-ultramar);
+  color: var(--hueso);
+  transform: scale(1.06);
+}
+.ip-album__flecha:active {
+  transform: scale(0.96);
+}
+.ip-album__flecha:focus-visible {
+  outline: 2px solid var(--azul);
+  outline-offset: 3px;
+}
+.ip-album .ip-pend {
+  margin: 28px 24px 0;
+}
+@keyframes ip-desde-lado {
+  from {
+    opacity: 0;
+    transform: translateX(var(--dist, 0)) rotate(calc(var(--r, 0deg) * -2));
+  }
+  to {
+    opacity: 1;
+    transform: translateX(0) rotate(var(--r, 0deg));
+  }
+}
+
+/* ============================== 5 · PROBLEMA ==============================
+   Tres notas pegadas en la pared con cinta: llegan desordenadas con el
+   scroll y quedan casi alineadas, con una inclinación leve. Cada una
+   arranca con la frase que se escucha en la empresa, grande, y abajo
+   el problema. Es de las secciones más importantes: las notas son
+   grandes y del mismo alto. */
+.ip-problema {
+  padding: 40px 0 112px;
+}
+.ip-problema__bajada {
+  margin-top: 18px !important;
+  max-width: 620px;
+}
+.ip-tarjetas {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  align-items: stretch;
+  gap: clamp(26px, 2.6vw, 40px);
+  margin-top: 64px;
+}
+.ip-tarjeta {
+  display: flex;
+  flex-direction: column;
+  padding: 46px 34px 36px;
+}
+/* Al pasar el cursor se levantan como las fotos de la soga. Van con
+   translate y rotate porque transform lo usa la entrada con el scroll. */
+.ip .ip-tarjetas .ip-tarjeta {
+  transition: transform 1s var(--ease), opacity 1s var(--ease), translate 0.3s var(--ease),
+    rotate 0.3s var(--ease);
+}
+.ip .ip-tarjetas .ip-tarjeta:hover {
+  translate: 0 -6px;
+  rotate: -0.6deg;
+}
+.ip-tarjeta:nth-child(1) {
+  --ar: -2deg;
+}
+.ip-tarjeta:nth-child(2) {
+  --cara: var(--g-celeste);
+  /* Azul intermedio: se distingue de las otras dos sin tanto contraste. */
+  --atras: color-mix(in srgb, var(--azul) 38%, var(--celeste));
+  --ar: 1.8deg;
+}
+.ip-tarjeta:nth-child(3) {
+  --ar: 1.4deg;
+}
+/* La cinta que la sostiene, arriba al centro. */
+.ip .ip-tarjeta > .ip-adh.ip-tarjeta__adh {
+  position: absolute;
+  z-index: 3;
+  top: -12px;
+  left: 50%;
+  margin-left: -46px;
+  transform: rotate(-3deg);
+}
+.ip-tarjeta:nth-child(2) > .ip-tarjeta__adh {
+  transform: rotate(2.5deg);
+  background: rgba(255, 255, 255, 0.7);
+}
+.ip-tarjeta__n {
+  font-size: 13px;
+  font-weight: 700;
+  line-height: 1;
+  letter-spacing: 0.16em;
+  color: var(--azul);
+}
+.ip-tarjeta__dice {
+  margin-top: 18px !important;
+  font-size: clamp(24px, 2.1vw, 30px);
+  font-style: italic;
+  font-weight: 600;
+  line-height: 1.18;
+  letter-spacing: -0.02em;
+  color: var(--ultramar);
+  text-wrap: balance;
+  /* Dos renglones siempre: así el problema arranca a la misma altura
+     en las tres notas. */
+  min-height: 2.36em;
+}
+.ip-tarjeta h3 {
+  padding-top: 26px;
+  font-size: 19px;
+  font-weight: 700;
+  line-height: 1.3;
+  letter-spacing: -0.01em;
+}
+/* Una raya corta arriba del problema, como subrayado a mano. */
+.ip-tarjeta h3::before {
+  content: "";
+  position: absolute;
+  left: 0;
+  top: 8px;
+  width: 44px;
+  height: 3px;
+  border-radius: 2px;
+  background: var(--azul);
+  opacity: 0.7;
+}
+.ip-tarjeta__txt {
+  margin-top: 8px !important;
+  font-size: 16.5px;
+  color: var(--tinta);
+}
+.ip-tarjeta:nth-child(2) .ip-tarjeta__txt {
+  color: var(--ultramar);
+}
+
+/* ============================== 6 · HOY → DÍA 60 ==============================
+   Una hoja de cuaderno (Pablo, 2026-11-28): agujeros a la izquierda,
+   línea de margen, renglones. En cada renglón, lo de hoy marcado con
+   una cruz a mano y, al lado, lo que queda al día 60 con su tilde.
+   La cruz va al costado y no encima del texto, para que la frase de
+   hoy se lea entera (Pablo, 2026-11-28). Al bajar, en cada renglón:
+   se dibuja la cruz (un trazo y después el otro), la frase de hoy se
+   aclara apenas, aparece el día 60 y se marca la tilde. Cada cruz es
+   distinta: trazo, ángulo y tamaño vienen de `cruces` en la página. */
+.ip-cambio {
+  padding: 40px 0 112px;
+}
+.ip-cambio .ip-cab .ip-grande {
+  margin-top: 14px;
+}
+.ip-cuaderno {
+  --margen: 78px;
+  --sangria: 30px;
+  --renglon: color-mix(in srgb, var(--celeste) 75%, var(--azul));
+  max-width: 1060px;
+  margin-top: 56px;
+  padding: 40px 48px 34px calc(var(--margen) + var(--sangria));
+}
+/* Línea de margen, de arriba abajo de la hoja. */
+.ip-cuaderno::before {
+  content: "";
+  position: absolute;
+  z-index: 1;
+  top: 0;
+  bottom: 0;
+  left: var(--margen);
+  width: 2px;
+  background: color-mix(in srgb, var(--azul) 40%, transparent);
+  pointer-events: none;
+}
+/* Selector largo: le gana al `position: relative` de los hijos de .ip-hoja. */
+.ip .ip-cuaderno > span.ip-cuaderno__adh {
+  top: -13px;
+  left: 50%;
+  margin-left: -46px;
+  transform: rotate(-2.5deg);
+}
+.ip .ip-cuaderno > span.ip-cuaderno__agujeros {
+  position: absolute;
+  z-index: 1;
+  top: 34px;
+  bottom: 34px;
+  left: 24px;
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  pointer-events: none;
+}
+.ip-cuaderno__agujeros i {
+  display: block;
+  width: 18px;
+  height: 18px;
+  border-radius: 50%;
+  background: var(--hueso);
+  box-shadow: inset 0 1px 3px rgba(10, 18, 48, 0.28);
+}
+/* Encabezado de las dos columnas, con doble raya como en el cuaderno. */
+.ip-cuaderno__cab,
+.ip-cuaderno__renglon {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) 46px minmax(0, 1.12fr);
+  column-gap: 18px;
+}
+.ip-cuaderno__cab {
+  padding-bottom: 12px;
+  border-bottom: 2px solid var(--renglon);
+  box-shadow: 0 3px 0 -1px var(--blanco), 0 4px 0 -1px var(--renglon);
+  font-size: 12px;
+  font-weight: 700;
+  line-height: 1.2;
+  letter-spacing: 0.16em;
+  text-transform: uppercase;
+  color: var(--tinta);
+}
+.ip-cuaderno__cab span:last-child {
+  grid-column: 3;
+  color: var(--azul);
+}
+.ip-cuaderno__renglones {
+  padding: 0;
+  list-style: none;
+}
+.ip-cuaderno__renglon {
+  position: relative;
+  align-items: center;
+  padding: 17px 0;
+  border-bottom: 1px solid var(--renglon);
+}
+/* El número, del otro lado de la línea de margen. */
+.ip-cuaderno__n {
+  position: absolute;
+  top: 50%;
+  right: calc(100% + var(--sangria) + 14px);
+  transform: translateY(-50%);
+  font-size: 14px;
+  font-weight: 700;
+  line-height: 1;
+  font-variant-numeric: tabular-nums;
+  color: color-mix(in srgb, var(--azul) 70%, var(--celeste));
+}
+.ip-cuaderno__hoy {
+  display: grid;
+  grid-template-columns: 22px minmax(0, 1fr);
+  align-items: start;
+  gap: 10px;
+  font-size: 16px;
+  line-height: 1.5;
+  color: var(--tinta);
+}
+.ip-cuaderno__cruz {
+  width: 22px;
+  height: 1.5em;
+  overflow: visible;
+  transform: rotate(var(--gira, 0deg)) scale(var(--tam, 1));
+}
+/* Única excepción a la paleta de azules en la página (Pablo,
+   2026-11-28): las cruces van en rojo de birome, como una corrección. */
+.ip-cuaderno__cruz path {
+  fill: none;
+  stroke: #c4362c;
+  stroke-width: 2.3;
+  stroke-linecap: round;
+  transform-box: fill-box;
+}
+/* Cada trazo crece desde donde arranca la lapicera. */
+.ip-cuaderno__trazo1 {
+  transform-origin: 0 0;
+}
+.ip-cuaderno__trazo2 {
+  transform-origin: 100% 0;
+}
+.ip-cuaderno__flecha {
+  justify-self: center;
+  width: 40px;
+  height: 20px;
+  overflow: visible;
+}
+.ip-cuaderno__flecha path {
+  fill: none;
+  stroke: var(--azul);
+  stroke-width: 2.2;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+}
+.ip-cuaderno__d60 {
+  display: grid;
+  grid-template-columns: 22px minmax(0, 1fr);
+  align-items: start;
+  gap: 10px;
+  font-size: 17px;
+  font-weight: 600;
+  line-height: 1.45;
+  letter-spacing: -0.005em;
+  color: var(--noche);
+}
+.ip-cuaderno__tilde {
+  display: grid;
+  place-items: center;
+  width: 22px;
+  height: 1.45em;
+  color: var(--azul);
+}
+.ip-cuaderno__tilde svg {
+  width: 21px;
+  height: 21px;
+}
+.ip-cuaderno__pie {
+  margin-top: 26px !important;
+  text-align: right;
+  font-size: clamp(19px, 1.7vw, 23px);
+  font-style: italic;
+  font-weight: 600;
+  line-height: 1.3;
+  letter-spacing: -0.015em;
+  color: var(--ultramar);
+}
+/* Al entrar cada renglón: la cruz se dibuja, la frase de hoy se aclara,
+   el día 60 aparece y la tilde se marca. */
+@keyframes ip-trazar {
+  from {
+    opacity: 0;
+    transform: scale(0);
+  }
+  12% {
+    opacity: 1;
+  }
+  to {
+    opacity: 1;
+    transform: scale(1);
+  }
+}
+@keyframes ip-aclarar {
+  from {
+    opacity: 1;
+  }
+  to {
+    opacity: 0.72;
+  }
+}
+@keyframes ip-anotar {
+  from {
+    opacity: 0;
+    transform: translateX(-10px);
+  }
+  to {
+    opacity: 1;
+    transform: translateX(0);
+  }
+}
+@keyframes ip-tildar {
+  from {
+    opacity: 0;
+    transform: scale(0.3) rotate(-25deg);
+  }
+  to {
+    opacity: 1;
+    transform: scale(1) rotate(0);
+  }
+}
+@media (prefers-reduced-motion: no-preference) {
+  @supports (animation-timeline: view()) {
+    .ip .ip-cuaderno__renglon {
+      view-timeline: --renglon block;
+    }
+    .ip .ip-cuaderno__trazo1 {
+      animation: ip-trazar linear both;
+      animation-timeline: --renglon;
+      animation-range: entry 80% cover 30%;
+    }
+    .ip .ip-cuaderno__trazo2 {
+      animation: ip-trazar linear both;
+      animation-timeline: --renglon;
+      animation-range: cover 28% cover 38%;
+    }
+    .ip .ip-cuaderno__txt {
+      animation: ip-aclarar linear both;
+      animation-timeline: --renglon;
+      animation-range: cover 36% cover 42%;
+    }
+    .ip .ip-cuaderno__d60 {
+      animation: ip-anotar linear both;
+      animation-timeline: --renglon;
+      animation-range: cover 36% cover 46%;
+    }
+    .ip .ip-cuaderno__tilde {
+      animation: ip-tildar linear both;
+      animation-timeline: --renglon;
+      animation-range: cover 42% cover 50%;
+    }
+  }
+  .ip--js-anim .ip-cuaderno__cruz path,
+  .ip--js-anim .ip-cuaderno__txt,
+  .ip--js-anim .ip-cuaderno__d60,
+  .ip--js-anim .ip-cuaderno__tilde {
+    transition: transform 0.5s var(--ease), opacity 0.5s var(--ease);
+  }
+  .ip--js-anim .ip-cuaderno__trazo2 {
+    transition-delay: 0.35s;
+  }
+  .ip--js-anim .ip-cuaderno__txt {
+    transition-delay: 0.7s;
+  }
+  .ip--js-anim .ip-cuaderno__d60 {
+    transition-delay: 0.8s;
+  }
+  .ip--js-anim .ip-cuaderno__tilde {
+    transition-delay: 1.1s;
+  }
+  .ip--js-anim .ip-cuaderno__renglon.is-in .ip-cuaderno__txt {
+    opacity: 0.72;
+  }
+  .ip--js-anim .ip-cuaderno__renglon:not(.is-in) .ip-cuaderno__cruz path {
+    opacity: 0;
+    transform: scale(0);
+  }
+  .ip--js-anim .ip-cuaderno__renglon:not(.is-in) .ip-cuaderno__d60 {
+    opacity: 0;
+    transform: translateX(-10px);
+  }
+  .ip--js-anim .ip-cuaderno__renglon:not(.is-in) .ip-cuaderno__tilde {
+    opacity: 0;
+    transform: scale(0.3) rotate(-25deg);
+  }
+}
+
+/* ===================== 6b · CÓMO ES ESTAR ADENTRO (escenas) ===================== */
+.ip-exp {
+  padding: 40px 0 104px;
+}
+.ip-exp__cab {
+  margin-bottom: 72px;
+}
+.ip-exp .ip-grande {
+  margin-top: 16px;
+  max-width: 620px;
+}
+
+/* ============================== 7 · RESULTADOS ==============================
+   Cuatro casos en una sola fila, tres niveles cada uno (Pablo, 2026-12-10):
+   sello con logo y rubro → antes tachado y chico pegado al número → una
+   línea de texto. Sin líneas que los separen. */
+.ip-res {
+  padding: 72px 0 80px;
+}
+.ip-res .ip-banda__fondo {
+  background: var(--g-ultramar);
+}
+.ip-res .ip-kick {
+  color: var(--celeste);
+}
+.ip-res__titulo {
+  margin-top: 10px;
+  color: var(--hueso);
+}
+/* Cuatro casos en columnas parejas (Pablo, 2026-12-10): con un cuarto
+   caso el aire entre uno y otro se achica sin agrandar los números. */
+.ip-cifras {
+  display: grid;
+  grid-template-columns: repeat(var(--n, 4), minmax(0, 1fr));
+  align-items: start;
+  column-gap: 36px;
+  margin-top: 44px;
+}
+/* El antes: chico, tachado y apagado, a la altura de la base del número. */
+.ip-cifra__antes {
+  margin-right: 0.22em;
+  font-size: 0.34em;
+  font-weight: 700;
+  letter-spacing: 0;
+  color: rgba(201, 218, 240, 0.55);
+  text-decoration-thickness: 2px;
+}
+.ip-cifra {
+  position: relative;
+  display: grid;
+}
+/* Sello del caso, como en el VSL: logo de la empresa en una tarjeta blanca
+   y al lado el rubro y qué se trabajó. Muestra que son empresas reales. */
+.ip-cifra__sello {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  min-width: 0;
+}
+.ip-cifra__logo {
+  flex: none;
+  display: grid;
+  place-items: center;
+  width: 92px;
+  height: 50px;
+  padding: 6px 8px;
+  box-sizing: border-box;
+  border-radius: var(--radio);
+  background: var(--g-blanco);
+  box-shadow: 0 8px 18px -10px rgba(0, 0, 0, 0.55);
+}
+.ip-cifra__logo img {
+  display: block;
+  max-width: 100%;
+  max-height: 100%;
+  object-fit: contain;
+}
+.ip-cifra__logo-txt {
+  font-size: 10.5px;
+  font-weight: 700;
+  line-height: 1.15;
+  text-align: center;
+  color: var(--noche);
+}
+.ip-cifra__rubro {
+  display: grid;
+  gap: 3px;
+  min-width: 0;
+  text-transform: uppercase;
+  line-height: 1.25;
+}
+.ip-cifra__et {
+  font-size: 11.5px;
+  font-weight: 700;
+  letter-spacing: 0.08em;
+  color: var(--celeste);
+}
+.ip-cifra__det {
+  font-size: 9.5px;
+  font-weight: 600;
+  letter-spacing: 0.06em;
+  color: var(--hueso);
+  opacity: 0.62;
+}
+.ip-cifra__valor {
+  position: relative;
+  justify-self: start;
+  margin-top: 22px;
+  font-size: clamp(48px, 4.6vw, 68px);
+  font-weight: 800;
+  line-height: 0.95;
+  letter-spacing: -0.05em;
+  color: var(--celeste);
+  white-space: nowrap;
+}
+/* El número que cuenta: dígitos del mismo ancho y lugar reservado para
+   el valor final, así la cifra no "baila" mientras sube. */
+.ip-cifra__num {
+  display: inline-block;
+  font-variant-numeric: tabular-nums;
+  text-align: right;
+}
+.ip-cifra__txt {
+  max-width: 280px;
+  margin-top: 12px;
+  font-size: 15.5px;
+  line-height: 1.45;
+  color: var(--hueso);
+}
+@media (max-width: 1020px) {
+  .ip-cifras {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    row-gap: 48px;
+  }
+}
+@media (max-width: 560px) {
+  .ip-cifras {
+    grid-template-columns: minmax(0, 1fr);
+    row-gap: 44px;
+  }
+}
+
+/* ============================== 8 · AL DÍA 60 ==============================
+   Tres pasos que suben como una escalera hasta el Día 60. */
+.ip-d60 {
+  padding: 112px 0 104px;
+}
+.ip-escalera {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  align-items: end;
+  gap: 40px;
+  margin-top: 56px;
+  padding: 0;
+  list-style: none;
+}
+.ip-paso {
+  padding: 28px 26px 30px;
+  --ar: -1.8deg;
+}
+.ip-paso:nth-child(2) {
+  --cara: var(--g-celeste);
+  --atras: var(--g-ultramar);
+  --ar: 2.2deg;
+  margin-bottom: 52px;
+}
+.ip-paso:nth-child(3) {
+  --cara: var(--g-noche);
+  --ar: -1.4deg;
+  margin-bottom: 104px;
+  color: var(--hueso);
+}
+.ip-paso__ico {
+  display: grid;
+  place-items: center;
+  width: 46px;
+  height: 46px;
+  border-radius: 50%;
+  background: var(--g-azul);
+  color: var(--hueso);
+  box-shadow: 0 6px 14px -6px rgba(43, 73, 214, 0.6);
+}
+.ip-paso:nth-child(3) .ip-paso__ico {
+  background: var(--g-celeste);
+  color: var(--noche);
+}
+.ip-paso h3 {
+  margin-top: 18px;
+  font-size: 24px;
+  font-weight: 700;
+  line-height: 1.15;
+  letter-spacing: -0.02em;
+  color: var(--ultramar);
+}
+.ip-paso:nth-child(3) h3 {
+  color: var(--celeste);
+}
+.ip-paso__txt {
+  margin-top: 8px !important;
+  font-size: 16px;
+  line-height: 1.55;
+  color: var(--tinta);
+}
+.ip-paso:nth-child(3) .ip-paso__txt {
+  color: var(--hueso);
+}
+/* "Día 60" en la esquina de la tercera tarjeta, a la altura del ícono.
+   El selector largo le gana a la regla de .ip-hoja, que si no lo mete
+   en el texto. */
+.ip .ip-paso > .ip-paso__meta {
+  position: absolute;
+  right: 22px;
+  top: 34px;
+  padding: 8px 14px;
+  background: var(--g-azul);
+  color: var(--hueso);
+  font-size: 13px;
+  font-weight: 700;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+  transform: rotate(4deg);
+  box-shadow: var(--s-suave);
+}
+
+/* ============================== 9 · GARANTÍA ============================== */
+/* Viene justo después de la banda de resultados: el aire de arriba es
+   por donde baja la línea punteada que une la última cifra con la
+   tarjeta. */
+.ip-gar {
+  padding: 128px 0 112px;
+}
+.ip-certificado {
+  position: relative;
+  display: grid;
+  grid-template-columns: auto minmax(0, 1fr);
+  align-items: center;
+  gap: 44px;
+  max-width: 900px;
+  margin: 0 auto;
+  padding: 44px 56px;
+  background: var(--g-blanco);
+  box-shadow: var(--s-pesado);
+  transform: rotate(-0.6deg);
+}
+/* Filete doble de certificado. */
+.ip-certificado::before {
+  content: "";
+  position: absolute;
+  inset: 14px;
+  border: 1px solid rgba(43, 73, 214, 0.28);
+  outline: 1px solid rgba(43, 73, 214, 0.14);
+  outline-offset: 4px;
+  pointer-events: none;
+}
+.ip-certificado .ip-adh {
+  top: -13px;
+  left: 50%;
+  margin-left: -46px;
+  transform: rotate(-3deg);
+}
+.ip-sello {
+  position: relative;
+  width: 180px;
+  aspect-ratio: 1;
+  border-radius: 50%;
+  border: 3px solid var(--azul);
+  box-shadow: inset 0 0 0 7px var(--blanco), inset 0 0 0 9px var(--azul);
+  color: var(--azul);
+  transform: rotate(-12deg);
+  opacity: 0.94;
+}
+.ip-sello svg {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+}
+.ip-sello text {
+  font-family: var(--font-base);
+  font-size: 12.5px;
+  font-weight: 800;
+  letter-spacing: 3px;
+  fill: var(--azul);
+}
+.ip-sello__centro {
+  position: absolute;
+  inset: 0;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+}
+.ip-sello__num {
+  font-size: 68px;
+  font-weight: 800;
+  line-height: 0.9;
+  letter-spacing: -0.05em;
+}
+.ip-sello__pie {
+  margin-top: 4px;
+  font-size: 13px;
+  font-weight: 700;
+  letter-spacing: 0.04em;
+}
+.ip-gar__frase {
+  margin-top: 16px !important;
+  font-size: clamp(22px, 2.2vw, 30px);
+  font-weight: 600;
+  line-height: 1.2;
+  letter-spacing: -0.025em;
+  text-wrap: balance;
+}
+/* Qué lugar ocupan las cinco automatizaciones: la prueba, no el fin. */
+.ip-gar__detalle {
+  margin-top: 12px !important;
+  max-width: 620px;
+  font-size: 17px;
+  line-height: 1.55;
+  color: var(--tinta);
+}
+/* Aclaración chica: la garantía tiene condiciones. Más baja y suave que
+   el detalle, para que acompañe sin competir. */
+.ip-gar__condiciones {
+  margin-top: 6px !important;
+  max-width: 620px;
+  font-size: 14px;
+  line-height: 1.5;
+  font-style: italic;
+  color: var(--tinta);
+  opacity: 0.78;
+}
+@keyframes ip-sellar {
+  0% {
+    opacity: 0;
+    transform: scale(1.6) rotate(-30deg);
+  }
+  60% {
+    opacity: 0.94;
+    transform: scale(0.96) rotate(-10deg);
+  }
+  100% {
+    opacity: 0.94;
+    transform: scale(1) rotate(-12deg);
+  }
+}
+
+/* ============================== 10 · TESTIMONIOS ============================== */
+.ip-test {
+  padding: 124px 0 132px;
+}
+.ip-test .ip-banda__fondo {
+  background: var(--g-niebla);
+}
+.ip-test .ip-kick {
+  color: var(--ultramar);
+}
+.ip-test__fila {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 30px;
+  margin-top: 48px;
+  padding: 0;
+  list-style: none;
+}
+.ip-test__video {
+  position: relative;
+  aspect-ratio: 4 / 5;
+  background: var(--g-ultramar);
+  box-shadow: var(--s-pesado);
+  overflow: hidden;
+}
+.ip-test__video iframe {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  border: 0;
+}
+.ip-test__quien {
+  margin-top: 14px !important;
+  font-weight: 700;
+}
+.ip-test__quien span {
+  display: block;
+  font-weight: 400;
+  color: var(--tinta);
+}
+
+/* ============================== 11 · QUIÉN ============================== */
+/* El aire visible arriba y abajo es el mismo: la sección anterior ya
+   deja 112 px y la siguiente suma sólo 40. */
+.ip-quien {
+  padding: 40px 0 112px;
+}
+.ip-test + .ip-quien {
+  padding-top: 112px;
+}
+.ip-quien__in {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) minmax(0, 1.05fr);
+  align-items: stretch;
+  gap: 72px;
+}
+.ip-quien__texto {
+  align-self: center;
+}
+/* Cuatro fotos de distinto tamaño, apenas encimadas. El bloque toma el
+   alto del texto, así las dos columnas empiezan y terminan juntas. Al
+   scrollear llegan separadas y se juntan (`.so`, con un solo recorrido
+   para las cuatro). */
+.ip-quien__fotos {
+  position: relative;
+  min-height: 460px;
+  view-timeline: --quien block;
+}
+.ip-quien__fotos .ip-frame {
+  position: absolute;
+  padding: 10px;
+}
+.ip-quien__fotos .ip-frame:nth-child(1) {
+  left: 0;
+  top: 0;
+  width: 64%;
+  height: 52%;
+  --dx: calc(-70px * var(--k, 1));
+  --dy: calc(-56px * var(--k, 1));
+  --r0: -8deg;
+  --r1: -1.6deg;
+}
+.ip-quien__fotos .ip-frame:nth-child(2) {
+  right: 0;
+  top: 7%;
+  width: 40%;
+  height: 46%;
+  --dx: calc(64px * var(--k, 1));
+  --dy: calc(-44px * var(--k, 1));
+  --r0: 8deg;
+  --r1: 1.8deg;
+}
+.ip-quien__fotos .ip-frame:nth-child(3) {
+  left: 2%;
+  bottom: 3%;
+  width: 39%;
+  height: 48%;
+  --dx: calc(-60px * var(--k, 1));
+  --dy: calc(60px * var(--k, 1));
+  --r0: 7deg;
+  --r1: 1.2deg;
+}
+.ip-quien__fotos .ip-frame:nth-child(4) {
+  right: 0;
+  bottom: 0;
+  width: 64%;
+  height: 49%;
+  --dx: calc(64px * var(--k, 1));
+  --dy: calc(64px * var(--k, 1));
+  --r0: -7deg;
+  --r1: -1.2deg;
+}
+.ip-quien__fotos .ip-adh {
+  left: 28%;
+  top: -12px;
+  transform: rotate(-7deg);
+}
+.ip-quien__nombre {
+  margin-top: 14px !important;
+  font-size: clamp(36px, 4vw, 56px);
+  font-weight: 700;
+  line-height: 1;
+  letter-spacing: -0.045em;
+}
+.ip-quien__cuerpo {
+  display: grid;
+  gap: 12px;
+  margin-top: 20px;
+  color: var(--tinta);
+}
+.ip-quien .ip-insignia {
+  margin-top: 26px;
+}
+/* Cifras con el mismo formato que las del portal (I2Experiencia →
+   `.ind`): columnas iguales, número azul y separadores finos. La letra
+   sigue al ancho del bloque. */
+.ip-quien__ind {
+  container-type: inline-size;
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  margin-top: 28px !important;
+  padding: 18px 0 0;
+  list-style: none;
+  border-top: 1px solid var(--celeste);
+}
+.ip-quien__ind li {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 6px;
+  padding-inline: 4px;
+  border-left: 1px solid var(--celeste);
+  text-align: center;
+}
+.ip-quien__ind li:first-child {
+  border-left-color: transparent;
+}
+.ip-quien__ind-valor {
+  font-size: clamp(21px, 6.4cqw, 28px);
+  font-weight: 700;
+  line-height: 32px;
+  letter-spacing: -0.02em;
+  color: var(--azul);
+}
+.ip-quien__ind-texto {
+  font-size: clamp(11px, 3cqw, 14px);
+  line-height: 1.35;
+  color: var(--tinta);
+}
+/* ============================== 12 · PREGUNTAS ============================== */
+.ip-faq {
+  padding: 40px 0 112px;
+}
+.ip-faq__in {
+  display: grid;
+  grid-template-columns: minmax(0, 0.7fr) minmax(0, 1.5fr);
+  align-items: start;
+  gap: 56px;
+}
+.ip-faq__cab {
+  position: sticky;
+  top: 100px;
+}
+/* Cada pregunta es su propia hoja, con las esquinas del resto de la página. */
+.ip-faq__lista {
+  display: grid;
+  gap: 12px;
+}
+.ip-faq details {
+  border-radius: var(--radio);
+  background: var(--g-blanco);
+  box-shadow: var(--s-suave);
+}
+.ip-faq summary {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 20px;
+  min-height: 44px;
+  padding: 22px 28px;
+  border-radius: var(--radio);
+  font-size: 19px;
+  font-weight: 600;
+  line-height: 1.3;
+  cursor: pointer;
+  list-style: none;
+}
+.ip-faq summary::-webkit-details-marker {
+  display: none;
+}
+.ip-faq summary:hover {
+  color: var(--azul);
+}
+.ip-faq__mas {
+  flex-shrink: 0;
+  display: grid;
+  place-items: center;
+  width: 30px;
+  height: 30px;
+  border-radius: 50%;
+  background: var(--g-celeste);
+  color: var(--ultramar);
+  font-size: 20px;
+  font-weight: 500;
+  line-height: 1;
+  transition: transform 0.3s var(--ease);
+}
+.ip-faq details[open]:not(.is-cerrando) .ip-faq__mas {
+  transform: rotate(45deg);
+}
+.ip-faq__resp {
+  display: grid;
+  gap: 12px;
+  padding: 0 28px 28px;
+  font-size: 16px;
+  color: var(--tinta);
+  max-width: 736px;
+}
+
+/* ============================== 13 · CIERRE ============================== */
+.ip-cierre {
+  padding: 132px 0 40px;
+}
+.ip-cierre .ip-banda__fondo {
+  background: var(--g-noche);
+}
+.ip-cierre__cab {
+  text-align: center;
+}
+.ip-cierre__et {
+  display: inline-block;
+  padding: 9px 16px;
+  background: var(--g-azul);
+  color: var(--hueso);
+  transform: rotate(-2deg);
+  box-shadow: 0 10px 20px -8px rgba(0, 0, 0, 0.5);
+}
+.ip-cierre .ip-h2 {
+  max-width: 760px;
+  margin: 26px auto 0;
+  font-size: clamp(30px, 3.4vw, 48px);
+}
+.ip .ip-cierre__texto {
+  max-width: 680px;
+  margin: 20px auto 0;
+  color: var(--celeste);
+  text-wrap: pretty;
+}
+.ip-cierre__refuerzos {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: 10px;
+  margin-top: 28px;
+}
+.ip-cierre__refuerzos li {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  padding: 9px 16px;
+  border: 1px solid rgba(201, 218, 240, 0.32);
+  border-radius: var(--radio);
+  background: rgba(201, 218, 240, 0.08);
+  font-size: 14px;
+  font-weight: 700;
+  line-height: 1.2;
+}
+.ip-cierre__cupos {
+  max-width: 680px;
+  margin: 20px auto 0;
+  font-size: 14px;
+  line-height: 1.5;
+  color: rgba(201, 218, 240, 0.68);
+  text-wrap: balance;
+}
+.ip-cal {
+  position: relative;
+  /* El mismo ancho que tiene la agenda en /programa-integra. */
+  max-width: 1080px;
+  margin: 64px auto 0;
+}
+.ip-cal__papel {
+  position: relative;
+  min-height: 620px;
+  background: var(--blanco);
+  box-shadow: 0 2px 4px rgba(0, 0, 0, 0.2), 0 34px 60px -24px rgba(0, 0, 0, 0.6);
+  transform: rotate(-0.5deg);
+}
+.ip-cal__papel iframe {
+  display: block;
+  width: 100%;
+  min-height: 620px;
+  border: 0;
+  overflow: hidden;
+}
+.ip-cal .ip-adh {
+  top: -13px;
+}
+.ip-cal .ip-adh--1 {
+  left: 8%;
+  transform: rotate(-8deg);
+}
+.ip-cal .ip-adh--2 {
+  right: 8%;
+  transform: rotate(7deg);
+}
+.ip-cal__cargando {
+  position: absolute;
+  inset: 0;
+  display: grid;
+  place-content: center;
+  justify-items: center;
+  gap: 14px;
+  color: var(--tinta);
+  font-size: 15px;
+}
+.ip-cal__spinner {
+  width: 26px;
+  height: 26px;
+  border-radius: 50%;
+  border: 3px solid var(--niebla);
+  border-top-color: var(--azul);
+  animation: ip-giro 0.8s linear infinite;
+}
+@keyframes ip-giro {
+  to {
+    transform: rotate(360deg);
+  }
+}
+.ip-cal noscript p {
+  margin-top: 16px;
+  color: var(--celeste);
+}
+.ip-pie {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px 32px;
+  margin-top: 96px;
+  padding-top: 20px;
+  border-top: 1px solid rgba(247, 245, 240, 0.16);
+  font-size: 14px;
+  color: var(--celeste);
+}
+.ip-pie a {
+  display: inline-flex;
+  align-items: center;
+  min-height: 44px;
+}
+.ip-pie a:hover {
+  color: var(--hueso);
+}
+.ip-pie__logo {
+  display: block;
+  width: 120px;
+  height: auto;
+}
+.ip-pie__legal {
+  display: flex;
+  gap: 20px;
+}
+/* Subrayado: en medio de un renglón de texto, tiene que verse que es enlace. */
+.ip-pie__autor {
+  text-decoration-line: underline !important;
+  text-decoration-thickness: 1px;
+  text-underline-offset: 3px;
+}
+
+/* El botón de WhatsApp se aparta cuando el calendario está en pantalla. */
+body.ip-calendario-visible .wa {
+  opacity: 0;
+  transform: translateY(120%);
+  pointer-events: none;
+}
+
+/* ============================== MOVIMIENTO ==============================
+   Estado de base = posición final (sirve sin JS y con movimiento reducido).
+   1. Navegadores con animaciones atadas al scroll: CSS puro.
+   2. El resto: el script pone `ip--js-anim` y marca `is-in` al entrar. */
+.so {
+  transform: rotate(var(--r1, 0deg));
+}
+.rv {
+  transform: rotate(var(--r1, 0deg));
+}
+@keyframes ip-sort {
+  from {
+    transform: translate(var(--dx, 0), var(--dy, 0)) rotate(var(--r0, 0deg));
+  }
+  to {
+    transform: translate(0, 0) rotate(var(--r1, 0deg));
+  }
+}
+@keyframes ip-rise {
+  from {
+    opacity: 0;
+    transform: translateY(48px) rotate(var(--r0, 0deg));
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0) rotate(var(--r1, 0deg));
+  }
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  @supports (animation-timeline: view()) {
+    .ip .so {
+      animation: ip-sort linear both;
+      animation-timeline: view();
+      animation-range: entry 10% cover 40%;
+    }
+    .ip .rv {
+      animation: ip-rise linear both;
+      animation-timeline: view();
+      animation-range: entry 5% cover 30%;
+    }
+    .ip .ip-album__item {
+      animation: ip-desde-lado linear both;
+      animation-timeline: --album;
+      animation-range: entry 0% cover 45%;
+    }
+    .ip .ip-quien__fotos .so {
+      animation-timeline: --quien;
+      animation-range: entry 20% cover 46%;
+    }
+    .ip .ip-sello {
+      animation: ip-sellar linear both;
+      animation-timeline: view();
+      animation-range: entry 30% cover 45%;
+    }
+  }
+
+  .ip--js-anim .so,
+  .ip--js-anim .rv,
+  .ip--js-anim .ip-album__item {
+    transition: transform 1s var(--ease), opacity 1s var(--ease);
+  }
+  .ip--js-anim .ip-sello {
+    transition: transform 0.6s cubic-bezier(0.3, 1.4, 0.5, 1), opacity 0.4s;
+  }
+  .ip--js-anim .so:not(.is-in) {
+    transform: translate(var(--dx, 0), var(--dy, 0)) rotate(var(--r0, 0deg));
+  }
+  .ip--js-anim .rv:not(.is-in) {
+    opacity: 0;
+    transform: translateY(48px) rotate(var(--r0, 0deg));
+  }
+  .ip--js-anim .ip-album__item:not(.is-in) {
+    opacity: 0;
+    transform: translateX(var(--dist, 0)) rotate(calc(var(--r, 0deg) * -2));
+  }
+  .ip--js-anim .ip-sello:not(.is-in) {
+    opacity: 0;
+    transform: scale(1.6) rotate(-30deg);
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .ip *,
+  .ip *::before,
+  .ip *::after {
+    animation: none !important;
+    transition: none !important;
+  }
+  .ip-mq__pista {
+    flex-wrap: wrap;
+    justify-content: center;
+    width: auto;
+    row-gap: 20px;
+    padding: 0 22px;
+  }
+  .ip-mq__item[aria-hidden="true"] {
+    display: none;
+  }
+}
+
+/* Sin parallax en pantallas táctiles. */
+@media (hover: none) {
+  .ip-hero__art {
+    --mx: 0 !important;
+    --my: 0 !important;
+  }
+}
+
+/* ============================== MONITORES GRANDES ==============================
+   Más ancho útil y todo un poco más grande, para que no quede una
+   franja angosta en el medio con mucho vacío a los costados. */
+@media (min-width: 1600px) {
+  .ip {
+    font-size: 18px;
+  }
+  .ip-wrap {
+    max-width: 1440px;
+  }
+  .ip-nav .ip-wrap,
+  .ip-hero .ip-wrap {
+    max-width: 1520px;
+  }
+  .ip-hero .ip-h1 {
+    font-size: clamp(44px, min(2.6vw, 5.6vh), 56px);
+  }
+  .ip-hero .ip-grande {
+    max-width: 620px;
+  }
+  .ip-h2 {
+    font-size: clamp(40px, 2.4vw, 48px);
+  }
+  .ip-grande {
+    font-size: 20px;
+  }
+  .ip-vsl__marco {
+    max-width: 860px;
+  }
+  .ip-tarjeta h3,
+  .ip-paso h3 {
+    font-size: 23px;
+  }
+  .ip-tarjeta__txt,
+  .ip-paso__txt,
+  .ip-cuaderno__hoy {
+    font-size: 17px;
+  }
+  .ip-cuaderno {
+    max-width: 1200px;
+  }
+  .ip-cuaderno__d60 {
+    font-size: 18.5px;
+  }
+}
+@media (min-width: 2200px) {
+  .ip-wrap {
+    max-width: 1680px;
+  }
+  .ip-nav .ip-wrap,
+  .ip-hero .ip-wrap {
+    max-width: 1760px;
+  }
+}
+
+/* ============================== TABLET (≤ 1024 px) ============================== */
+@media (max-width: 1024px) {
+  .ip-certificado {
+    gap: 40px;
+    padding: 48px;
+  }
+  .ip-sello {
+    width: 180px;
+  }
+  .ip-sello__num {
+    font-size: 68px;
+  }
+}
+
+/* ============================== HERO EN UNA COLUMNA (≤ 1000 px) ==============================
+   La foto pasa abajo del texto, a todo el ancho y apaisada. */
+@media (max-width: 1000px) {
+  .ip-hero {
+    min-height: 0;
+  }
+  /* Selector doble: le gana al padding de .ip-wrap en celular. */
+  .ip-hero .ip-hero__in {
+    grid-template-columns: 1fr;
+    gap: 40px;
+    padding-top: 32px;
+    padding-bottom: 64px;
+  }
+  .ip-hero__art {
+    width: 100%;
+    max-width: 680px;
+    min-height: 0;
+    aspect-ratio: 4 / 3.15;
+    justify-self: center;
+  }
+}
+
+/* ============================== QUIÉN EN UNA COLUMNA (≤ 1100 px) ==============================
+   Más angosto, las fotos al lado del texto quedan altas y muy recortadas. */
+@media (max-width: 1100px) {
+  /* Al lado del logo no entran la firma, las secciones y el botón. */
+  .ip-nav__marcas {
+    flex-direction: column;
+    align-items: flex-start;
+    gap: 0;
+  }
+  .ip-nav__marca {
+    min-height: 32px;
+  }
+  .ip-nav__firma {
+    min-height: 26px;
+    font-size: 12px;
+  }
+  .ip-nav__firma span {
+    padding: 0;
+    border-left: 0;
+  }
+  .ip .ip-nav__in {
+    padding-top: 6px;
+    padding-bottom: 4px;
+  }
+  .ip-quien__in {
+    grid-template-columns: 1fr;
+    gap: 48px;
+  }
+  .ip-quien__fotos {
+    width: 100%;
+    max-width: 620px;
+    min-height: 0;
+    aspect-ratio: 1 / 0.96;
+    justify-self: center;
+  }
+  .ip-quien__texto {
+    width: 100%;
+    max-width: 620px;
+    justify-self: center;
+  }
+}
+
+/* ============================== CELULAR (≤ 820 px) ============================== */
+@media (max-width: 820px) {
+  .ip {
+    font-size: 16px;
+  }
+  .ip-wrap {
+    padding: 0 22px;
+  }
+  .ip-nav__links {
+    display: none;
+  }
+  .ip-nav__marca img {
+    width: 112px;
+  }
+  .ip-h1 .ip-resalte {
+    white-space: normal;
+  }
+  .ip-grande {
+    font-size: 17px;
+  }
+  .ip-insignia img {
+    height: 46px;
+  }
+  .ip-mq__pista {
+    gap: 44px;
+  }
+  .ip-mq__item img {
+    height: 32px;
+  }
+  .ip-vsl {
+    padding: 80px 0 72px;
+  }
+  .ip-play {
+    width: 72px;
+    height: 72px;
+    margin: -36px 0 0 -36px;
+  }
+  .ip-album {
+    padding-bottom: 80px;
+  }
+  .ip-album__item {
+    --dist: var(--dist-m, 0);
+    width: 46vw;
+    margin-right: -14px;
+  }
+  .ip-album__flecha {
+    top: calc(26px + 46vw * 0.56);
+    width: 42px;
+    height: 42px;
+    margin-top: -21px;
+  }
+  .ip-problema,
+  .ip-cambio,
+  .ip-exp,
+  .ip-gar,
+  .ip-faq {
+    padding-bottom: 80px;
+  }
+  .ip-tarjetas {
+    grid-template-columns: 1fr;
+    gap: 24px;
+    margin-top: 36px;
+  }
+  .ip-tarjeta {
+    padding: 40px 26px 30px;
+  }
+  .ip-tarjeta__dice {
+    min-height: 0;
+  }
+  /* Cuaderno en una columna: en cada renglón, lo de hoy arriba y lo
+     del día 60 abajo. Encabezado en una sola línea: "Hoy → Al día 60". */
+  .ip-cuaderno {
+    --margen: 42px;
+    --sangria: 16px;
+    margin-top: 36px;
+    padding: 28px 18px 24px calc(var(--margen) + var(--sangria));
+  }
+  .ip .ip-cuaderno > span.ip-cuaderno__agujeros {
+    left: 12px;
+    top: 26px;
+    bottom: 26px;
+  }
+  .ip-cuaderno__agujeros i {
+    width: 13px;
+    height: 13px;
+  }
+  .ip-cuaderno__cab,
+  .ip-cuaderno__renglon {
+    grid-template-columns: minmax(0, 1fr);
+    row-gap: 8px;
+  }
+  .ip-cuaderno__cab {
+    display: flex;
+    gap: 10px;
+  }
+  .ip-cuaderno__cab span:last-child::before {
+    content: "→ ";
+  }
+  .ip-cuaderno__renglon {
+    padding: 15px 0;
+  }
+  .ip-cuaderno__n {
+    top: 17px;
+    transform: none;
+    font-size: 13px;
+  }
+  .ip-cuaderno__flecha {
+    display: none;
+  }
+  .ip-cuaderno__hoy {
+    grid-template-columns: 20px minmax(0, 1fr);
+    gap: 8px;
+    font-size: 14.5px;
+  }
+  .ip-cuaderno__cruz {
+    width: 20px;
+  }
+  .ip-cuaderno__d60 {
+    grid-template-columns: 20px minmax(0, 1fr);
+    gap: 8px;
+    font-size: 16px;
+  }
+  .ip-cuaderno__pie {
+    text-align: left;
+  }
+  .ip-res,
+  .ip-test {
+    padding: 96px 0 104px;
+  }
+  .ip-d60 {
+    padding-top: 80px;
+    padding-bottom: 80px;
+  }
+  .ip-gar {
+    padding-top: 96px;
+  }
+  .ip-quien {
+    padding: 40px 0 80px;
+  }
+  .ip-test + .ip-quien {
+    padding-top: 80px;
+  }
+  .ip-escalera {
+    grid-template-columns: 1fr;
+    gap: 26px;
+    margin-top: 40px;
+  }
+  .ip-paso:nth-child(n) {
+    margin-bottom: 0;
+  }
+  .ip-certificado {
+    grid-template-columns: 1fr;
+    justify-items: start;
+    gap: 28px;
+    padding: 44px 28px 36px;
+    transform: none;
+  }
+  .ip-sello {
+    width: 150px;
+  }
+  .ip-sello__num {
+    font-size: 54px;
+  }
+  .ip-sello__pie {
+    font-size: 11px;
+  }
+  .ip-test__fila {
+    grid-template-columns: 1fr;
+  }
+  .ip-quien__in {
+    gap: 40px;
+  }
+  .ip-quien__fotos {
+    --k: 0.4;
+    aspect-ratio: 1 / 1.04;
+  }
+  .ip-quien__fotos .ip-frame {
+    padding: 6px;
+  }
+  .ip-faq__in {
+    grid-template-columns: 1fr;
+    gap: 24px;
+  }
+  .ip-faq__cab {
+    position: static;
+  }
+  .ip-faq summary {
+    gap: 14px;
+    font-size: 17px;
+    padding: 18px 20px;
+  }
+  .ip-faq__resp {
+    padding: 0 20px 22px;
+  }
+  .ip-cierre {
+    padding-top: 104px;
+  }
+  .ip-cal {
+    margin-top: 56px;
+  }
+  .ip-cal__papel {
+    transform: none;
+  }
+  .ip-pie {
+    margin-top: 64px;
+  }
+}

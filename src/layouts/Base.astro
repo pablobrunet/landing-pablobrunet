@@ -30,6 +30,10 @@ interface Props {
   /* Bloques extra de datos estructurados para esta página (el programa,
      un artículo, sus migas de pan). Se suman al grafo base del sitio. */
   esquema?: Record<string, unknown>[];
+  /* false en las páginas que traen su propia tipografía autoalojada (la
+     landing en papel de /programa-integra-2): así no se descarga dos veces
+     DM Sans ni Sora, que esa página no usa. */
+  fuentesGoogle?: boolean;
 }
 
 const {
@@ -45,6 +49,7 @@ const {
   publicado,
   actualizado,
   esquema = [],
+  fuentesGoogle = true,
 } = Astro.props;
 
 /* Una sola dirección por página (www, sin barra final). Las páginas con
@@ -98,13 +103,20 @@ const datosEstructurados = noindex
     <link rel="icon" type="image/png" href={icono} />
     <link rel="apple-touch-icon" href={icono} />
 
-    <!-- Tipografía de marca: Google Sans Flex (variable) -->
-    <link rel="preconnect" href="https://fonts.googleapis.com" />
-    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-    <link
-      href="https://fonts.googleapis.com/css2?family=DM+Sans:opsz,wght@9..40,400..700&family=Sora:wght@400..800&display=swap"
-      rel="stylesheet"
-    />
+    <!-- Tipografía de marca: DM Sans + Sora desde Google Fonts -->
+    {fuentesGoogle && <link rel="preconnect" href="https://fonts.googleapis.com" />}
+    {fuentesGoogle && <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />}
+    {
+      fuentesGoogle && (
+        <link
+          href="https://fonts.googleapis.com/css2?family=DM+Sans:opsz,wght@9..40,400..700&family=Sora:wght@400..800&display=swap"
+          rel="stylesheet"
+        />
+      )
+    }
+
+    <!-- Lo que una página necesite sumar al <head> (precargas, por ejemplo) -->
+    <slot name="head" />
 
     <!-- Navegación instantánea entre páginas (sin recarga completa) -->
     <ViewTransitions />
@@ -113,5 +125,10 @@ const datosEstructurados = noindex
     <slot />
     <!-- Botón flotante en todas las páginas -->
     {mostrarWhatsapp && <WhatsApp mensaje={waMensaje} etiqueta={waEtiqueta} />}
+    <!-- Todo elemento con `data-cuenta` cuenta desde 0 al entrar en pantalla. -->
+    <script>
+      import { iniciarCuentas } from "../lib/cuenta";
+      document.addEventListener("astro:page-load", iniciarCuentas);
+    </script>
   </body>
 </html>

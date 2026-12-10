@@ -29,7 +29,7 @@ export const GET: APIRoute = () => {
 > Pablo Brunet es consultor de inteligencia artificial para PyMEs, con base en Santa Fe, Argentina, y trabaja en remoto con empresas de todo el país. Creó el Método INTEGRA, que aplica a través del Programa INTEGRA: un programa de 60 días para que una PyME aprenda a decidir dónde conviene usar IA, lo pruebe sobre tareas reales y se quede con un método propio. También da charlas y capacitaciones en IA para empresas, cámaras y universidades.
 
 Datos clave:
-- Más de 16 años trabajando con PyMEs y más de 3.000 personas capacitadas en empresas, cámaras y universidades.
+- Más de 16 años trabajando con PyMEs y más de 5.000 personas capacitadas en empresas, cámaras y universidades.
 - Charlas en TEDIND-X (Unión Industrial de Santa Fe), AgroActiva, las Jornadas Internacionales de Jóvenes Emprendedores de la UNL y la Escuela Expone de ASSAL.
 - Formación: MBA y Licenciatura en Administración (Universidad Nacional del Litoral); Posgrado en Gestión Estratégica de Inteligencia Artificial y Automatización Empresarial (Universidad del CEMA).
 - Lidera InnerFlow AI, acreditada como OpenAI Select Partner.

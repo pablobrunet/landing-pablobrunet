@@ -1,0 +1,148 @@
+---
+/* =====================================================================
+   COMPARTIR UN ARTÍCULO
+   ---------------------------------------------------------------------
+   WhatsApp, LinkedIn y copiar el enlace. Los dos primeros son enlaces
+   comunes (sin scripts de terceros); el tercero copia la dirección al
+   portapapeles y avisa "Enlace copiado".
+   ===================================================================== */
+interface Props {
+  url: string; // dirección completa del artículo
+  titulo: string;
+  etiqueta?: string;
+}
+const { url, titulo, etiqueta = "Compartir" } = Astro.props;
+
+const wa = `https://wa.me/?text=${encodeURIComponent(`${titulo} ${url}`)}`;
+const li = `https://www.linkedin.com/sharing/share-offsite/?url=${encodeURIComponent(url)}`;
+const x = `https://x.com/intent/post?text=${encodeURIComponent(titulo)}&url=${encodeURIComponent(url)}`;
+---
+
+<div class="compartir">
+  <span class="compartir__label">{etiqueta}</span>
+  <a class="compartir__btn" href={wa} target="_blank" rel="noopener" aria-label="Compartir por WhatsApp" data-tip="WhatsApp">
+    <svg viewBox="0 0 24 24" width="15" height="15" fill="currentColor" aria-hidden="true">
+      <path
+        d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.966 1.164-.198.199-.396.223-.693.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.347-.446.52-.669.174-.223.232-.383.347-.643.114-.26.057-.482-.024-.68-.081-.198-.669-1.611-.916-2.207-.245-.579-.487-.5-.669-.51-.173-.008-.371-.01-.57-.01-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347m-5.421 7.403h-.004a9.87 9.87 0 0 1-5.031-1.378l-.361-.214-3.741.982.998-3.648-.235-.374a9.86 9.86 0 0 1-1.51-5.26c.001-5.45 4.436-9.884 9.888-9.884 2.64 0 5.122 1.03 6.988 2.898a9.825 9.825 0 0 1 2.893 6.994c-.003 5.45-4.437 9.884-9.885 9.884m8.413-18.297A11.815 11.815 0 0 0 12.05 0C5.495 0 .16 5.335.157 11.892c0 2.096.547 4.142 1.588 5.945L.057 24l6.305-1.654a11.882 11.882 0 0 0 5.683 1.448h.005c6.554 0 11.89-5.335 11.893-11.893a11.821 11.821 0 0 0-3.48-8.413Z"
+      ></path>
+    </svg>
+  </a>
+  <a class="compartir__btn" href={li} target="_blank" rel="noopener" aria-label="Compartir en LinkedIn" data-tip="LinkedIn">
+    <svg viewBox="0 0 24 24" width="15" height="15" fill="currentColor" aria-hidden="true">
+      <path
+        d="M20.45 20.45h-3.56v-5.57c0-1.33-.03-3.04-1.85-3.04-1.85 0-2.14 1.45-2.14 2.94v5.67H9.35V9h3.41v1.56h.05c.48-.9 1.64-1.85 3.37-1.85 3.6 0 4.27 2.37 4.27 5.46v6.28ZM5.34 7.43a2.06 2.06 0 1 1 0-4.12 2.06 2.06 0 0 1 0 4.12ZM7.12 20.45H3.56V9h3.56v11.45ZM22.22 0H1.77C.79 0 0 .77 0 1.73v20.54C0 23.23.79 24 1.77 24h20.45c.98 0 1.78-.77 1.78-1.73V1.73C24 .77 23.2 0 22.22 0Z"
+      ></path>
+    </svg>
+  </a>
+  <a class="compartir__btn" href={x} target="_blank" rel="noopener" aria-label="Compartir en X" data-tip="X">
+    <svg viewBox="0 0 24 24" width="15" height="15" fill="currentColor" aria-hidden="true">
+      <path d="M18.244 2.25h3.308l-7.227 8.26 8.502 11.24H16.17l-5.214-6.817L4.99 21.75H1.68l7.73-8.835L1.254 2.25H8.08l4.713 6.231zm-1.161 17.52h1.833L7.084 4.126H5.117z"></path>
+    </svg>
+  </a>
+  <button type="button" class="compartir__btn" data-copiar={url} data-tip="Copiar enlace" aria-label="Copiar enlace">
+    <svg viewBox="0 0 24 24" width="15" height="15" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+      <path d="M10 14a4 4 0 0 0 5.7 0l3-3a4 4 0 0 0-5.7-5.7l-1 1"></path>
+      <path d="M14 10a4 4 0 0 0-5.7 0l-3 3a4 4 0 0 0 5.7 5.7l1-1"></path>
+    </svg>
+  </button>
+</div>
+
+<style>
+  .compartir {
+    display: inline-flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 0.4rem;
+  }
+  .compartir__label {
+    margin-right: 0.3rem;
+    font-size: var(--fs-caption);
+    color: var(--texto-suave);
+  }
+  /* Botón chico, sólo ícono: ocupa poco y no compite con el texto. */
+  .compartir__btn {
+    position: relative;
+    display: inline-grid;
+    place-items: center;
+    width: 2rem;
+    height: 2rem;
+    padding: 0;
+    color: var(--azul-pizarra);
+    background: var(--blanco);
+    border: 1px solid var(--borde);
+    border-radius: 0.6rem;
+    cursor: pointer;
+    transition: color var(--transition), border-color var(--transition), background var(--transition);
+  }
+  .compartir__btn:hover,
+  .compartir__btn:focus-visible {
+    color: var(--azul-petroleo);
+    border-color: var(--verde-azulado);
+    background: var(--gris-claro);
+  }
+  /* Globito con el nombre, o con "Enlace copiado" después de copiar. */
+  .compartir__btn::after {
+    content: attr(data-tip);
+    position: absolute;
+    bottom: calc(100% + 0.45rem);
+    left: 50%;
+    transform: translateX(-50%) translateY(2px);
+    padding: 0.3rem 0.55rem;
+    font-size: 0.72rem;
+    line-height: 1;
+    white-space: nowrap;
+    color: var(--blanco);
+    background: var(--azul-petroleo);
+    border-radius: 0.4rem;
+    opacity: 0;
+    pointer-events: none;
+    transition: opacity var(--transition), transform var(--transition);
+  }
+  .compartir__btn:hover::after,
+  .compartir__btn:focus-visible::after,
+  .compartir__btn[data-copiado]::after {
+    opacity: 1;
+    transform: translateX(-50%);
+  }
+  .compartir__btn[data-copiado] {
+    color: var(--verde-resalte);
+    border-color: var(--verde-azulado);
+  }
+</style>
+
+<script>
+  /* Copia con el portapapeles moderno y, si no responde (navegadores
+     viejos, ventanas incrustadas), con el método clásico. */
+  const copiar = async (url: string): Promise<boolean> => {
+    try {
+      await Promise.race([
+        navigator.clipboard.writeText(url),
+        new Promise((_, rechazo) => setTimeout(rechazo, 1000)),
+      ]);
+      return true;
+    } catch {
+      const area = document.createElement("textarea");
+      area.value = url;
+      area.style.position = "fixed";
+      area.style.opacity = "0";
+      document.body.appendChild(area);
+      area.select();
+      const ok = document.execCommand("copy");
+      area.remove();
+      return ok;
+    }
+  };
+
+  document.addEventListener("click", async (e) => {
+    const boton = (e.target as HTMLElement).closest<HTMLButtonElement>("[data-copiar]");
+    if (!boton) return;
+    const ok = await copiar(boton.dataset.copiar ?? location.href);
+    const original = boton.dataset.tip ?? "Copiar enlace";
+    boton.dataset.tip = ok ? "Enlace copiado" : "Copialo desde la barra";
+    boton.setAttribute("data-copiado", "");
+    setTimeout(() => {
+      boton.dataset.tip = original;
+      boton.removeAttribute("data-copiado");
+    }, 2200);
+  });
+</script>

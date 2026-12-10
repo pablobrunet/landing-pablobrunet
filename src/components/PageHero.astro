@@ -10,17 +10,15 @@ interface Props {
   title: string; // admite *fragmento resaltado*
   subtitle?: string;
   crumbs?: Crumb[];
+  /* Encabezado liso: sin el degradé ni la textura de puntos. */
+  limpio?: boolean;
 }
-const { eyebrow, title, subtitle, crumbs = [] } = Astro.props;
+const { eyebrow, title, subtitle, crumbs = [], limpio = false } = Astro.props;
 const migas = crumbs.map((c) => ({ ...c, label: sinMarcas(c.label) }));
 ---
 
-<section class="pagehero">
+<section class:list={["pagehero", { "pagehero--limpio": limpio }]}>
   <span class="pagehero__trama trama" aria-hidden="true"></span>
-  <svg class="pagehero__lines" viewBox="0 0 800 260" fill="none" aria-hidden="true">
-    <path d="M-20 205 C 220 205 265 105 490 105 S 780 60 860 60" />
-    <circle cx="490" cy="105" r="4" />
-  </svg>
   <div class="container pagehero__inner">
     {migas.length > 0 && <Breadcrumbs items={migas} />}
     {eyebrow && <span class="eyebrow pagehero__eyebrow">{eyebrow}</span>}
@@ -50,21 +48,18 @@ const migas = crumbs.map((c) => ({ ...c, label: sinMarcas(c.label) }));
     -webkit-mask-image: linear-gradient(215deg, #000, transparent 62%);
     mask-image: linear-gradient(215deg, #000, transparent 62%);
   }
-  .pagehero__lines {
-    position: absolute;
-    inset: 0 0 0 auto;
-    width: min(65%, 760px);
-    height: 100%;
-    stroke: var(--verde-azulado);
-    stroke-width: 1;
-    opacity: 0.3;
-    pointer-events: none;
+  .pagehero--limpio {
+    background: var(--gris-claro);
   }
-  .pagehero__lines circle {
-    fill: var(--verde-acento);
+  .pagehero--limpio .pagehero__trama {
+    display: none;
   }
+  /* Mismo ancho y borde izquierdo que el contenido de abajo; sólo el texto
+     se limita para que las líneas no queden larguísimas. */
   .pagehero__inner {
     position: relative;
+  }
+  .pagehero__inner > :global(*) {
     max-width: 780px;
   }
   .pagehero__eyebrow {

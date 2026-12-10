@@ -22,6 +22,9 @@ interface Foto {
   /* Encuadre, para las fotos que el recorte centrado deja mal (típico en
      las verticales): "center 30%" sube el foco. Ver Frame.astro. */
   pos?: string;
+  /* Foto completa, sin recorte (grupales apaisadas). La placa queda en la
+     franja oscura de abajo. */
+  entera?: boolean;
 }
 interface Props {
   fotos: Foto[];
@@ -52,6 +55,7 @@ const { fotos, ratio = "4/3", etiqueta, grande = false } = Astro.props;
               alt={f.alt ?? ""}
               ratio={ratio}
               pos={f.pos}
+              entera={f.entera}
             />
             {f.titulo && (
               <figcaption class="car__placa">

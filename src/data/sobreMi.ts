@@ -45,13 +45,13 @@ export const sobreMi = {
     },
     {
       icon: "growth",
-      valor: "+3.000",
+      valor: "+5.000",
       titulo: "Personas capacitadas",
       texto: "En empresas, cámaras y universidades.",
     },
     {
       icon: "mic",
-      valor: "+50",
+      valor: "+60",
       titulo: "Charlas y eventos",
       texto: "Como speaker, ante públicos muy distintos entre sí.",
     },
@@ -71,7 +71,7 @@ export const sobreMi = {
       "Soy Pablo Brunet. Ayudo a dueños y equipos a ordenar prioridades, tomar mejores decisiones y convertir ideas en cambios que realmente puedan sostener.",
       "Conozco de cerca lo que pasa dentro de una PyME: poco tiempo, demasiadas urgencias, procesos que dependen de personas clave y proyectos que se traban al momento de implementarlos.",
       "Por eso, cuando apareció la inteligencia artificial, no me interesó solo aprender herramientas. Me interesó entender cómo aplicarla en empresas reales, sin frenar la operación ni sumar complejidad innecesaria.",
-      "Hoy lidero **InnerFlow AI** y creé el **Método INTEGRA**, el sistema con el que las empresas integran inteligencia artificial con método. También doy charlas y capacitaciones para empresarios y equipos de dirección: pasé por TEDIND-X, AgroActiva, las Jornadas Internacionales de Jóvenes Emprendedores de la UNL y la Escuela Expone de ASSAL, y ya capacité a más de 3.000 personas en empresas, cámaras y universidades.",
+      "Hoy lidero **InnerFlow AI** y creé el **Método INTEGRA**, el sistema con el que las empresas integran inteligencia artificial con método. También doy charlas y capacitaciones para empresarios y equipos de dirección: pasé por TEDIND-X, AgroActiva, las Jornadas Internacionales de Jóvenes Emprendedores de la UNL y la Escuela Expone de ASSAL, y ya capacité a más de 5.000 personas en empresas, cámaras y universidades.",
       "Mi trabajo, en cualquier formato, es siempre el mismo: **hacer simple lo complejo** y convertir la inteligencia artificial en algo concreto, útil y aplicable.",
     ],
 
@@ -162,6 +162,7 @@ export const sobreMi = {
       ],
       fotos: [
         { img: "/images/speaker/evento-01.jpg", imgLabel: "/images/speaker/evento-01.jpg", alt: "Pablo Brunet dando una charla" },
+        { img: "/images/pablo/demos-emprendedores.webp", imgLabel: "/images/pablo/demos-emprendedores.webp", alt: "Pablo Brunet presentando sobre inteligencia artificial para emprendedores en DEMOS" },
         { img: "/images/speaker/evento-07.jpg", imgLabel: "/images/speaker/evento-07.jpg", alt: "Pablo Brunet con el grupo de participantes al cierre de una charla" },
         { img: "/images/speaker/evento-08.jpg", imgLabel: "/images/speaker/evento-08.jpg", alt: "Pablo Brunet exponiendo en el faro de AgroActiva" },
         { img: "/images/speaker/evento-02.jpg", imgLabel: "/images/speaker/evento-02.jpg", alt: "Pablo Brunet dando una charla" },
