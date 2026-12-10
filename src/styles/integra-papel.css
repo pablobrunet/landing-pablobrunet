@@ -931,6 +931,48 @@
   padding: 6px;
   border-width: 1px;
 }
+/* En el celular el cartel va compacto: el video mide unos 180 px de alto y
+   a tamaño completo lo tapaba entero. */
+@media (max-width: 560px) {
+  .ip-vsl__marco:not(.is-flotante) .ip-sonido:not(.ip-sonido--retomar) {
+    width: max-content;
+    gap: 4px;
+    padding: 9px 16px 10px;
+    font-size: 12.5px;
+  }
+  .ip-vsl__marco:not(.is-flotante) .ip-sonido:not(.ip-sonido--retomar) svg[data-ip-ico-sonido] {
+    width: 36px;
+    height: 36px;
+    padding: 8px;
+  }
+  .ip-vsl__marco:not(.is-flotante) .ip-sonido--retomar {
+    min-width: 0;
+    width: max-content;
+    gap: 2px;
+    padding: 10px 20px 12px;
+  }
+  .ip-vsl__marco:not(.is-flotante) .ip-sonido--retomar svg[data-ip-ico-play] {
+    width: 44px;
+    height: 44px;
+    margin: 4px 0 2px;
+    padding: 13px 11px 13px 15px;
+  }
+}
+
+/* Ventana flotante en el celular (unos 100 px de alto): sólo el ícono y la
+   acción, que con las dos líneas el cartel se cortaba. */
+@media (max-width: 560px) {
+  .ip-vsl__marco.is-flotante .ip-sonido:not(.ip-sonido--retomar) {
+    width: max-content;
+    gap: 2px;
+    padding: 6px 10px 7px;
+    font-size: 11px;
+  }
+  .ip-vsl__marco.is-flotante .ip-sonido:not(.ip-sonido--retomar) .ip-sonido__t:first-child {
+    display: none;
+  }
+}
+
 /* Botón de agendar bajo el video: bloqueado hasta que se toca el video. */
 .ip-cta.is-bloqueado {
   pointer-events: none;
@@ -1760,6 +1802,20 @@ body.ip-calendario-visible .ip-vsl__marco.is-flotante .ip-vsl__pantalla {
   .ip-cifras {
     grid-template-columns: minmax(0, 1fr);
     row-gap: 44px;
+  }
+  /* Una sola columna: todo el bloque va centrado; alineado a la izquierda
+     quedaba media pantalla vacía. */
+  .ip-res .ip-wrap {
+    text-align: center;
+  }
+  .ip-cifra {
+    justify-items: center;
+  }
+  .ip-cifra__sello {
+    text-align: left;
+  }
+  .ip-cifra__valor {
+    justify-self: center;
   }
 }
 

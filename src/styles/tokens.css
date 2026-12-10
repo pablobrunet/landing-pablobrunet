@@ -5,6 +5,8 @@
    ===================================================================== */
 
 :root {
+  color-scheme: only light; /* sin oscurecido automático del navegador */
+
   /* ---- Paleta (brand board) ---- */
   --azul-petroleo: #0b1f2a; /* fondos oscuros, texto principal */
   --azul-pizarra:  #334e68; /* apoyos, texto secundario */
