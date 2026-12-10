@@ -95,7 +95,7 @@ export const integraPapel = {
   },
 
   vsl: {
-    titulo: "En 12 minutos te contamos cómo lo hacemos.",
+    titulo: "En 10 minutos te contamos cómo lo hacemos.",
     /** URL de embed. Loom con la barra superior, el título, el dueño y el
         botón de compartir apagados. Para pasar a Wistia, Vturb o Bunny
         alcanza con cambiar esta dirección. null = pendiente. */
@@ -266,7 +266,7 @@ export const integraPapel = {
          antes es de muestra, sólo se ve en local hasta confirmarlo.
          `ejemplo: true` = caso entero de muestra: NO sale en producción. */
       { antes: "160 h", antesProvisorio: true, valor: "90 h", texto: "por mes en cargar y controlar comprobantes.", etiqueta: "Estudio contable", detalle: "De un proceso a todo el estudio", empresa: "Estudio Milman & Asociados", logo: "/images/empresas/estudio-milman.png" },
-      { antes: "3 h", antesProvisorio: true, valor: "10 min", texto: "para conciliar los cupones del día.", etiqueta: "Estación de servicio", detalle: "Conciliación de tarjetas", empresa: "Estación de servicio", logo: "" },
+      { antes: "3 h", antesProvisorio: true, valor: "10 min", texto: "para conciliar los cupones del día.", etiqueta: "Estación de servicio", detalle: "Conciliación de tarjetas", empresa: "Shell Gálvez", logo: "/images/empresas/shell-galvez.png" },
       { valor: "20 %", texto: "del tiempo de máquina se perdía. Hoy lo ven en su tablero.", etiqueta: "Fábrica de plásticos", detalle: "Tablero de producción", empresa: "Efiplast", logo: "/images/empresas/efiplast.png" },
       /* PROVISORIO: el número de Diporá falta confirmarlo con lo que se
          midió. Mientras tanto sólo se ve en local. */

@@ -818,7 +818,10 @@ const tilde = `<svg aria-hidden="true" viewBox="0 0 24 24" width="16" height="16
         if (conSonido) url.searchParams.delete("muted");
         else if (auto) url.searchParams.set("muted", "1");
         else url.searchParams.delete("muted");
-        if (t > 0) url.searchParams.set("t", String(Math.floor(t)));
+        /* El segundo va siempre explícito, también el 0: si no, Loom retoma
+           solo desde donde iba (por ejemplo, lo que ya corrió en silencio
+           detrás del botón) y al desbloquear se pierde el principio. */
+        url.searchParams.set("t", String(Math.max(0, Math.floor(t))));
         if (auto) {
           base = t;
           desdeMs = Date.now();
