@@ -772,13 +772,9 @@ const tilde = `<svg aria-hidden="true" viewBox="0 0 24 24" width="16" height="16
       const pantalla = vsl.querySelector<HTMLElement>("[data-ip-pantalla]");
       const ctaVsl = raiz.querySelector<HTMLAnchorElement>("[data-ip-vsl-cta]");
       const notaVsl = raiz.querySelector<HTMLElement>("[data-ip-vsl-nota]");
-      const CLAVE = "ip-vsl-visto";
-      let visto = false;
-      try {
-        visto = localStorage.getItem(CLAVE) === "1";
-      } catch {}
-
-      /* Botón de agendar: bloqueado hasta que se toca el video. */
+      /* Botón de agendar: bloqueado hasta que se toca el video. No se recuerda
+         entre visitas: cada vez que se entra o se refresca, hay que volver a
+         tocarlo (Pablo, 2026-12-10). */
       const bloquear = (si: boolean) => {
         if (!ctaVsl) return;
         ctaVsl.classList.toggle("is-bloqueado", si);
@@ -791,7 +787,7 @@ const tilde = `<svg aria-hidden="true" viewBox="0 0 24 24" width="16" height="16
         }
         if (notaVsl) notaVsl.hidden = !si;
       };
-      if (embed && !visto) bloquear(true);
+      if (embed) bloquear(true);
       ctaVsl?.addEventListener("click", (e) => {
         if (ctaVsl.classList.contains("is-bloqueado")) e.preventDefault();
       });
@@ -872,12 +868,12 @@ const tilde = `<svg aria-hidden="true" viewBox="0 0 24 24" width="16" height="16
         /* Se carga apenas entra la persona al sitio (en un momento libre, para
            no frenar el principio de la página): así, cuando baja, el video ya
            está listo y no aparece un bloque azul vacío. */
-        sonido.hidden = visto;
+        sonido.hidden = false;
         let montado = false;
         const montarYa = () => {
           if (montado) return;
           montado = true;
-          montar(visto);
+          montar(false);
         };
         if ("requestIdleCallback" in window) {
           const id = (window as any).requestIdleCallback(montarYa, { timeout: 1500 });
@@ -894,9 +890,6 @@ const tilde = `<svg aria-hidden="true" viewBox="0 0 24 24" width="16" height="16
         // Con sonido; si estaba en pausa por la "x", sigue desde donde quedó.
         montar(true, cerrado ? pausadoEn : 0);
         bloquear(false);
-        try {
-          localStorage.setItem(CLAVE, "1");
-        } catch {}
         iframe?.focus();
       });
 
@@ -966,9 +959,6 @@ const tilde = `<svg aria-hidden="true" viewBox="0 0 24 24" width="16" height="16
           cartelSonido(false);
           bloquear(false);
           medir("vsl_play");
-          try {
-            localStorage.setItem(CLAVE, "1");
-          } catch {}
         }, 0);
       });
       if ("IntersectionObserver" in window) {
