@@ -257,7 +257,7 @@ export const integraPapel = {
     titulo: "En 60 días, en empresas como la tuya.",
     /* Maqueta 2026-12-10: una sola fila, un caso destacado a la izquierda y
        dos a la derecha, cada uno como «antes → ahora» (el antes chico y
-       tachado, el ahora grande). Se muestran los tres primeros. */
+       tachado, el ahora grande). Se muestran hasta cuatro. */
     cifras: [
       /* Cada caso lleva un sello como el del VSL: logo de la empresa en una
          tarjeta blanca, el rubro y debajo qué se trabajó (2026-12-10).
@@ -265,12 +265,10 @@ export const integraPapel = {
          `antes`: cómo era antes del programa. `antesProvisorio: true` = el
          antes es de muestra, sólo se ve en local hasta confirmarlo.
          `ejemplo: true` = caso entero de muestra: NO sale en producción. */
-      { antes: "160 h", antesProvisorio: true, valor: "90 h", texto: "por mes en cargar y controlar comprobantes.", etiqueta: "Estudio contable", detalle: "De un proceso a todo el estudio", empresa: "Estudio Milman & Asociados", logo: "/images/empresas/estudio-milman.png" },
-      { antes: "3 h", antesProvisorio: true, valor: "10 min", texto: "para conciliar los cupones del día.", etiqueta: "Estación de servicio", detalle: "Conciliación de tarjetas", empresa: "Shell Gálvez", logo: "/images/empresas/shell-galvez.png" },
+      { antes: "160 h", valor: "90 h", texto: "por mes en cargar y controlar comprobantes.", etiqueta: "Estudio contable", detalle: "De un proceso a todo el estudio", empresa: "Estudio Milman & Asociados", logo: "/images/empresas/estudio-milman.png" },
+      { antes: "3 h", valor: "10 min", texto: "para conciliar los cupones del día.", etiqueta: "Estación de servicio", detalle: "Conciliación de tarjetas", empresa: "Shell Gálvez", logo: "/images/empresas/shell-galvez.png" },
       { valor: "20 %", texto: "del tiempo de máquina se perdía. Hoy lo ven en su tablero.", etiqueta: "Fábrica de plásticos", detalle: "Tablero de producción", empresa: "Efiplast", logo: "/images/empresas/efiplast.png" },
-      /* PROVISORIO: el número de Diporá falta confirmarlo con lo que se
-         midió. Mientras tanto sólo se ve en local. */
-      { antes: "40", valor: "10", texto: "consultas por día de los vendedores a la oficina. Cada uno sigue lo suyo en su tablero.", etiqueta: "Distribuidora de alimentos", detalle: "Tablero para cada vendedor", empresa: "Diporá", logo: "/images/empresas/dipora.png", ejemplo: true },
+      { antes: "40", valor: "10", texto: "consultas por día de los vendedores a la oficina. Cada uno sigue lo suyo en su tablero.", etiqueta: "Distribuidora de alimentos", detalle: "Tablero para cada vendedor", empresa: "Diporá", logo: "/images/empresas/dipora.png" },
     ] as { valor: string; texto: string; etiqueta: string; detalle: string; empresa: string; logo: string; antes?: string; antesProvisorio?: boolean; ejemplo?: boolean }[],
   },
 
