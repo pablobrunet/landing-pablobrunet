@@ -9,7 +9,8 @@
       un bloque de preguntas y respuestas. Se ve igual para el lector, y
       además sale con el marcado FAQPage que leen Google y los asistentes
       de IA.
-   2. Botones de contacto: uno a mitad del artículo y otro al final.
+   2. Un recuadro a mitad del artículo que ofrece las guías y plantillas
+      (el final lo arma la página: ver components/FinalArticulo.astro).
    3. Artículos relacionados por tema, no por orden de la lista.
    ===================================================================== */
 import type { Bloque, Post } from "../data/blog";
@@ -51,7 +52,7 @@ export function armarCuerpo(original: Bloque[]): ArticuloArmado {
     }
   }
 
-  // Botón del medio: antes del subtítulo más cercano a la mitad del texto
+  // Recuadro del medio: antes del subtítulo más cercano a la mitad del texto
   // (sólo si el artículo es lo bastante largo y ese tramo no es la FAQ).
   const subtitulos = cuerpo
     .map((b, idx) => ({ b, idx }))
@@ -64,12 +65,6 @@ export function armarCuerpo(original: Bloque[]): ArticuloArmado {
     );
     cuerpo.splice(elegido.idx, 0, { tipo: "cta", variante: "medio" });
   }
-
-  // Botón del final: antes de las fuentes (o al cierre si no hay).
-  const idxFuentes = cuerpo.findIndex((b) => b.tipo === "fuentes");
-  const final: Bloque = { tipo: "cta", variante: "final" };
-  if (idxFuentes >= 0) cuerpo.splice(idxFuentes, 0, final);
-  else cuerpo.push(final);
 
   return { cuerpo, faq };
 }

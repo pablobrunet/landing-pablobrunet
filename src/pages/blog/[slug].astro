@@ -5,6 +5,7 @@ import Frame from "../../components/Frame.astro";
 import Icon from "../../components/Icon.astro";
 import Prose from "../../components/Prose.astro";
 import Compartir from "../../components/Compartir.astro";
+import FinalArticulo from "../../components/FinalArticulo.astro";
 import { blog } from "../../data/blog";
 import { site } from "../../data/site";
 import { ID, canonica, migas, preguntas, recortar, absoluta } from "../../lib/seo";
@@ -129,13 +130,6 @@ const articulo = {
           )}
         </aside>
         <Prose blocks={cuerpo} articulo={{ titulo: post.titulo, url: urlCompleta }} />
-        {/* Quién escribe: para el lector y para los buscadores, que le dan
-            más peso a un texto firmado por alguien con trayectoria visible. */}
-        <p class="autor">
-          Escribe <a href="/sobre-mi">Pablo Brunet</a>, consultor de inteligencia
-          artificial para PyMEs en Santa Fe. Hace más de 16 años que trabaja con
-          PyMEs y creó el <a href="/programa-integra">Método INTEGRA</a>.
-        </p>
         <div class="pie">
           <p class="pie__fecha">
             Última actualización: <time datetime={post.actualizado ?? post.fecha}>{ultimaActualizacion}</time>
@@ -145,6 +139,9 @@ const articulo = {
           </p>
           <Compartir url={urlCompleta} titulo={post.titulo} etiqueta="¿Le sirve a alguien? Compartilo" />
         </div>
+        {/* Primero quién escribe, la charla y las guías; la consultoría al final. */}
+        <FinalArticulo />
+        <Prose blocks={[{ tipo: "cta", variante: "final" }]} articulo={{ titulo: post.titulo, url: urlCompleta }} />
       </div>
     </div>
   </section>
@@ -293,20 +290,7 @@ const articulo = {
     text-decoration: underline;
     text-underline-offset: 0.2em;
   }
-  .autor {
-    margin-top: 2.5rem;
-    padding-top: 1.25rem;
-    max-width: 68ch;
-    border-top: 1px solid var(--borde);
-    font-size: var(--fs-caption);
-    color: var(--texto-suave);
-  }
-  .autor a {
-    color: inherit;
-    font-weight: var(--w-subheadline);
-    text-decoration: underline;
-    text-underline-offset: 0.2em;
-  }
+
   .more {
     display: grid;
     gap: 1.25rem;

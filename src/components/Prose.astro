@@ -145,12 +145,26 @@ const escala = (valor: number, max: number) => `${Math.max((valor / max) * 100, 
           </div>
         );
 
+      if (b.tipo === "cta" && b.variante === "medio")
+        return (
+          <aside class="cta-art cta-art--medio" data-cta-articulo="medio">
+            <p class="cta-art__titulo">¿Querés probarlo con tu equipo?</p>
+            <p class="cta-art__texto">
+              Tenemos plantillas y guías de pedidos listas para arrancar. Dejás tu correo y te las mandamos.
+            </p>
+            <div class="cta-art__acciones">
+              <a class="btn btn--primary" href="/recursos#materiales" target="_blank" rel="noopener">
+                Quiero las plantillas
+                <Icon name="arrow" size={18} />
+              </a>
+            </div>
+          </aside>
+        );
+
       if (b.tipo === "cta")
         return (
           <aside class:list={["cta-art", `cta-art--${b.variante}`]} data-cta-articulo={b.variante}>
-            <p class="cta-art__titulo">
-              {b.variante === "medio" ? "¿Querés aplicar esto en tu empresa?" : "Empecemos por tu caso"}
-            </p>
+            <p class="cta-art__titulo">Empecemos por tu caso</p>
             <p class="cta-art__texto">
               Una Consultoría Estratégica Gratuita de 30 minutos: entendemos cómo trabaja tu
               empresa y te decimos por dónde empezar.

@@ -1,0 +1,169 @@
+---
+/* =====================================================================
+   FINAL DEL ARTÍCULO — va en todos los artículos del blog
+   ---------------------------------------------------------------------
+   Para quien llega desde un buscador y todavía no está para agendar:
+   primero quién escribe, después una charla y después una forma chica de
+   seguir en contacto. La consultoría va aparte, debajo de este bloque.
+   ===================================================================== */
+import Videos from "./Videos.astro";
+import LeadMagnet from "./LeadMagnet.astro";
+import RedLogo from "./RedLogo.astro";
+import Icon from "./Icon.astro";
+import { charlas } from "../data/videos";
+import { site } from "../data/site";
+---
+
+<div class="fin">
+  <section class="fin__quien">
+    <img
+      class="fin__foto"
+      src="/images/pablo/avatar.webp"
+      width="96"
+      height="96"
+      alt="Pablo Brunet, consultor de inteligencia artificial para PyMEs"
+      loading="lazy"
+      decoding="async"
+    />
+    <div>
+      <p class="fin__rotulo">Quién te escribe</p>
+      <h2 class="fin__titulo">Soy Pablo Brunet</h2>
+      <p class="fin__texto">
+        Hace más de 16 años que trabajo con PyMEs y conozco lo que pasa adentro: poco tiempo,
+        demasiadas urgencias y procesos que dependen de personas clave. Mi trabajo es convertir
+        la inteligencia artificial en algo concreto que tu empresa pueda sostener.
+      </p>
+      <p class="fin__datos">+5.000 personas capacitadas · +60 charlas y eventos</p>
+      <a class="fin__link" href="/sobre-mi">
+        Conocé mi recorrido <Icon name="arrow" size={16} />
+      </a>
+    </div>
+  </section>
+
+  <section class="fin__video">
+    <p class="fin__rotulo">En video</p>
+    <h2 class="fin__titulo">Mirá cómo lo explico en vivo</h2>
+    <Videos items={[charlas[0]]} />
+    <a class="fin__link" href={site.redes.find((r) => r.icon === "youtube")!.href} target="_blank" rel="noopener">
+      Ver más videos en YouTube <Icon name="arrowUpRight" size={16} />
+    </a>
+  </section>
+
+  <section class="fin__contacto">
+    <LeadMagnet />
+    <ul class="fin__redes">
+      {site.redes.map((r) => (
+        <li>
+          <a href={r.href} target="_blank" rel="noopener" aria-label={`${r.label}: ${r.handle}`}>
+            <RedLogo name={r.icon} size={20} />
+            <span>{r.label}</span>
+          </a>
+        </li>
+      ))}
+    </ul>
+  </section>
+</div>
+
+<style>
+  .fin {
+    max-width: 68ch;
+    margin-top: 2.5rem;
+    display: grid;
+    gap: 2.5rem;
+  }
+  .fin__quien {
+    display: grid;
+    gap: 1.25rem;
+    padding: 1.6rem;
+    background: var(--gris-claro);
+    border-radius: var(--radius);
+  }
+  .fin__foto {
+    width: 96px;
+    height: 96px;
+    border-radius: 50%;
+    object-fit: cover;
+    border: 3px solid var(--blanco);
+  }
+  .fin__rotulo {
+    font-family: var(--font-title);
+    font-size: 0.78rem;
+    font-weight: var(--w-headline);
+    text-transform: uppercase;
+    letter-spacing: 0.08em;
+    color: var(--verde-resalte);
+  }
+  .fin__titulo {
+    font-family: var(--font-title);
+    font-size: 1.35rem;
+    font-weight: var(--w-headline);
+    color: var(--azul-petroleo);
+    margin-block: 0.25rem 0.75rem;
+  }
+  .fin__texto {
+    color: var(--azul-pizarra);
+  }
+  .fin__datos {
+    margin-top: 0.75rem;
+    font-weight: var(--w-subheadline);
+    color: var(--azul-petroleo);
+  }
+  .fin__link {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.4rem;
+    margin-top: 0.85rem;
+    font-weight: var(--w-subheadline);
+    color: var(--verde-resalte);
+  }
+
+  /* La charla ocupa todo el ancho de la columna, no media. */
+  .fin__video :global(.vid__grid) {
+    grid-template-columns: 1fr;
+  }
+
+  /* El formulario va en una sola columna y dentro de una caja. */
+  .fin__contacto {
+    padding: 1.6rem;
+    border: 1px solid var(--borde);
+    border-radius: var(--radius);
+  }
+  .fin__contacto :global(.lm) {
+    grid-template-columns: 1fr;
+    gap: 1.25rem;
+  }
+  .fin__contacto :global(.lm h2) {
+    font-size: 1.35rem;
+  }
+  .fin__contacto :global(.lm__sub) {
+    font-size: var(--fs-body);
+  }
+  .fin__contacto :global(.lm__caja) {
+    padding: 0;
+    border: 0;
+    box-shadow: none;
+    background: transparent;
+  }
+  .fin__redes {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.75rem 1.5rem;
+    margin-top: 1.5rem;
+    padding: 1.25rem 0 0;
+    border-top: 1px solid var(--borde);
+    list-style: none;
+  }
+  .fin__redes a {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.45rem;
+    color: var(--azul-pizarra);
+    text-decoration: none;
+  }
+
+  @media (min-width: 620px) {
+    .fin__quien {
+      grid-template-columns: auto 1fr;
+    }
+  }
+</style>
