@@ -1891,6 +1891,7 @@ const blogSinOrdenar: Post[] = [
   {
     slug: "es-seguro-subir-datos-empresa-chatgpt",
     titulo: "¿Es seguro subir datos de tu empresa a ChatGPT?",
+    tituloSeo: "¿Es legal y seguro usar ChatGPT con datos de tu empresa?",
     categoria: "Herramientas",
     fecha: "2026-09-23",
     fechaLabel: "23 de septiembre de 2026",

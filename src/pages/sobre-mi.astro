@@ -11,14 +11,37 @@ import { site } from "../data/site";
 import { sobreMi } from "../data/sobreMi";
 import { televisionMeta, television, reformaVideos } from "../data/videos";
 import { enriquecer, sinMarcas } from "../lib/texto";
-import { migas } from "../lib/seo";
+import { ID, canonica, migas } from "../lib/seo";
+import { notas } from "../data/prensa";
 const p = sobreMi.pagina;
+
+/* Le dice a Google y a los asistentes que ésta es LA página sobre Pablo, y
+   qué notas de terceros hablan de él (las mismas que se ven en Prensa). */
+const perfil = [
+  {
+    "@type": "ProfilePage",
+    "@id": `${canonica("/sobre-mi")}#perfil`,
+    url: canonica("/sobre-mi"),
+    mainEntity: { "@id": ID.pablo },
+    isPartOf: { "@id": ID.sitio },
+  },
+  {
+    "@type": "Person",
+    "@id": ID.pablo,
+    subjectOf: notas.map((n) => ({
+      "@type": "CreativeWork",
+      headline: n.titulo,
+      url: n.url,
+      publisher: { "@type": "Organization", name: n.medio },
+    })),
+  },
+];
 ---
 
 <Page
   title={`Sobre ${site.nombre}: consultor y speaker de IA para PyMEs`}
   description="Consultor de IA para PyMEs en Santa Fe, Argentina. Más de 16 años trabajando con PyMEs, más de 5.000 personas capacitadas y charlas en TEDIND-X y AgroActiva."
-  esquema={[migas([{ nombre: "Sobre mí", ruta: "/sobre-mi" }])]}
+  esquema={[migas([{ nombre: "Sobre mí", ruta: "/sobre-mi" }]), ...perfil]}
 >
   <PageHero
     eyebrow="Sobre mí"

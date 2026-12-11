@@ -48,9 +48,9 @@ export const integraPapel = {
   borrador: false,
 
   seo: {
-    title: "Programa INTEGRA · Inteligencia Artificial para PyMEs en 60 días | Pablo Brunet",
+    title: "Programa INTEGRA: IA para PyMEs en 60 días | Pablo Brunet",
     description:
-      "En 60 días instalamos en tu empresa un sistema para que vos y tu equipo sepan dónde y cómo usar la Inteligencia Artificial para mejorar el negocio, con las mejoras funcionando en el día a día. Agendá una Consultoría Estratégica Gratuita.",
+      "En 60 días, vos y tu equipo saben dónde y cómo usar la Inteligencia Artificial para mejorar el negocio. Agendá una Consultoría Estratégica Gratuita.",
   },
 
   cta: "Agendar Consultoría Estratégica Gratuita",

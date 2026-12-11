@@ -24,9 +24,11 @@ const otros = servicios.filter((s) => s.slug !== servicio.slug);
 
 <Page
   title={servicio.slug === "speaker-y-capacitador"
-    ? "Speaker y capacitador en IA para empresas | Pablo Brunet"
+    ? "Speaker de inteligencia artificial | Pablo Brunet"
     : `${servicio.titulo} | Pablo Brunet`}
-  description={recortar(servicio.resumen)}
+  description={servicio.slug === "speaker-y-capacitador"
+    ? "Speaker de IA en Argentina: charlas, conferencias y capacitaciones en inteligencia artificial para empresas, cámaras y universidades."
+    : recortar(servicio.resumen)}
   esquema={[
     {
       "@type": "Service",
