@@ -1,0 +1,268 @@
+---
+/* =====================================================================
+   PILA DE TARJETAS — fotos en marco de papel que se van intercambiando
+   ---------------------------------------------------------------------
+   Varias fotos apiladas, cada una apenas torcida. Cada tanto la de más
+   abajo sale de atrás por la derecha, vuelve y se apoya encima de la que
+   estaba arriba, que queda asomando debajo. Loop sin fin.
+
+   La usan el bloque INTEGRA de la portada (IntegraHome) y el hero de
+   /programa-integra. Las fotos salen de data/integraPapel.ts (hero.pila);
+   la primera es la que se ve al cargar y la que cuenta para el LCP.
+
+   El elemento raíz ocupa todo su contenedor (position: absolute; inset: 0):
+   quien la usa le da el lugar y, si quiere, una clase para moverla.
+   Con "reducir movimiento" queda quieta en la primera foto.
+   ===================================================================== */
+import { Image } from "astro:assets";
+import type { ImageMetadata } from "astro";
+
+interface FotoPila {
+  src: string;
+  ancho: number;
+  alto: number;
+  foco: string;
+  alt: string;
+}
+
+interface Props {
+  primera: { src: ImageMetadata; alt: string; foco?: string };
+  resto: FotoPila[];
+  sizes: string;
+  /** La primera foto carga ya (hero arriba de todo). */
+  eager?: boolean;
+  class?: string;
+}
+
+const { primera, resto, sizes, eager = false, class: clase } = Astro.props;
+
+/* Cómo queda apoyada cada tarjeta: giro, corrimiento y dónde va la cinta.
+   La 0 es la de siempre (−1,6°, cinta al centro). */
+const apoyo = [
+  { r: -1.6, x: 0, y: 0, cinta: 50, giroCinta: -5 },
+  { r: 1.6, x: 7, y: -5, cinta: 30, giroCinta: 4 },
+  { r: -3.2, x: -6, y: 6, cinta: 66, giroCinta: -7 },
+  { r: 0.5, x: 5, y: 8, cinta: 42, giroCinta: 3 },
+];
+const total = resto.length + 1;
+/* Orden de apilado al cargar: arriba la primera y, debajo, las demás al
+   revés, así la que sale primero (la de más abajo) es la segunda foto. */
+const z = (i: number) => (i === 0 ? total : i);
+const estilo = (i: number) => {
+  const a = apoyo[i % apoyo.length];
+  return `--r:${a.r}deg;--x:${a.x}px;--y:${a.y}px;--cinta:${a.cinta}%;--giro-cinta:${a.giroCinta}deg;z-index:${z(i)}`;
+};
+---
+
+<div class:list={["pila", clase]} data-pila>
+  <div class="pila__carta" style={estilo(0)} data-pila-carta data-arriba>
+    <div class="pila__marco">
+      <div class="pila__foto">
+        <Image
+          src={primera.src}
+          alt={primera.alt}
+          width={1600}
+          widths={[600, 900, 1200, 1600]}
+          sizes={sizes}
+          formats={["webp"]}
+          quality={72}
+          loading={eager ? "eager" : "lazy"}
+          fetchpriority={eager ? "high" : undefined}
+          style={`object-position:${primera.foco ?? "72% 50%"}`}
+        />
+      </div>
+    </div>
+    <span class="pila__cinta" aria-hidden="true"></span>
+  </div>
+  {
+    resto.map((f, k) => (
+      <div class="pila__carta" style={estilo(k + 1)} data-pila-carta>
+        <div class="pila__marco">
+          <div class="pila__foto">
+            <img
+              src={f.src}
+              alt={f.alt}
+              width={f.ancho}
+              height={f.alto}
+              loading="lazy"
+              decoding="async"
+              style={`object-position:${f.foco}`}
+            />
+          </div>
+        </div>
+        <span class="pila__cinta" aria-hidden="true" />
+      </div>
+    ))
+  }
+</div>
+
+<style>
+  .pila {
+    --vuelo: 1300ms;
+    --ease-pila: cubic-bezier(0.2, 0.7, 0.2, 1);
+    position: absolute;
+    inset: 0;
+  }
+
+  /* Cada tarjeta ocupa el lugar que tenía la foto sola. */
+  .pila__carta {
+    position: absolute;
+    left: 0;
+    right: 10px;
+    top: 10px;
+    bottom: 6px;
+    transform: translate(var(--x), var(--y)) rotate(var(--r));
+  }
+  .pila__marco {
+    height: 100%;
+    padding: 10px;
+    border-radius: 6px;
+    background: linear-gradient(180deg, #ffffff 0%, #fbf9f4 100%);
+    box-shadow: 0 2px 4px rgba(10, 18, 48, 0.08), 0 30px 54px -24px rgba(10, 18, 48, 0.45);
+    transition: transform 0.5s var(--ease-pila);
+  }
+  .pila__foto {
+    position: relative;
+    height: 100%;
+    overflow: hidden;
+    border-radius: 4px;
+    background: #dde5f2;
+  }
+  .pila__foto img {
+    display: block;
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    filter: saturate(0.9) contrast(1.02);
+  }
+  /* Leve viraje hacia la paleta, como el resto de las fotos en papel. */
+  .pila__foto::after {
+    content: "";
+    position: absolute;
+    inset: 0;
+    background: #14245c;
+    mix-blend-mode: screen;
+    opacity: 0.1;
+    pointer-events: none;
+  }
+
+  /* La cinta sólo en la de arriba: así no quedan cintas asomando por
+     todos lados. Aparece cuando la tarjeta termina de apoyarse. */
+  .pila__cinta {
+    position: absolute;
+    left: calc(var(--cinta) - 46px);
+    top: -14px;
+    width: 92px;
+    height: 26px;
+    border-radius: 2px;
+    background: rgba(201, 218, 240, 0.86);
+    box-shadow: 0 1px 2px rgba(10, 18, 48, 0.08);
+    transform: rotate(var(--giro-cinta));
+    opacity: 0;
+    transition: opacity 0.35s ease;
+    pointer-events: none;
+  }
+  .pila__carta[data-arriba] .pila__cinta {
+    opacity: 1;
+    transition-delay: 0.45s;
+  }
+
+  .pila:hover .pila__carta[data-arriba]:not(.vuela) .pila__marco {
+    transform: rotate(0.8deg) translateY(-4px);
+  }
+
+  /* El vuelo: sale de atrás hacia la derecha (un poco más chica, como
+     si estuviera al fondo), y vuelve a apoyarse adelante. El cambio de
+     capa lo hace el script cuando la tarjeta está afuera. */
+  .pila__carta.vuela {
+    animation: pila-vuelo var(--vuelo) both;
+  }
+  @keyframes pila-vuelo {
+    0% {
+      transform: translate(var(--x), var(--y)) rotate(var(--r)) scale(1);
+      animation-timing-function: cubic-bezier(0.3, 0.6, 0.4, 1);
+    }
+    45% {
+      transform: translate(calc(var(--x) + 46%), calc(var(--y) - 7%)) rotate(calc(var(--r) + 7deg)) scale(0.95);
+      animation-timing-function: cubic-bezier(0.45, 0, 0.2, 1);
+    }
+    86% {
+      transform: translate(calc(var(--x) - 1.5%), calc(var(--y) + 0.5%)) rotate(calc(var(--r) - 1deg)) scale(1.01);
+      animation-timing-function: ease-out;
+    }
+    100% {
+      transform: translate(var(--x), var(--y)) rotate(var(--r)) scale(1);
+    }
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    .pila__marco {
+      transition: none;
+    }
+    .pila:hover .pila__carta[data-arriba] .pila__marco {
+      transform: none;
+    }
+  }
+</style>
+
+<script>
+  /* Cada PAUSA ms, la tarjeta de más abajo sale, vuelve y queda arriba.
+     Se frena fuera de pantalla y con la pestaña oculta; espera a que la
+     foto que toca haya cargado. */
+  const PAUSA = 3400;
+  const VUELO = 1300;
+  const CAMBIO = 0.45; // en qué punto del vuelo pasa adelante
+
+  const reducido = window.matchMedia("(prefers-reduced-motion: reduce)");
+
+  document.querySelectorAll<HTMLElement>("[data-pila]").forEach((pila) => {
+    const cartas = [...pila.querySelectorAll<HTMLElement>("[data-pila-carta]")];
+    if (cartas.length < 2) return;
+
+    // De arriba hacia abajo, igual que el z-index que viene del servidor.
+    let orden = [cartas[0], ...cartas.slice(1).reverse()];
+    let visible = false;
+    let volando = false;
+
+    const apilar = () => {
+      orden.forEach((c, i) => {
+        c.style.zIndex = String(orden.length - i);
+        c.toggleAttribute("data-arriba", i === 0);
+      });
+    };
+
+    const lista = (c: HTMLElement) => {
+      const img = c.querySelector("img");
+      return !img || (img.complete && img.naturalWidth > 0);
+    };
+
+    const volar = () => {
+      if (volando || !visible || document.hidden || reducido.matches) return;
+      const carta = orden[orden.length - 1];
+      if (!lista(carta)) {
+        // La de abajo todavía no cargó: que la pida ya y probar en la próxima.
+        carta.querySelector("img")?.setAttribute("loading", "eager");
+        return;
+      }
+      volando = true;
+      carta.classList.add("vuela");
+      window.setTimeout(() => {
+        orden = [carta, ...orden.slice(0, -1)];
+        apilar();
+      }, VUELO * CAMBIO);
+      window.setTimeout(() => {
+        carta.classList.remove("vuela");
+        volando = false;
+      }, VUELO + 40);
+    };
+
+    new IntersectionObserver(
+      ([e]) => {
+        visible = e.isIntersecting;
+      },
+      { threshold: 0.25 }
+    ).observe(pila);
+
+    window.setInterval(volar, PAUSA + VUELO);
+  });
+</script>

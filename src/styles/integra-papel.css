@@ -632,24 +632,10 @@
   transform: rotate(2.4deg);
   box-shadow: var(--s-suave);
 }
-.ip-hero__foto {
-  position: absolute;
-  padding-bottom: 10px; /* sin epígrafe: marco parejo */
-  left: 0;
-  right: 10px;
-  top: 10px;
-  bottom: 6px;
-  transform: rotate(-1.6deg) translate(calc(var(--mx) * -12px), calc(var(--my) * -8px));
+/* La pila de fotos (components/PilaTarjetas.astro) sigue al cursor. */
+.ip-hero__pila {
+  transform: translate(calc(var(--mx) * -12px), calc(var(--my) * -8px));
   transition: transform 0.5s var(--ease);
-}
-/* Al recortar a los costados, que queden la pantalla y quien expone. */
-.ip-hero__foto .ip-frame__foto img {
-  object-position: 72% 50%;
-}
-.ip-hero__cinta-adh {
-  left: calc(50% - 46px);
-  top: -4px;
-  transform: rotate(-5deg);
 }
 /* Pantallas bajas (notebooks): menos aire para que entre todo. */
 @media (min-width: 1001px) and (max-height: 760px) {

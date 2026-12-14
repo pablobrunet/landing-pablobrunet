@@ -24,6 +24,7 @@ import fotoHero from "../../assets/hero/integra1.jpg";
 import logoColor from "../../assets/integra/integra-lockup-color.png";
 import logoBlanco from "../../assets/integra/integra-lockup-blanco.png";
 import I2Experiencia from "../../components/integra2/I2Experiencia.astro";
+import PilaTarjetas from "../../components/PilaTarjetas.astro";
 import { integraPapel as d } from "../../data/integraPapel";
 import { integra } from "../../data/integra";
 import { empresas } from "../../data/empresas";
@@ -157,24 +158,16 @@ const tilde = `<svg aria-hidden="true" viewBox="0 0 24 24" width="16" height="16
 
           <div class="ip-hero__art" data-ip-paralaje>
             <div class="ip-hero__hoja" aria-hidden="true"></div>
-            <figure class="ip-frame ip-hero__foto">
-              <div class="ip-frame__foto">
-                {/* Curso real en la UISF (la misma foto de fondo de la landing
-                    actual). Astro la comprime: el original pesa 3,3 MB. */}
-                <Image
-                  src={fotoHero}
-                  alt={d.hero.foto.alt}
-                  width={1600}
-                  widths={[600, 900, 1200, 1600]}
-                  sizes="(max-width: 1000px) 92vw, 56vw"
-                  formats={["webp"]}
-                  quality={72}
-                  loading="eager"
-                  fetchpriority="high"
-                />
-              </div>
-            </figure>
-            <span class="ip-adh ip-hero__cinta-adh" aria-hidden="true"></span>
+            {/* Curso real en la UISF (la misma foto de fondo de la landing
+                actual) y, detrás, las otras fotos de hero.pila, que van
+                saliendo y apoyándose encima en loop. */}
+            <PilaTarjetas
+              class="ip-hero__pila"
+              primera={{ src: fotoHero, alt: d.hero.foto.alt }}
+              resto={d.hero.pila}
+              sizes="(max-width: 1000px) 92vw, 56vw"
+              eager
+            />
           </div>
         </div>
       </section>

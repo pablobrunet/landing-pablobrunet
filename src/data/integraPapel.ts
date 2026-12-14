@@ -88,6 +88,15 @@ export const integraPapel = {
     foto: {
       alt: "Pablo Brunet dando un curso de Inteligencia Artificial para empresarios en la Unión Industrial de Santa Fe",
     },
+    /* Las tarjetas que van saliendo de atrás de la foto del hero, en este
+       orden y en loop (components/PilaTarjetas.astro). La primera de la
+       pila es siempre `foto`. La portada (IntegraHome) usa la misma lista.
+       `foco` = qué parte se ve al recortar (object-position). */
+    pila: [
+      { src: `${P}/sauce-viejo-automatizaciones.webp`, ancho: 1600, alto: 1265, foco: "50% 42%", alt: "Pablo Brunet dando el curso de automatizaciones con Inteligencia Artificial en el Parque Industrial Sauce Viejo" },
+      { src: `${P}/santa-maria.webp`, ancho: 1600, alto: 897, foco: "50% 45%", alt: "Pablo Brunet con el equipo del Grupo Santa María después de una capacitación en Inteligencia Artificial" },
+      { src: `${P}/capital-activa.webp`, ancho: 1600, alto: 1204, foco: "50% 48%", alt: "Pablo Brunet con emprendedores y empresas de Capital Activa en un taller de automatizaciones con Inteligencia Artificial" },
+    ],
   },
 
   logos: {
