@@ -98,7 +98,6 @@ export const integraPapel = {
       { src: `${P}/capital-activa.webp`, ancho: 1600, alto: 1204, foco: "50% 48%", alt: "Pablo Brunet con emprendedores y empresas de Capital Activa en un taller de automatizaciones con Inteligencia Artificial" },
       { src: `${P}/osde.webp`, ancho: 1600, alto: 1280, foco: "60% 45%", alt: "Pablo Brunet dando una capacitación de Inteligencia Artificial a un equipo de trabajo reunido en una sala de OSDE" },
       { src: `${P}/venado-tuerto-pila.webp`, ancho: 1120, alto: 896, foco: "50% 40%", alt: "Pablo Brunet dando un taller de Inteligencia Artificial para negocios en Venado Tuerto, con la sala llena de comerciantes y empresarios" },
-      { src: `${P}/comercio-santa-fe-capital.webp`, ancho: 1200, alto: 960, foco: "50% 30%", alt: "Pablo Brunet en el taller Potenciá tu comercio con IA, frente a comerciantes de Santa Fe Capital" },
       { src: `${P}/estaciones-de-servicio.webp`, ancho: 1600, alto: 1200, foco: "78% 40%", alt: "Pablo Brunet en un taller de IA con directivos de la Cámara de Estaciones de Servicio, de pie frente a la mesa de reuniones" },
       { src: `${P}/el-molino.webp`, ancho: 1600, alto: 1280, foco: "50% 50%", alt: "Pablo Brunet dando una charla de Inteligencia Artificial en El Molino Instituto Tecnológico, con su presentación en la pantalla y la sala llena" },
     ],
