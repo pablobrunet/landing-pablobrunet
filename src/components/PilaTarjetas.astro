@@ -50,7 +50,7 @@ const total = resto.length + 1;
    recién cuando les falta poco para salir (ver el script), así una pila
    larga no pesa de entrada. Mientras tanto llevan un píxel transparente. */
 const PIXEL = "data:image/gif;base64,R0lGODlhAQABAAAAACH5BAEKAAEALAAAAAABAAEAAAICTAEAOw==";
-const DE_ENTRADA = 2;
+const DE_ENTRADA = 3;
 /* Orden de apilado al cargar: arriba la primera y, debajo, las demás al
    revés, así la que sale primero (la de más abajo) es la segunda foto. */
 const z = (i: number) => (i === 0 ? total : i);
@@ -222,8 +222,14 @@ const estilo = (i: number) => {
      sola vez, así que la pila se arma en cada `astro:page-load` y se desarma
      en `astro:before-swap`, para que entrar desde el menú funcione igual que
      entrar por el link directo y no queden temporizadores de la página anterior. */
-  const PAUSA = 3400;
+  const PAUSA = 2900;
   const VUELO = 1100;
+  /* La primera llega enseguida (así quien entra ve el movimiento antes de
+     bajar) y, si todavía no se puede volar (foto sin cargar o pila fuera
+     de pantalla), se vuelve a probar a los pocos instantes en vez de
+     esperar una vuelta entera. */
+  const PRIMERA = 1500;
+  const REINTENTO = 500;
 
   const reducido = window.matchMedia("(prefers-reduced-motion: reduce)");
   const limpiezas: Array<() => void> = [];
@@ -254,22 +260,26 @@ const estilo = (i: number) => {
         img.src = img.dataset.src as string;
         img.removeAttribute("data-src");
       };
-      // Las dos que van a salir primero, para que estén listas a tiempo.
-      const precargar = () => orden.slice(-2).forEach(cargar);
+      // Las tres que van a salir primero, para que estén listas a tiempo.
+      const precargar = () => orden.slice(-3).forEach(cargar);
 
       const lista = (c: HTMLElement) => {
         const img = c.querySelector("img");
         return !img || (!img.dataset.src && img.complete && img.naturalWidth > 1);
       };
 
-      const volar = () => {
-        if (volando || !visible || document.hidden || reducido.matches) return;
+      /* "voló": salió una tarjeta. "esperar": todavía no se puede (fuera de
+         pantalla o foto sin cargar): se reintenta pronto. "quieta": con
+         "reducir movimiento" no vuela nunca. */
+      const volar = (): "voló" | "esperar" | "quieta" => {
+        if (reducido.matches) return "quieta";
+        if (volando || !visible || document.hidden) return "esperar";
         const carta = orden[orden.length - 1];
         if (!lista(carta)) {
-          // La de abajo todavía no cargó: que la pida ya y probar en la próxima.
+          // La de abajo todavía no cargó: que la pida ya y probar enseguida.
           cargar(carta);
           carta.querySelector("img")?.setAttribute("loading", "eager");
-          return;
+          return "esperar";
         }
         volando = true;
         // Sube por encima de todas antes de moverse: así nunca se solapa mal.
@@ -283,6 +293,7 @@ const estilo = (i: number) => {
           volando = false;
           precargar();
         }, VUELO);
+        return "voló";
       };
 
       const observador = new IntersectionObserver(
@@ -294,9 +305,14 @@ const estilo = (i: number) => {
       );
       observador.observe(pila);
 
-      const reloj = window.setInterval(volar, PAUSA + VUELO);
+      let reloj = 0;
+      const ciclo = () => {
+        const r = volar();
+        reloj = window.setTimeout(ciclo, r === "esperar" ? REINTENTO : PAUSA + VUELO);
+      };
+      reloj = window.setTimeout(ciclo, PRIMERA);
       limpiezas.push(() => {
-        window.clearInterval(reloj);
+        window.clearTimeout(reloj);
         observador.disconnect();
       });
     });
