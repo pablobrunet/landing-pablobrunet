@@ -2,9 +2,10 @@
 /* =====================================================================
    PILA DE TARJETAS — fotos en marco de papel que se van intercambiando
    ---------------------------------------------------------------------
-   Varias fotos apiladas, cada una apenas torcida. Cada tanto la de más
-   abajo sale de atrás por la derecha, vuelve y se apoya encima de la que
-   estaba arriba, que queda asomando debajo. Loop sin fin.
+   Varias fotos apiladas, cada una apenas torcida. Cada tanto llega una
+   nueva desde el costado derecho, ya por encima de la pila, y se pega
+   sobre la que estaba arriba, que queda asomando debajo. Nunca cambia de
+   capa a mitad de camino. Loop sin fin.
 
    La usan el bloque INTEGRA de la portada (IntegraHome) y el hero de
    /programa-integra. Las fotos salen de data/integraPapel.ts (hero.pila);
@@ -45,6 +46,11 @@ const apoyo = [
   { r: 0.5, x: 5, y: 8, cinta: 42, giroCinta: 3 },
 ];
 const total = resto.length + 1;
+/* Las dos primeras de `resto` cargan con la página; las demás se bajan
+   recién cuando les falta poco para salir (ver el script), así una pila
+   larga no pesa de entrada. Mientras tanto llevan un píxel transparente. */
+const PIXEL = "data:image/gif;base64,R0lGODlhAQABAAAAACH5BAEKAAEALAAAAAABAAEAAAICTAEAOw==";
+const DE_ENTRADA = 2;
 /* Orden de apilado al cargar: arriba la primera y, debajo, las demás al
    revés, así la que sale primero (la de más abajo) es la segunda foto. */
 const z = (i: number) => (i === 0 ? total : i);
@@ -80,7 +86,8 @@ const estilo = (i: number) => {
         <div class="pila__marco">
           <div class="pila__foto">
             <img
-              src={f.src}
+              src={k < DE_ENTRADA ? f.src : PIXEL}
+              data-src={k < DE_ENTRADA ? undefined : f.src}
               alt={f.alt}
               width={f.ancho}
               height={f.alto}
@@ -98,7 +105,7 @@ const estilo = (i: number) => {
 
 <style>
   .pila {
-    --vuelo: 1300ms;
+    --vuelo: 1100ms;
     --ease-pila: cubic-bezier(0.2, 0.7, 0.2, 1);
     position: absolute;
     inset: 0;
@@ -167,30 +174,31 @@ const estilo = (i: number) => {
     transition-delay: 0.45s;
   }
 
-  .pila:hover .pila__carta[data-arriba]:not(.vuela) .pila__marco {
+  .pila:hover .pila__carta[data-arriba]:not(.llega) .pila__marco {
     transform: rotate(0.8deg) translateY(-4px);
   }
 
-  /* El vuelo: sale de atrás hacia la derecha (un poco más chica, como
-     si estuviera al fondo), y vuelve a apoyarse adelante. El cambio de
-     capa lo hace el script cuando la tarjeta está afuera. */
-  .pila__carta.vuela {
-    animation: pila-vuelo var(--vuelo) both;
+  /* La llegada: entra desde el costado derecho (ya por encima de la
+     pila, el script le sube la capa antes de empezar), se acomoda con un
+     leve exceso y queda pegada. */
+  .pila__carta.llega {
+    animation: pila-llega var(--vuelo) both;
   }
-  @keyframes pila-vuelo {
+  @keyframes pila-llega {
     0% {
-      transform: translate(var(--x), var(--y)) rotate(var(--r)) scale(1);
-      animation-timing-function: cubic-bezier(0.3, 0.6, 0.4, 1);
+      opacity: 0;
+      transform: translate(calc(var(--x) + 62%), calc(var(--y) - 3%)) rotate(calc(var(--r) + 9deg)) scale(1);
+      animation-timing-function: cubic-bezier(0.2, 0.7, 0.25, 1);
     }
-    45% {
-      transform: translate(calc(var(--x) + 46%), calc(var(--y) - 7%)) rotate(calc(var(--r) + 7deg)) scale(0.95);
-      animation-timing-function: cubic-bezier(0.45, 0, 0.2, 1);
+    18% {
+      opacity: 1;
     }
-    86% {
-      transform: translate(calc(var(--x) - 1.5%), calc(var(--y) + 0.5%)) rotate(calc(var(--r) - 1deg)) scale(1.01);
-      animation-timing-function: ease-out;
+    72% {
+      transform: translate(calc(var(--x) - 0.8%), var(--y)) rotate(calc(var(--r) - 1.2deg)) scale(1.012);
+      animation-timing-function: ease-in-out;
     }
     100% {
+      opacity: 1;
       transform: translate(var(--x), var(--y)) rotate(var(--r)) scale(1);
     }
   }
@@ -206,12 +214,11 @@ const estilo = (i: number) => {
 </style>
 
 <script>
-  /* Cada PAUSA ms, la tarjeta de más abajo sale, vuelve y queda arriba.
+  /* Cada PAUSA ms, la tarjeta de más abajo llega desde la derecha y queda arriba.
      Se frena fuera de pantalla y con la pestaña oculta; espera a que la
      foto que toca haya cargado. */
   const PAUSA = 3400;
-  const VUELO = 1300;
-  const CAMBIO = 0.45; // en qué punto del vuelo pasa adelante
+  const VUELO = 1100;
 
   const reducido = window.matchMedia("(prefers-reduced-motion: reduce)");
 
@@ -231,9 +238,19 @@ const estilo = (i: number) => {
       });
     };
 
+    // Baja la foto de una tarjeta que venía diferida.
+    const cargar = (c: HTMLElement) => {
+      const img = c.querySelector<HTMLImageElement>("img[data-src]");
+      if (!img) return;
+      img.src = img.dataset.src as string;
+      img.removeAttribute("data-src");
+    };
+    // Las dos que van a salir primero, para que estén listas a tiempo.
+    const precargar = () => orden.slice(-2).forEach(cargar);
+
     const lista = (c: HTMLElement) => {
       const img = c.querySelector("img");
-      return !img || (img.complete && img.naturalWidth > 0);
+      return !img || (!img.dataset.src && img.complete && img.naturalWidth > 1);
     };
 
     const volar = () => {
@@ -241,24 +258,28 @@ const estilo = (i: number) => {
       const carta = orden[orden.length - 1];
       if (!lista(carta)) {
         // La de abajo todavía no cargó: que la pida ya y probar en la próxima.
+        cargar(carta);
         carta.querySelector("img")?.setAttribute("loading", "eager");
         return;
       }
       volando = true;
-      carta.classList.add("vuela");
+      // Sube por encima de todas antes de moverse: así nunca se solapa mal.
+      carta.style.zIndex = String(orden.length + 1);
+      orden[0].removeAttribute("data-arriba");
+      carta.classList.add("llega");
       window.setTimeout(() => {
         orden = [carta, ...orden.slice(0, -1)];
         apilar();
-      }, VUELO * CAMBIO);
-      window.setTimeout(() => {
-        carta.classList.remove("vuela");
+        carta.classList.remove("llega");
         volando = false;
-      }, VUELO + 40);
+        precargar();
+      }, VUELO);
     };
 
     new IntersectionObserver(
       ([e]) => {
         visible = e.isIntersecting;
+        if (visible) precargar();
       },
       { threshold: 0.25 }
     ).observe(pila);
