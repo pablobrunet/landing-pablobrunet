@@ -818,16 +818,24 @@ const tilde = `<svg aria-hidden="true" viewBox="0 0 24 24" width="16" height="16
       if (!destino) return;
       const ir = () => destino.scrollIntoView({ block: "start", behavior: "instant" });
       ir();
-      /* Las imágenes con carga diferida y el VSL cambian el alto de arriba:
-         se reajusta mientras la página termina de acomodarse, salvo que la
-         persona ya haya empezado a moverse sola. */
+      /* En la primera visita (sin caché) las tipografías, las imágenes y el
+         VSL terminan de cargar tarde y cambian el alto de lo que hay arriba:
+         el testimonio se corría y quedaba tapado. Se vigila su posición y se
+         lo vuelve a acomodar mientras la página se asienta (hasta 6 s después
+         de `load`, 15 s como tope), salvo que la persona ya se haya movido. */
+      const objetivo = destino.getBoundingClientRect().top;
       let movio = false;
       const frenar = () => { movio = true; };
       ["wheel", "touchstart", "keydown", "mousedown"].forEach((ev) => addEventListener(ev, frenar, { once: true, passive: true }));
-      const reajustar = () => { if (!movio) ir(); };
-      if (document.readyState !== "complete") addEventListener("load", reajustar, { once: true });
-      setTimeout(reajustar, 600);
-      setTimeout(reajustar, 1500);
+      const inicio = performance.now();
+      let fin = inicio + 15000;
+      const ajustarFin = () => { fin = Math.min(fin, performance.now() + 6000); };
+      if (document.readyState === "complete") ajustarFin();
+      else addEventListener("load", ajustarFin, { once: true });
+      const vigilar = setInterval(() => {
+        if (movio || performance.now() > fin) return clearInterval(vigilar);
+        if (Math.abs(destino.getBoundingClientRect().top - objetivo) > 2) ir();
+      }, 150);
     };
     irAlTestimonioDelParametro();
   </script>
