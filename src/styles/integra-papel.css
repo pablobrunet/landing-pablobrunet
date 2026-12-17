@@ -874,6 +874,21 @@
 .ip-sonido--retomar {
   pointer-events: none;
 }
+/* Celular: el toque tiene que caer DIRECTO sobre el reproductor de Loom (el
+   celular no deja que un video ajeno arranque solo después de un toque en
+   otro lado: hacía falta tocar dos veces). Por eso el cartel de VSL y la
+   portada de cada testimonio son sólo visuales y dejan pasar el toque; el
+   sitio se entera de que arrancó porque el foco pasa al reproductor. */
+@media (hover: none) and (pointer: coarse) {
+  .ip-vsl__pantalla.is-detenido::before {
+    pointer-events: none;
+    cursor: auto;
+  }
+  .ip-test__pantalla.is-listo .ip-test__portada {
+    z-index: 1;
+    pointer-events: none;
+  }
+}
 .ip-vsl__pantalla.is-detenido:hover .ip-sonido--retomar {
   transform: translate(-50%, -50%) scale(1.04);
   background: linear-gradient(180deg, rgba(58, 88, 232, 0.86), rgba(43, 73, 214, 0.9));

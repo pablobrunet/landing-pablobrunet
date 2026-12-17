@@ -672,28 +672,23 @@ const tilde = `<svg aria-hidden="true" viewBox="0 0 24 24" width="16" height="16
          segundo iba, se saca el reproductor y vuelve la portada. Al
          tocarla, retoma desde ahí.
        · Lo mismo si le dan play a otro testimonio. */
-    const pausarTestimonio = (pantalla: HTMLElement) => {
-      if (!pantalla.classList.contains("is-reproduciendo")) return;
-      const seg = Number(pantalla.dataset.t ?? 0) + (Date.now() - Number(pantalla.dataset.desde ?? Date.now())) / 1000;
-      pantalla.dataset.t = String(Math.floor(seg));
+    /* En el celular un video ajeno no arranca solo con un toque en otro lado
+       (hacía falta tocar dos veces). Ahí el reproductor de Loom se deja
+       cargado, quieto, debajo de la portada, y la portada deja pasar el
+       toque: el toque cae directo en el reproductor y arranca de una. El
+       sitio se entera porque el foco pasa a ese reproductor. */
+    const esTactil = window.matchMedia("(hover: none) and (pointer: coarse)").matches;
+    const sacarReproductor = (pantalla: HTMLElement) => {
       pantalla.querySelector("iframe")?.remove();
       pantalla.querySelector(".ip-vsl__escudo")?.remove();
-      pantalla.classList.remove("is-reproduciendo");
-      const portada = pantalla.querySelector<HTMLElement>(".ip-test__portada");
-      if (portada) portada.hidden = false;
     };
-    const pausarTestimonios = (salvo?: HTMLElement) =>
-      document.querySelectorAll<HTMLElement>("[data-ip-test].is-reproduciendo").forEach((p) => {
-        if (p !== salvo) pausarTestimonio(p);
-      });
-    const montarTestimonio = (pantalla: HTMLElement) => {
+    const ponerReproductor = (pantalla: HTMLElement, autoplay: boolean) => {
       const embed = pantalla.dataset.embed;
-      if (!embed || pantalla.classList.contains("is-reproduciendo")) return;
-      pausarTestimonios(pantalla);
+      if (!embed) return null;
       const url = new URL(embed);
-      url.searchParams.set("autoplay", "1");
+      if (autoplay) url.searchParams.set("autoplay", "1");
+      else url.searchParams.delete("autoplay");
       url.searchParams.set("t", pantalla.dataset.t ?? "0");
-      pantalla.dataset.desde = String(Date.now());
       const f = document.createElement("iframe");
       f.title = "Testimonio en video";
       f.allow = "autoplay; encrypted-media; picture-in-picture; fullscreen";
@@ -703,16 +698,68 @@ const tilde = `<svg aria-hidden="true" viewBox="0 0 24 24" width="16" height="16
       const escudo = document.createElement("span");
       escudo.className = "ip-vsl__escudo";
       escudo.setAttribute("aria-hidden", "true");
-      const portada = pantalla.querySelector<HTMLElement>(".ip-test__portada");
-      if (portada) portada.hidden = true;
       pantalla.append(f, escudo);
-      pantalla.classList.add("is-reproduciendo");
+      return f;
+    };
+    const dejarListo = (pantalla: HTMLElement) => {
+      if (pantalla.classList.contains("is-reproduciendo") || pantalla.querySelector("iframe")) return;
+      if (!ponerReproductor(pantalla, false)) return;
+      pantalla.classList.add("is-listo");
+    };
+    const cerrarVslFlotante = () => {
       /* Si el VSL está flotando en la esquina, se cierra: queda en pausa. */
       if (document.body.classList.contains("ip-video-flotante")) {
         document.querySelector<HTMLButtonElement>("[data-ip-vsl-cerrar]")?.click();
       }
-      f.focus();
     };
+    const pausarTestimonio = (pantalla: HTMLElement) => {
+      if (!pantalla.classList.contains("is-reproduciendo")) return;
+      const seg = Number(pantalla.dataset.t ?? 0) + (Date.now() - Number(pantalla.dataset.desde ?? Date.now())) / 1000;
+      pantalla.dataset.t = String(Math.floor(seg));
+      sacarReproductor(pantalla);
+      pantalla.classList.remove("is-reproduciendo", "is-listo");
+      const portada = pantalla.querySelector<HTMLElement>(".ip-test__portada");
+      if (portada) portada.hidden = false;
+      if (esTactil) dejarListo(pantalla);
+    };
+    const pausarTestimonios = (salvo?: HTMLElement) =>
+      document.querySelectorAll<HTMLElement>("[data-ip-test].is-reproduciendo").forEach((p) => {
+        if (p !== salvo) pausarTestimonio(p);
+      });
+    const montarTestimonio = (pantalla: HTMLElement) => {
+      const embed = pantalla.dataset.embed;
+      if (!embed || pantalla.classList.contains("is-reproduciendo")) return;
+      pausarTestimonios(pantalla);
+      /* Si había uno cargado quieto (celular), se lo reemplaza por este. */
+      sacarReproductor(pantalla);
+      pantalla.classList.remove("is-listo");
+      pantalla.dataset.desde = String(Date.now());
+      const f = ponerReproductor(pantalla, true);
+      const portada = pantalla.querySelector<HTMLElement>(".ip-test__portada");
+      if (portada) portada.hidden = true;
+      pantalla.classList.add("is-reproduciendo");
+      cerrarVslFlotante();
+      f?.focus();
+    };
+    /* Celular: el toque cayó directo en el reproductor de un testimonio. */
+    const arrancoTestimonioTactil = (pantalla: HTMLElement) => {
+      pantalla.dataset.desde = String(Date.now());
+      pantalla.classList.add("is-reproduciendo");
+      const portada = pantalla.querySelector<HTMLElement>(".ip-test__portada");
+      if (portada) portada.hidden = true;
+      pausarTestimonios(pantalla);
+      cerrarVslFlotante();
+    };
+    if (esTactil) {
+      const mirarFoco = () => {
+        const a = document.activeElement;
+        if (!(a instanceof HTMLIFrameElement)) return;
+        const p = a.closest<HTMLElement>("[data-ip-test]");
+        if (p && !p.classList.contains("is-reproduciendo")) arrancoTestimonioTactil(p);
+      };
+      window.setInterval(mirarFoco, 200);
+      window.addEventListener("blur", () => window.setTimeout(mirarFoco, 0));
+    }
     /* Volver a darle play al VSL (su botón de sonido / retomar) pausa el
        testimonio que esté sonando. */
     document.addEventListener(
@@ -725,6 +772,23 @@ const tilde = `<svg aria-hidden="true" viewBox="0 0 24 24" width="16" height="16
     /* Lo mismo cuando el VSL se retoma tocando directo su reproductor. */
     document.addEventListener("ip-vsl-retomado", () => pausarTestimonios());
     const iniciarTestimonios = () => {
+      if (esTactil && "IntersectionObserver" in window) {
+        /* Se cargan quietos un rato antes de llegar a ellos. */
+        const obs = new IntersectionObserver(
+          (items) =>
+            items.forEach((it) => {
+              if (!it.isIntersecting) return;
+              dejarListo(it.target as HTMLElement);
+              obs.unobserve(it.target);
+            }),
+          { rootMargin: "700px 0px" },
+        );
+        document.querySelectorAll<HTMLElement>("[data-ip-test]").forEach((p) => {
+          if (p.dataset.obs) return;
+          p.dataset.obs = "1";
+          obs.observe(p);
+        });
+      }
       document.querySelectorAll<HTMLButtonElement>("[data-ip-test-play]").forEach((b) => {
         if (b.dataset.listo) return;
         b.dataset.listo = "1";
@@ -1013,6 +1077,22 @@ const tilde = `<svg aria-hidden="true" viewBox="0 0 24 24" width="16" height="16
         const montarYa = () => {
           if (montado) return;
           montado = true;
+          if (!conMouse && window.matchMedia("(hover: none) and (pointer: coarse)").matches) {
+            /* Celular: un video ajeno no arranca con sonido después de un
+               toque en otro lado (hacía falta tocar dos veces). Se carga
+               quieto y el toque cae directo en el reproductor de Loom; el
+               cartel sólo lo señala y deja pasar el toque. Se usa el mismo
+               estado que "en pausa": al arrancar, el foco pasa al
+               reproductor y el cartel desaparece. */
+            montar(false, 0, false);
+            cerrado = true;
+            pausadoEn = 0;
+            cartelSonido(true, 0);
+            if (s1) s1.textContent = "Tu video";
+            if (s2) s2.textContent = "Tocá para verlo";
+            sonido.hidden = false;
+            return;
+          }
           montar(false);
         };
         if ("requestIdleCallback" in window) {
