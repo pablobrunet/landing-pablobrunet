@@ -42,6 +42,9 @@ import portadaEfiplast from "../assets/testimonios/efiplast.jpg";
 const P = "/images/pablo";
 
 export interface Testimonio {
+  /** Ancla estable del caso (/programa-integra#testimonio-…). Está en los
+      Destacados de LinkedIn: no se cambia. */
+  ancla: string;
   /** null = todavía no se sabe quién habla (lugar reservado). */
   nombre: string | null;
   empresa: string;
@@ -372,6 +375,7 @@ export const integraPapel = {
       {
         nombre: "Lucas Longhi, Horacio Ceballos y Georgina Giles",
         empresa: "Diporá",
+        ancla: "testimonio-dipora",
         logo: "/images/empresas/dipora.png",
         rubro: "Distribuidora de alimentos",
         detalle: "Tablero para cada vendedor",
@@ -384,6 +388,7 @@ export const integraPapel = {
       {
         nombre: "José Luis Díaz",
         empresa: "Estudio Milman & Asociados",
+        ancla: "testimonio-milman",
         logo: "/images/empresas/estudio-milman.png",
         rubro: "Estudio contable",
         detalle: "De un proceso a todo el estudio",
@@ -396,6 +401,7 @@ export const integraPapel = {
       {
         nombre: "Matías Bernia",
         empresa: "Efiplast",
+        ancla: "testimonio-efiplast",
         logo: "/images/empresas/efiplast.png",
         rubro: "Fábrica de plásticos",
         detalle: "Tablero de producción",

@@ -398,7 +398,7 @@ const tilde = `<svg aria-hidden="true" viewBox="0 0 24 24" width="16" height="16
 
               <div class="ip-test__lista">
                 {testimonios.map((t, n) => (
-                  <article class:list={["ip-test__caso", n % 2 === 1 && "ip-test__caso--invertido"]} aria-labelledby={`ip-test-${n}`}>
+                  <article id={t.ancla} class:list={["ip-test__caso", n % 2 === 1 && "ip-test__caso--invertido"]} aria-labelledby={`ip-test-${n}`}>
                     <div class="ip-test__marco rv">
                       <div class="ip-test__hoja" aria-hidden="true" />
                       <span class="ip-adh" aria-hidden="true" />
