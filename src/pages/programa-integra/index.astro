@@ -722,6 +722,8 @@ const tilde = `<svg aria-hidden="true" viewBox="0 0 24 24" width="16" height="16
       },
       true,
     );
+    /* Lo mismo cuando el VSL se retoma tocando directo su reproductor. */
+    document.addEventListener("ip-vsl-retomado", () => pausarTestimonios());
     const iniciarTestimonios = () => {
       document.querySelectorAll<HTMLButtonElement>("[data-ip-test-play]").forEach((b) => {
         if (b.dataset.listo) return;
@@ -1087,18 +1089,28 @@ const tilde = `<svg aria-hidden="true" viewBox="0 0 24 24" width="16" height="16
          cuadro: no se recarga nada y no hay parpadeo. El clic dentro del
          reproductor se detecta porque la ventana pierde el foco. (Con el
          teclado, el botón de arriba recarga el video como antes.) */
-      window.addEventListener("blur", () => {
-        window.setTimeout(() => {
-          if (!cerrado || !iframe || document.activeElement !== iframe) return;
-          cerrado = false; // volvió a reproducirlo: puede volver a flotar
-          base = pausadoEn;
-          desdeMs = Date.now();
-          sonido.hidden = true;
-          cartelSonido(false);
-          bloquear(false);
-          medir("vsl_play");
-        }, 0);
-      });
+      const retomadoDesdeElReproductor = () => {
+        if (!cerrado || !iframe || document.activeElement !== iframe) return;
+        cerrado = false; // volvió a reproducirlo: puede volver a flotar
+        base = pausadoEn;
+        desdeMs = Date.now();
+        sonido.hidden = true;
+        cartelSonido(false);
+        bloquear(false);
+        medir("vsl_play");
+        /* Un video a la vez: si había un testimonio sonando, se pausa. */
+        document.dispatchEvent(new CustomEvent("ip-vsl-retomado"));
+      };
+      window.addEventListener("blur", () => window.setTimeout(retomadoDesdeElReproductor, 0));
+      /* Si el foco ya estaba en otro reproductor (el del testimonio que se
+         estaba viendo), la ventana no vuelve a perder el foco y "blur" no
+         avisa: el clic en el VSL pasaba sin que se enterara el cartel de
+         "En pausa". Mientras está en pausa se vigila a qué reproductor fue
+         el foco. */
+      const vigia = window.setInterval(() => {
+        if (cerrado) retomadoDesdeElReproductor();
+      }, 200);
+      quitar.push(() => clearInterval(vigia));
       if ("IntersectionObserver" in window) {
         const obsVsl = new IntersectionObserver(
           ([e]) => {
