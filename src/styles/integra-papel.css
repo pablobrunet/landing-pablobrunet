@@ -2089,16 +2089,18 @@ body.ip-calendario-visible .ip-vsl__marco.is-flotante .ip-vsl__pantalla {
   gap: 128px;
   margin-top: 72px;
 }
+/* Video más ancho que la ficha (1,6 a 1): con 1,32 la ficha quedaba bastante
+   más alta que el video y lo desbordaba arriba y abajo. */
 .ip-test__caso {
   display: grid;
-  grid-template-columns: minmax(0, 1.32fr) minmax(0, 1fr);
+  grid-template-columns: minmax(0, 1.6fr) minmax(0, 1fr);
   align-items: center;
-  gap: 72px;
+  gap: 60px;
 }
 /* Fila del medio: la ficha a la izquierda y el video a la derecha. El sello
    pasa a la esquina de arriba a la izquierda, del lado de afuera. */
 .ip-test__caso--invertido {
-  grid-template-columns: minmax(0, 1fr) minmax(0, 1.32fr);
+  grid-template-columns: minmax(0, 1fr) minmax(0, 1.6fr);
 }
 .ip-test__caso--invertido .ip-test__marco {
   order: 2;
@@ -2257,12 +2259,14 @@ body.ip-calendario-visible .ip-vsl__marco.is-flotante .ip-vsl__pantalla {
   color: var(--tinta);
   opacity: 0.75;
 }
+/* Por debajo del título de sección (.ip-h2, hasta 40px): el nombre es dato
+   del caso, no titular. */
 .ip-test__nombre {
-  margin-top: 30px !important;
-  font-size: clamp(30px, 2.8vw, 40px);
-  font-weight: 800;
-  line-height: 1.05;
-  letter-spacing: -0.035em;
+  margin-top: 24px !important;
+  font-size: clamp(22px, 1.9vw, 27px);
+  font-weight: 700;
+  line-height: 1.15;
+  letter-spacing: -0.02em;
   color: var(--ultramar);
 }
 .ip-test__firma {
@@ -2311,7 +2315,7 @@ body.ip-calendario-visible .ip-vsl__marco.is-flotante .ip-vsl__pantalla {
   flex-wrap: wrap;
   align-items: center;
   gap: 12px 22px;
-  margin-top: 32px;
+  margin-top: 28px;
 }
 .ip-test__mas {
   font-size: 14px;
