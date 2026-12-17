@@ -864,9 +864,13 @@
   inset: 0;
   z-index: 1;
   background: linear-gradient(180deg, rgba(43, 73, 214, 0.14), rgba(10, 18, 48, 0.4));
-  pointer-events: none;
+  /* Capta el clic en todo el cuadro: el sitio retoma el video y saca el
+     cartel. (Antes el clic atravesaba hasta el reproductor y el sitio no
+     se enteraba: el video seguía pero el cartel quedaba.) */
+  pointer-events: auto;
+  cursor: pointer;
 }
-/* El clic con mouse atraviesa el cartel y cae en el play del reproductor. */
+/* El cartel no capta clics: los recibe la capa de arriba. */
 .ip-sonido--retomar {
   pointer-events: none;
 }

@@ -1069,6 +1069,11 @@ const tilde = `<svg aria-hidden="true" viewBox="0 0 24 24" width="16" height="16
         sonido.classList.toggle("ip-sonido--retomar", replay);
         pantalla?.classList.toggle("is-detenido", replay);
       };
+      /* En pausa, un clic en cualquier parte del cuadro (la capa ::before) lo
+         retoma igual que el botón "Seguir viendo". */
+      pantalla?.addEventListener("click", (e) => {
+        if (cerrado && e.target === pantalla) sonido.click();
+      });
       cerrar?.addEventListener("click", () => {
         cerrado = true;
         flotar(false);
