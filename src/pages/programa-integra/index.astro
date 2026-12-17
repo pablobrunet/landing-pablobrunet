@@ -14,7 +14,7 @@
    frecuentes.
 
    Recorrido: hero (Día 0) → logos → video → álbum → el problema →
-   hoy y día 60 → cómo es estar adentro → resultados → garantía → testimonios (si hay) → quién → preguntas → cierre con el
+   hoy y día 60 → cómo es estar adentro → testimonios → resultados → garantía → quién → preguntas → cierre con el
    calendario (Primer paso).
    ===================================================================== */
 import "../../styles/integra-papel.css";
@@ -76,6 +76,22 @@ const giroFinal = [-1.1, 0.8, -0.5, 0.9, -0.8, 0.6];
 /* Partir "+70 h" en "+", 70 y " h": sólo el número cuenta. */
 const partirValor = (v: string) => v.match(/^(\D*)(\d+)(.*)$/);
 const flecha = `<svg aria-hidden="true" viewBox="0 0 24 24" width="19" height="19" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14M13 6l6 6-6 6"/></svg>`;
+const play = `<svg aria-hidden="true" viewBox="0 0 24 24" width="18" height="18" fill="currentColor"><path d="M8 5.5v13a1 1 0 0 0 1.5.86l11-6.5a1 1 0 0 0 0-1.72l-11-6.5A1 1 0 0 0 8 5.5Z"/></svg>`;
+/* Testimonios: una fila cada uno, alternando el lado del video. */
+const testimonios = d.testimonios.items;
+/* Cada testimonio con video se le describe a Google como VideoObject. */
+const videosEsquema = testimonios
+  .filter((t) => t.video && t.publicado)
+  .map((t) => ({
+    "@type": "VideoObject",
+    name: `Testimonio de ${t.nombre ?? t.empresa} (${t.empresa}) sobre el Programa INTEGRA`,
+    description: `${t.rubro}. ${t.nombre ? `${t.nombre}, de ${t.empresa}` : t.empresa}, cuenta cómo implementaron Inteligencia Artificial con el Programa INTEGRA${t.resultado ? `: ${t.resultado.antes ? `de ${t.resultado.antes} a ` : ""}${t.resultado.valor} ${t.resultado.texto}` : "."}`,
+    thumbnailUrl: t.portada ? canonica(t.portada.src) : undefined,
+    uploadDate: t.publicado,
+    duration: t.duracionIso,
+    embedUrl: t.video,
+    about: { "@id": ID.integra },
+  }));
 const tilde = `<svg aria-hidden="true" viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2.8" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12.5l4.2 4.2L19 7"/></svg>`;
 ---
 
@@ -99,6 +115,7 @@ const tilde = `<svg aria-hidden="true" viewBox="0 0 24 24" width="16" height="16
       audience: { "@type": "BusinessAudience", name: "PyMEs" },
     },
     preguntas(d.preguntas.items),
+    ...videosEsquema,
     migas([{ nombre: "Programa INTEGRA", ruta: "/programa-integra" }]),
   ]}
   waMensaje={integra.whatsapp.mensaje}
@@ -365,6 +382,88 @@ const tilde = `<svg aria-hidden="true" viewBox="0 0 24 24" width="16" height="16
         </div>
       </section>
 
+      <!-- ===================== 6c · TESTIMONIOS (videos de clientes) =====================
+           Una fila por caso, todas iguales: el video con la hoja celeste detrás
+           (como el VSL), cinta, sello y al lado la ficha. Alternan de lado.
+           El video se carga recién al hacer clic: hasta ahí, la portada. -->
+      {
+        testimonios.length > 0 && (
+          <section class="ip-sec ip-test ip-cuad cuad--centro" id="testimonios">
+            <div class="ip-wrap">
+              <header class="ip-cab ip-test__cab">
+                <p class="ip-kick">{d.testimonios.kicker}</p>
+                <h2 class="ip-h2">{d.testimonios.titulo}</h2>
+                <p class="ip-grande">{d.testimonios.subtitulo}</p>
+              </header>
+
+              <div class="ip-test__lista">
+                {testimonios.map((t, n) => (
+                  <article class:list={["ip-test__caso", n % 2 === 1 && "ip-test__caso--invertido"]} aria-labelledby={`ip-test-${n}`}>
+                    <div class="ip-test__marco rv">
+                      <div class="ip-test__hoja" aria-hidden="true" />
+                      <span class="ip-adh" aria-hidden="true" />
+                      {t.video ? (
+                        <div class="ip-test__pantalla" data-ip-test data-embed={t.video}>
+                          <button class="ip-test__portada" type="button" data-ip-test-play aria-label={`Ver el testimonio de ${t.nombre ?? t.empresa}, ${t.empresa}`}>
+                            {t.portada && (
+                              <Image src={t.portada} alt="" widths={[640, 960, 1280]} sizes="(max-width: 960px) 100vw, 680px" formats={["webp"]} loading="lazy" />
+                            )}
+                          </button>
+                        </div>
+                      ) : (
+                        <div class="ip-test__pantalla ip-test__pantalla--espera">
+                          <span class="ip-test__espera-logo"><img src={t.logo} alt="" loading="lazy" decoding="async" /></span>
+                          <span class="ip-test__espera-txt"><span aria-hidden="true" />{d.testimonios.pendiente}</span>
+                        </div>
+                      )}
+                      <div class="ip-sello ip-test__sello" aria-hidden="true">
+                        <svg viewBox="0 0 200 200">
+                          {/* Radio 68 (no 80 como en la garantía): el texto queda
+                              dentro del filete interno. textLength reparte las
+                              letras en toda la vuelta, sin hueco ni encime. */}
+                          <defs><path id={`ip-test-sello-${n}`} d="M100 100 m-68 0 a68 68 0 1 1 136 0 a68 68 0 1 1 -136 0"></path></defs>
+                          <text textLength="424" lengthAdjust="spacing"><textPath href={`#ip-test-sello-${n}`} textLength="424" lengthAdjust="spacing">{d.testimonios.sello}</textPath></text>
+                        </svg>
+                        <span class="ip-sello__centro">
+                          <span class="ip-sello__num">{d.testimonios.selloNumero}</span>
+                          <span class="ip-sello__pie">{d.testimonios.selloPie}</span>
+                        </span>
+                      </div>
+                    </div>
+
+                    <div class="ip-test__ficha rv">
+                      <div class="ip-test__empresa">
+                        <span class="ip-test__logo"><img src={t.logo} alt={t.empresa} loading="lazy" decoding="async" /></span>
+                        <span class="ip-test__rubro">
+                          <span class="ip-test__et">{t.rubro}</span>
+                          {t.detalle && <span class="ip-test__det">{t.detalle}</span>}
+                        </span>
+                      </div>
+                      <h3 class="ip-test__nombre" id={`ip-test-${n}`}>{t.nombre ?? t.empresa}</h3>
+                      {t.nombre && <p class="ip-test__firma">{t.empresa}</p>}
+                      {t.resultado && (
+                        <div class="ip-test__resultado">
+                          <p class="ip-test__valor">
+                            {t.resultado.antes && <s>{t.resultado.antes}</s>}
+                            {t.resultado.valor}
+                          </p>
+                          <p class="ip-test__txt">{t.resultado.texto}</p>
+                        </div>
+                      )}
+                      {t.video && (
+                        <button class="ip-cta ip-test__cta" type="button" data-ip-test-play>
+                          <Fragment set:html={play} /> {d.testimonios.boton}
+                        </button>
+                      )}
+                    </div>
+                  </article>
+                ))}
+              </div>
+            </div>
+          </section>
+        )
+      }
+
       <!-- ============================ 7 · RESULTADOS ============================ -->
       <section class="ip-sec ip-res ip-oscuro" id="resultados">
         <div class="ip-banda__fondo" aria-hidden="true"></div>
@@ -435,40 +534,6 @@ const tilde = `<svg aria-hidden="true" viewBox="0 0 24 24" width="16" height="16
           </div>
         </div>
       </section>
-
-      <!-- ============================ 10 · TESTIMONIOS (sólo si hay videos) ============================ -->
-      {
-        d.testimonios.items.length > 0 && (
-          <section class="ip-sec ip-test">
-            <div class="ip-banda__fondo" aria-hidden="true" />
-            <div class="ip-wrap">
-              <div class="ip-cab">
-                <p class="ip-kick">{d.testimonios.kicker}</p>
-                <h2 class="ip-h2">{d.testimonios.titulo}</h2>
-              </div>
-              <ul class="ip-test__fila">
-                {d.testimonios.items.map((t) => (
-                  <li class="rv">
-                    <div class="ip-test__video">
-                      <iframe
-                        src={t.video}
-                        title={`Testimonio de ${t.nombre}, ${t.empresa}`}
-                        loading="lazy"
-                        allow="autoplay; encrypted-media; picture-in-picture"
-                        allowfullscreen
-                      />
-                    </div>
-                    <p class="ip-test__quien">
-                      {t.nombre}
-                      <span>{t.empresa}</span>
-                    </p>
-                  </li>
-                ))}
-              </ul>
-            </div>
-          </section>
-        )
-      }
 
       <!-- ============================ 11 · QUIÉN ============================ -->
       <section class="ip-sec ip-quien ip-cuad cuad--der">
@@ -593,6 +658,86 @@ const tilde = `<svg aria-hidden="true" viewBox="0 0 24 24" width="16" height="16
       </section>
     </main>
   </div>
+
+  <script>
+    /* Testimonios: la portada es una imagen propia; al hacer clic se monta
+       el reproductor de Loom con autoplay y una lámina arriba que tapa el
+       título y el logo (como en el VSL). El botón de la ficha hace lo mismo
+       con el video de su fila. */
+    /* Un video a la vez, y nadie pierde dónde iba:
+       · Al darle play a un testimonio, si el VSL está flotando se cierra y
+         queda en pausa en su segundo (lo maneja el propio VSL).
+       · Si después vuelven al VSL y le dan play, el testimonio se pausa:
+         Loom no se puede pausar desde afuera, así que se anota en qué
+         segundo iba, se saca el reproductor y vuelve la portada. Al
+         tocarla, retoma desde ahí.
+       · Lo mismo si le dan play a otro testimonio. */
+    const pausarTestimonio = (pantalla: HTMLElement) => {
+      if (!pantalla.classList.contains("is-reproduciendo")) return;
+      const seg = Number(pantalla.dataset.t ?? 0) + (Date.now() - Number(pantalla.dataset.desde ?? Date.now())) / 1000;
+      pantalla.dataset.t = String(Math.floor(seg));
+      pantalla.querySelector("iframe")?.remove();
+      pantalla.querySelector(".ip-vsl__escudo")?.remove();
+      pantalla.classList.remove("is-reproduciendo");
+      const portada = pantalla.querySelector<HTMLElement>(".ip-test__portada");
+      if (portada) portada.hidden = false;
+    };
+    const pausarTestimonios = (salvo?: HTMLElement) =>
+      document.querySelectorAll<HTMLElement>("[data-ip-test].is-reproduciendo").forEach((p) => {
+        if (p !== salvo) pausarTestimonio(p);
+      });
+    const montarTestimonio = (pantalla: HTMLElement) => {
+      const embed = pantalla.dataset.embed;
+      if (!embed || pantalla.classList.contains("is-reproduciendo")) return;
+      pausarTestimonios(pantalla);
+      const url = new URL(embed);
+      url.searchParams.set("autoplay", "1");
+      url.searchParams.set("t", pantalla.dataset.t ?? "0");
+      pantalla.dataset.desde = String(Date.now());
+      const f = document.createElement("iframe");
+      f.title = "Testimonio en video";
+      f.allow = "autoplay; encrypted-media; picture-in-picture; fullscreen";
+      f.allowFullscreen = true;
+      f.referrerPolicy = "no-referrer";
+      f.src = url.toString();
+      const escudo = document.createElement("span");
+      escudo.className = "ip-vsl__escudo";
+      escudo.setAttribute("aria-hidden", "true");
+      const portada = pantalla.querySelector<HTMLElement>(".ip-test__portada");
+      if (portada) portada.hidden = true;
+      pantalla.append(f, escudo);
+      pantalla.classList.add("is-reproduciendo");
+      /* Si el VSL está flotando en la esquina, se cierra: queda en pausa. */
+      if (document.body.classList.contains("ip-video-flotante")) {
+        document.querySelector<HTMLButtonElement>("[data-ip-vsl-cerrar]")?.click();
+      }
+      f.focus();
+    };
+    /* Volver a darle play al VSL (su botón de sonido / retomar) pausa el
+       testimonio que esté sonando. */
+    document.addEventListener(
+      "click",
+      (e) => {
+        if ((e.target as Element | null)?.closest?.("[data-ip-sonido]")) pausarTestimonios();
+      },
+      true,
+    );
+    const iniciarTestimonios = () => {
+      document.querySelectorAll<HTMLButtonElement>("[data-ip-test-play]").forEach((b) => {
+        if (b.dataset.listo) return;
+        b.dataset.listo = "1";
+        b.addEventListener("click", () => {
+          const propia = b.closest<HTMLElement>("[data-ip-test]");
+          const pantalla = propia ?? b.closest(".ip-test__caso")?.querySelector<HTMLElement>("[data-ip-test]");
+          if (!pantalla) return;
+          if (!propia) pantalla.scrollIntoView({ behavior: "smooth", block: "center" });
+          montarTestimonio(pantalla);
+        });
+      });
+    };
+    iniciarTestimonios();
+    document.addEventListener("astro:page-load", iniciarTestimonios);
+  </script>
 </Base>
 
 <script>

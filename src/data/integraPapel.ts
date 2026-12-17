@@ -25,7 +25,7 @@
 
    PENDIENTES (no bloquean; mientras falten, la página sale sin ellos):
      · vsl.embed / vsl.portada  → URL del reproductor y foto a cámara
-     · testimonios               → array vacío = la sección no se publica
+     · testimonios               → video: null = lugar reservado («Próximamente»)
    En `npm run dev` cada pendiente se ve como una etiqueta punteada;
    en el build de producción no aparece nada.
 
@@ -33,16 +33,41 @@
    estructurados). Desde que reemplazó a /programa-integra va en false.
    ===================================================================== */
 
+import type { ImageMetadata } from "astro";
 import { integra2 } from "./integra2";
+import portadaDipora from "../assets/testimonios/dipora.jpg";
+import portadaMilman from "../assets/testimonios/estudio-milman.jpg";
+import portadaEfiplast from "../assets/testimonios/efiplast.jpg";
 
 const P = "/images/pablo";
 
 export interface Testimonio {
-  nombre: string;
+  /** null = todavía no se sabe quién habla (lugar reservado). */
+  nombre: string | null;
   empresa: string;
-  /** URL de embed del video vertical 4:5. */
-  video: string;
+  logo: string;
+  /** Rubro, en mayúsculas en el sello (como en «Lo que cambió»). */
+  rubro: string;
+  /** Qué se trabajó, debajo del rubro. */
+  detalle?: string;
+  /** El resultado del caso, «antes → ahora». Mismos datos que resultados. */
+  resultado?: { antes?: string; valor: string; texto: string };
+  /** URL de embed de Loom. Se carga recién al hacer clic (con autoplay):
+      hasta entonces se ve la portada. null = lugar reservado. */
+  video: string | null;
+  /** Portada propia (la miniatura de Loom, bajada al repo). */
+  portada?: ImageMetadata;
+  /** Duración en ISO 8601, sólo para Google: en la página no se muestra
+      (Pablo, 2026-12-16). */
+  duracionIso?: string;
+  /** Fecha de publicación en la página, para Google (AAAA-MM-DD). */
+  publicado?: string;
 }
+
+/* Mismos bloqueos que el VSL: sin barra superior, título, dueño, botón de
+   compartir ni velocidad. El autoplay se suma recién al hacer clic. */
+const loomTestimonio = (id: string) =>
+  `https://www.loom.com/embed/${id}?hide_owner=true&hide_share=true&hide_title=true&hideEmbedTopBar=true&hide_speed=true&skip_embed_eovn=true`;
 
 export const integraPapel = {
   borrador: false,
@@ -62,6 +87,7 @@ export const integraPapel = {
 
   nav: [
     { texto: "Cómo funciona", href: "#vsl" },
+    { texto: "Testimonios", href: "#testimonios" },
     { texto: "Resultados", href: "#resultados" },
     { texto: "Garantía", href: "#garantia" },
     { texto: "Preguntas", href: "#preguntas" },
@@ -325,11 +351,61 @@ export const integraPapel = {
     selloPie: "procesos en uso",
   },
 
+  /* Va entre «Cómo es estar adentro» y «Lo que cambió en otras empresas»
+     (Pablo, 2026-12-15). Videos de Loom. */
   testimonios: {
     kicker: "Testimonios",
-    titulo: "Lo que cambió en sus empresas.",
-    /** Vacío = la sección no se publica. */
-    items: [] as Testimonio[],
+    titulo: "Historias reales de dueños de PyMEs que ya aplican el método.",
+    subtitulo:
+      "Dueños y equipos que ya pasaron por el programa cuentan qué hicieron, cómo lo trabajaron y qué cambió en su empresa.",
+    sello: "TESTIMONIO · PROGRAMA INTEGRA · ",
+    selloNumero: "60",
+    selloPie: "días",
+    boton: "Ver el testimonio",
+    pendiente: "Video en camino",
+    /** Cada uno en su fila, todas del mismo tamaño. Vacío = la sección
+        no se publica. video: null = el marco queda con «Video en camino». */
+    items: [
+      /* Orden de Pablo (2026-12-15): Diporá primero (la empresa más cercana
+         al cliente que se busca), después Milman y al final Efiplast. Las
+         filas alternan: video a la izquierda, a la derecha, a la izquierda. */
+      {
+        nombre: "Lucas Longhi, Horacio Ceballos y Georgina Giles",
+        empresa: "Diporá",
+        logo: "/images/empresas/dipora.png",
+        rubro: "Distribuidora de alimentos",
+        detalle: "Tablero para cada vendedor",
+        resultado: { antes: "40", valor: "10", texto: "consultas por día de los vendedores a la oficina. Cada uno sigue lo suyo en su tablero." },
+        video: loomTestimonio("a96edbd6a943439ab4fc65814e3ac3a4"),
+        portada: portadaDipora,
+        duracionIso: "PT15M5S",
+        publicado: "2026-12-17",
+      },
+      {
+        nombre: "José Luis Díaz",
+        empresa: "Estudio Milman & Asociados",
+        logo: "/images/empresas/estudio-milman.png",
+        rubro: "Estudio contable",
+        detalle: "De un proceso a todo el estudio",
+        resultado: { antes: "160 h", valor: "90 h", texto: "por mes en cargar y controlar comprobantes." },
+        video: loomTestimonio("c69eacbb290743cf8ee7215f59e7437b"),
+        portada: portadaMilman,
+        duracionIso: "PT13M46S",
+        publicado: "2026-12-15",
+      },
+      {
+        nombre: "Matías Bernia",
+        empresa: "Efiplast",
+        logo: "/images/empresas/efiplast.png",
+        rubro: "Fábrica de plásticos",
+        detalle: "Tablero de producción",
+        resultado: { valor: "20 %", texto: "del tiempo de máquina se perdía. Hoy lo ven en su tablero." },
+        video: loomTestimonio("51dc1095aee5491293553521db39cd27"),
+        portada: portadaEfiplast,
+        duracionIso: "PT15M52S",
+        publicado: "2026-12-16",
+      },
+    ] as Testimonio[],
   },
 
   quien: {

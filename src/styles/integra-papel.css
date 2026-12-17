@@ -216,7 +216,7 @@
    Una sola lista para todas las piezas de la página. */
 .ip
   :is(.ip-cta, .ip-hero__hoja, .ip-hero__kick, .ip-frame, .ip-hoja__atras, .ip-hoja__cara,
-    .ip-vsl__fondo, .ip-vsl__pantalla, .ip-test__video, .ip-paso__meta,
+    .ip-vsl__fondo, .ip-vsl__pantalla, .ip-test__pantalla, .ip-paso__meta,
     .ip-certificado, .ip-cierre__et, .ip-cal__papel, .ip-cal__papel iframe) {
   border-radius: var(--radio);
 }
@@ -854,58 +854,45 @@
   pointer-events: none;
 }
 /* Video en pausa (se cerró la ventana flotante): atrás queda el cuadro donde
-   iba, con un velo azul suave, y adelante una tarjeta de papel para seguir. */
+   iba, con el mismo velo azul del cartel inicial, y adelante el mismo cartel
+   (azul translúcido, línea chica arriba, ícono en un círculo fino y la acción
+   en negrita), con el play en lugar del parlante (2026-12-15: antes era una
+   tarjeta blanca, de otro estilo que el botón del primer play). */
 .ip-vsl__pantalla.is-detenido::before {
   content: "";
   position: absolute;
   inset: 0;
   z-index: 1;
-  background: linear-gradient(180deg, rgba(10, 18, 48, 0.28), rgba(10, 18, 48, 0.55));
+  background: linear-gradient(180deg, rgba(43, 73, 214, 0.14), rgba(10, 18, 48, 0.4));
   pointer-events: none;
 }
-.ip-sonido--retomar {
-  gap: 4px;
-  min-width: 232px;
-  padding: 22px 34px 24px;
-  background: var(--g-blanco);
-  color: var(--noche);
-  border: 1px solid rgba(10, 18, 48, 0.08);
-  box-shadow: 0 2px 4px rgba(10, 18, 48, 0.12), 0 26px 44px -16px rgba(10, 18, 48, 0.6);
-}
-/* El clic con mouse atraviesa la tarjeta y cae en el play del reproductor. */
+/* El clic con mouse atraviesa el cartel y cae en el play del reproductor. */
 .ip-sonido--retomar {
   pointer-events: none;
 }
 .ip-vsl__pantalla.is-detenido:hover .ip-sonido--retomar {
-  transform: translate(-50%, -50%) scale(1.03);
-}
-.ip-vsl__pantalla.is-detenido:hover .ip-sonido--retomar svg[data-ip-ico-play] {
-  transform: scale(1.06);
+  transform: translate(-50%, -50%) scale(1.04);
+  background: linear-gradient(180deg, rgba(58, 88, 232, 0.86), rgba(43, 73, 214, 0.9));
 }
 .ip-sonido--retomar .ip-sonido__t:first-child {
-  font-size: 12px;
+  font-size: 0.68em;
   font-weight: 600;
-  letter-spacing: 0.06em;
+  letter-spacing: 0.1em;
   text-transform: uppercase;
-  color: var(--tinta);
-  opacity: 0.8;
+  font-variant-numeric: tabular-nums;
+  opacity: 0.82;
 }
 .ip-sonido--retomar svg[data-ip-ico-play] {
   box-sizing: border-box;
-  width: 64px;
-  height: 64px;
-  margin: 8px 0 6px;
-  padding: 19px 16px 19px 21px;
+  width: clamp(48px, 6vw, 64px);
+  height: clamp(48px, 6vw, 64px);
+  /* Relleno parejo: el dibujo del triángulo ya viene corrido a la derecha
+     dentro de su cuadro, lo justo para que se vea centrado. */
+  padding: clamp(12px, 1.5vw, 17px);
+  margin: 2px 0;
+  border: 1.5px solid rgba(255, 255, 255, 0.45);
   border-radius: 50%;
-  background: var(--azul);
-  color: #fff;
-  box-shadow: 0 8px 18px -8px rgba(43, 73, 214, 0.7);
-  transition: transform 0.25s var(--ease);
-}
-.ip-sonido--retomar .ip-sonido__t:last-child {
-  font-size: clamp(16px, 1.6vw, 19px);
-  font-weight: 700;
-  color: var(--noche);
+  background: rgba(255, 255, 255, 0.1);
 }
 .ip-sonido:hover {
   transform: translate(-50%, -50%) scale(1.04);
@@ -944,16 +931,15 @@
     padding: 8px;
   }
   .ip-vsl__marco:not(.is-flotante) .ip-sonido--retomar {
-    min-width: 0;
     width: max-content;
-    gap: 2px;
-    padding: 10px 20px 12px;
+    gap: 4px;
+    padding: 9px 16px 10px;
+    font-size: 12.5px;
   }
   .ip-vsl__marco:not(.is-flotante) .ip-sonido--retomar svg[data-ip-ico-play] {
-    width: 44px;
-    height: 44px;
-    margin: 4px 0 2px;
-    padding: 13px 11px 13px 15px;
+    width: 36px;
+    height: 36px;
+    padding: 9px;
   }
 }
 
@@ -1723,6 +1709,7 @@ body.ip-calendario-visible .ip-vsl__marco.is-flotante .ip-vsl__pantalla {
 .ip-cifra__logo {
   flex: none;
   display: grid;
+  grid-template: minmax(0, 1fr) / minmax(0, 1fr);
   place-items: center;
   width: 92px;
   height: 50px;
@@ -1735,8 +1722,8 @@ body.ip-calendario-visible .ip-vsl__marco.is-flotante .ip-vsl__pantalla {
 }
 .ip-cifra__logo img {
   display: block;
-  max-width: 100%;
-  max-height: 100%;
+  width: 100%;
+  height: 100%;
   object-fit: contain;
 }
 .ip-cifra__logo-txt {
@@ -2023,45 +2010,353 @@ body.ip-calendario-visible .ip-vsl__marco.is-flotante .ip-vsl__pantalla {
 }
 
 /* ============================== 10 · TESTIMONIOS ============================== */
+/* Testimonios (2026-12-15): una de las secciones que más pesa, porque es
+   la que da autoridad. Papel con cuadrícula; cada caso en su fila, el video con
+   la hoja celeste detrás (como el VSL), cinta y sello de testimonio, y al
+   lado la ficha del caso con su resultado. Las filas alternan de lado. */
 .ip-test {
-  padding: 124px 0 132px;
+  padding: 112px 0 132px;
+  /* Arranca en el hueso de la sección de arriba y pasa, de a poco y a lo
+     largo de varios cientos de píxeles, a un celeste claro de la misma
+     familia que la hoja de los videos. Es un velo transparente: el grano
+     del papel se sigue viendo y no queda corte con la sección anterior. */
+  background: linear-gradient(
+    180deg,
+    rgba(214, 228, 246, 0) 0,
+    rgba(214, 228, 246, 0.12) 180px,
+    rgba(214, 228, 246, 0.32) 400px,
+    rgba(214, 228, 246, 0.58) 700px,
+    rgba(210, 224, 244, 0.82) 100%
+  );
 }
-.ip-test .ip-banda__fondo {
-  background: var(--g-niebla);
+/* La cuadrícula viene de la sección de arriba sin cortarse (esa sección
+   ya no la apaga en su borde de abajo) y cambia de tinta a medida que el
+   fondo se vuelve celeste:
+   · ::before, azul como en el resto: arranca pegada a la de arriba, con el
+     mismo perfil (fuerte a la derecha, cada vez más leve a la izquierda),
+     y se apaga hacia abajo.
+   · ::after, blanca: sobre celeste una línea azul casi no se ve. Aparece
+     cuando la azul se va y cubre el resto, más leve hacia la izquierda. */
+.ip-exp.ip-cuad:has(+ .ip-test)::before {
+  --borde-suave: linear-gradient(180deg, transparent 0, #000 70px, #000 100%);
 }
-.ip-test .ip-kick {
-  color: var(--ultramar);
+.ip-test.ip-cuad::before,
+.ip-test.ip-cuad::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  z-index: 0;
+  pointer-events: none;
+  background: url("/images/integra-papel/cuadricula.svg") 0 0 / 26px 26px repeat;
+  opacity: 0.85;
+  -webkit-mask-composite: source-in;
+  mask-composite: intersect;
 }
-.ip-test__fila {
+.ip-test.ip-cuad::before {
+  -webkit-mask-image: linear-gradient(180deg, #000 0, #000 160px, transparent 680px),
+    linear-gradient(270deg, #000 25%, transparent 85%);
+  mask-image: linear-gradient(180deg, #000 0, #000 160px, transparent 680px),
+    linear-gradient(270deg, #000 25%, transparent 85%);
+}
+.ip-test.ip-cuad::after {
+  background-image: url("/images/integra-papel/cuadricula-blanca.svg");
+  -webkit-mask-image: linear-gradient(180deg, transparent 0, transparent 220px, #000 720px, #000 calc(100% - 80px), transparent 100%),
+    linear-gradient(270deg, #000 20%, rgba(0, 0, 0, 0.3) 90%);
+  mask-image: linear-gradient(180deg, transparent 0, transparent 220px, #000 720px, #000 calc(100% - 80px), transparent 100%),
+    linear-gradient(270deg, #000 20%, rgba(0, 0, 0, 0.3) 90%);
+}
+.ip-test__lista {
   display: grid;
-  grid-template-columns: repeat(3, minmax(0, 1fr));
-  gap: 30px;
-  margin-top: 48px;
-  padding: 0;
-  list-style: none;
+  gap: 128px;
+  margin-top: 72px;
 }
-.ip-test__video {
+.ip-test__caso {
+  display: grid;
+  grid-template-columns: minmax(0, 1.32fr) minmax(0, 1fr);
+  align-items: center;
+  gap: 72px;
+}
+/* Fila del medio: la ficha a la izquierda y el video a la derecha. El sello
+   pasa a la esquina de arriba a la izquierda, del lado de afuera. */
+.ip-test__caso--invertido {
+  grid-template-columns: minmax(0, 1fr) minmax(0, 1.32fr);
+}
+.ip-test__caso--invertido .ip-test__marco {
+  order: 2;
+}
+.ip-test__caso--invertido .ip-test__hoja {
+  transform: rotate(1.6deg);
+}
+.ip .ip-test__caso--invertido .ip-test__sello {
+  right: auto;
+  left: -52px;
+}
+.ip-test__marco {
   position: relative;
-  aspect-ratio: 4 / 5;
-  background: var(--g-ultramar);
-  box-shadow: var(--s-pesado);
+  aspect-ratio: 16 / 9;
+}
+.ip-test__hoja {
+  position: absolute;
+  left: -3%;
+  top: 5%;
+  width: 104%;
+  height: 98%;
+  /* Un punto más intensa que la del VSL: el fondo de acá ya es celeste. */
+  background: linear-gradient(160deg, #c4d7f1 0%, #b3cbed 100%);
+  transform: rotate(-1.6deg);
+}
+.ip-test__marco .ip-adh {
+  top: -13px;
+  left: 50%;
+  margin-left: -46px;
+  transform: rotate(-3deg);
+  z-index: 4;
+}
+.ip-test__pantalla {
+  position: absolute;
+  inset: 0;
+  z-index: 2;
+  background: var(--noche);
+  border: 7px solid var(--noche);
+  box-shadow: 0 2px 4px rgba(10, 18, 48, 0.12), 0 36px 60px -22px rgba(10, 18, 48, 0.6);
   overflow: hidden;
 }
-.ip-test__video iframe {
+.ip-test__pantalla iframe {
   position: absolute;
   inset: 0;
   width: 100%;
   height: 100%;
   border: 0;
 }
-.ip-test__quien {
-  margin-top: 14px !important;
-  font-weight: 700;
-}
-.ip-test__quien span {
+/* La portada es un botón: toda la imagen se puede tocar. */
+.ip-test__portada {
+  position: absolute;
+  inset: 0;
   display: block;
-  font-weight: 400;
+  width: 100%;
+  height: 100%;
+  padding: 0;
+  border: 0;
+  background: none;
+  cursor: pointer;
+}
+.ip-test__portada[hidden] {
+  display: none;
+}
+.ip-test__portada img {
+  display: block;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  transition: transform 0.6s var(--ease), filter 0.6s var(--ease);
+}
+.ip-test__portada:hover img,
+.ip-test__portada:focus-visible img {
+  transform: scale(1.025);
+  filter: brightness(1.03);
+}
+.ip-test__portada:focus-visible {
+  outline: 3px solid var(--azul);
+  outline-offset: -3px;
+}
+/* Sello de testimonio: el mismo de la garantía, más chico y apoyado en la
+   esquina del video. */
+.ip .ip-test__sello {
+  position: absolute;
+  z-index: 5;
+  top: -60px;
+  right: -52px;
+  width: 148px;
+  background: var(--blanco);
+  pointer-events: none;
+}
+.ip-test__sello text {
+  font-size: 15px;
+  letter-spacing: 0;
+}
+/* El centro va un poco más chico que el aro interno del texto, con aire
+   parejo arriba y abajo. */
+.ip-test__sello .ip-sello__num {
+  font-size: 48px;
+  line-height: 0.85;
+}
+.ip-test__sello .ip-sello__pie {
+  margin-top: 4px;
+  font-size: 12.5px;
+}
+
+/* Ficha del caso. */
+.ip-test__empresa {
+  display: flex;
+  align-items: center;
+  gap: 14px;
+  min-width: 0;
+}
+.ip-test__logo {
+  flex: none;
+  display: grid;
+  grid-template: minmax(0, 1fr) / minmax(0, 1fr);
+  place-items: center;
+  width: 112px;
+  height: 60px;
+  padding: 8px 10px;
+  box-sizing: border-box;
+  border-radius: var(--radio);
+  background: url("/images/integra-papel/placa-blanca.svg") 0 0 / 100% 100% no-repeat;
+  box-shadow: 0 1px 2px rgba(10, 18, 48, 0.08), 0 10px 20px -12px rgba(10, 18, 48, 0.4);
+}
+.ip-test__ficha .ip-test__logo {
+  width: 168px;
+  height: 72px;
+  padding: 6px 10px;
+}
+/* Alto y ancho fijos al recuadro: con max-height solo, un logo apaisado con
+   leyenda (Diporá) crecía por el ancho y se salía por abajo. */
+.ip-test__logo img {
+  display: block;
+  width: 100%;
+  height: 100%;
+  object-fit: contain;
+}
+.ip-test__rubro {
+  display: grid;
+  gap: 4px;
+  min-width: 0;
+  text-transform: uppercase;
+  line-height: 1.25;
+}
+.ip-test__et {
+  font-size: 12.5px;
+  font-weight: 800;
+  letter-spacing: 0.09em;
+  color: var(--azul);
+}
+.ip-test__det {
+  font-size: 11px;
+  font-weight: 600;
+  letter-spacing: 0.06em;
   color: var(--tinta);
+  opacity: 0.75;
+}
+.ip-test__nombre {
+  margin-top: 30px !important;
+  font-size: clamp(30px, 2.8vw, 40px);
+  font-weight: 800;
+  line-height: 1.05;
+  letter-spacing: -0.035em;
+  color: var(--ultramar);
+}
+.ip-test__firma {
+  margin-top: 6px !important;
+  font-size: 17px;
+  color: var(--tinta);
+}
+.ip-test__resultado {
+  margin-top: 26px;
+  padding-top: 22px;
+  border-top: 1px solid rgba(20, 36, 92, 0.16);
+}
+.ip-test__valor {
+  font-size: clamp(44px, 4vw, 58px);
+  font-weight: 800;
+  line-height: 0.95;
+  letter-spacing: -0.05em;
+  color: var(--azul);
+  white-space: nowrap;
+}
+.ip-test__valor s {
+  margin-right: 0.22em;
+  font-size: 0.4em;
+  font-weight: 700;
+  letter-spacing: 0;
+  color: var(--tinta);
+  opacity: 0.5;
+  text-decoration-thickness: 2px;
+}
+.ip-test__txt {
+  max-width: 330px;
+  margin-top: 10px !important;
+  font-size: 16px;
+  line-height: 1.45;
+  color: var(--tinta);
+}
+.ip-test__cta {
+  margin-top: 32px;
+  border: 0;
+  cursor: pointer;
+  font-family: inherit;
+}
+
+/* Marco reservado mientras no llega el video: misma pantalla, con el logo
+   de la empresa y «Video en camino». */
+.ip-test__pantalla--espera {
+  display: grid;
+  place-content: center;
+  justify-items: center;
+  gap: 18px;
+  background: var(--g-ultramar);
+}
+.ip-test__espera-logo {
+  display: grid;
+  place-items: center;
+  width: 190px;
+  height: 92px;
+  padding: 12px 16px;
+  box-sizing: border-box;
+  border-radius: var(--radio);
+  background: url("/images/integra-papel/placa-blanca.svg") 0 0 / 100% 100% no-repeat;
+  box-shadow: 0 14px 28px -14px rgba(0, 0, 0, 0.6);
+}
+.ip-test__espera-logo img {
+  display: block;
+  max-width: 100%;
+  max-height: 100%;
+  object-fit: contain;
+}
+.ip-test__espera-txt {
+  display: inline-flex;
+  align-items: center;
+  gap: 9px;
+  font-size: 12.5px;
+  font-weight: 700;
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+  color: var(--celeste);
+}
+.ip-test__espera-txt span {
+  width: 8px;
+  height: 8px;
+  border: 2px solid var(--celeste);
+  border-radius: 50%;
+}
+@media (max-width: 960px) {
+  .ip-test__lista {
+    gap: 96px;
+  }
+  .ip-test__caso,
+  .ip-test__caso--invertido {
+    grid-template-columns: 1fr;
+    gap: 56px;
+  }
+  .ip-test__caso--invertido .ip-test__marco {
+    order: 0;
+  }
+  .ip .ip-test__caso--invertido .ip-test__sello {
+    left: auto;
+    right: -6px;
+  }
+  .ip .ip-test__sello {
+    top: -48px;
+    right: -6px;
+    width: 120px;
+    box-shadow: inset 0 0 0 5px var(--blanco), inset 0 0 0 6.5px var(--azul);
+  }
+  .ip-test__sello .ip-sello__num {
+    font-size: 38px;
+  }
+  .ip-test__sello .ip-sello__pie {
+    font-size: 10.5px;
+  }
 }
 
 /* ============================== 11 · QUIÉN ============================== */
@@ -2069,9 +2364,6 @@ body.ip-calendario-visible .ip-vsl__marco.is-flotante .ip-vsl__pantalla {
    deja 112 px y la siguiente suma sólo 40. */
 .ip-quien {
   padding: 40px 0 112px;
-}
-.ip-test + .ip-quien {
-  padding-top: 112px;
 }
 .ip-quien__in {
   display: grid;
@@ -2800,9 +3092,6 @@ body.ip-calendario-visible .wa {
   .ip-quien {
     padding: 40px 0 80px;
   }
-  .ip-test + .ip-quien {
-    padding-top: 80px;
-  }
   .ip-escalera {
     grid-template-columns: 1fr;
     gap: 26px;
@@ -2826,9 +3115,6 @@ body.ip-calendario-visible .wa {
   }
   .ip-sello__pie {
     font-size: 11px;
-  }
-  .ip-test__fila {
-    grid-template-columns: 1fr;
   }
   .ip-quien__in {
     gap: 40px;
