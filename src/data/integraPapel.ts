@@ -45,6 +45,14 @@ export interface Testimonio {
   /** Ancla estable del caso (/programa-integra#testimonio-…). Está en los
       Destacados de LinkedIn: no se cambia. */
   ancla: string;
+  /** Página propia del caso: /programa-integra/testimonio/<slug>. Es el
+      enlace para LinkedIn (Destacados) y mensajes: ahí el «#» y el
+      «?testimonio=» se pierden porque LinkedIn usa la dirección oficial
+      de la página. Una vez publicado, no se cambia. */
+  slug: string;
+  /** Qué hizo la empresa, en dos o tres frases, para la página propia.
+      Sólo datos confirmados (los mismos de la ficha). */
+  resumen: string;
   /** null = todavía no se sabe quién habla (lugar reservado). */
   nombre: string | null;
   empresa: string;
@@ -366,6 +374,15 @@ export const integraPapel = {
     selloPie: "días",
     boton: "Ver el testimonio",
     pendiente: "Video en camino",
+    /** Enlace chico junto al botón de cada caso → su página propia. */
+    verMas: "Ver más",
+    /** Página propia de cada caso (/programa-integra/testimonio/<slug>). */
+    pagina: {
+      kicker: "Testimonio · Programa INTEGRA",
+      otros: "Otros testimonios",
+      todos: "Ver todos los testimonios",
+      conocer: "Conocer el Programa INTEGRA",
+    },
     /** Cada uno en su fila, todas del mismo tamaño. Vacío = la sección
         no se publica. video: null = el marco queda con «Video en camino». */
     items: [
@@ -376,6 +393,9 @@ export const integraPapel = {
         nombre: "Lucas Longhi, Horacio Ceballos y Georgina Giles",
         empresa: "Diporá",
         ancla: "testimonio-dipora",
+        slug: "dipora",
+        resumen:
+          "Diporá es una distribuidora de alimentos. Con el Programa INTEGRA armaron un tablero para cada vendedor y hoy estiman un ahorro de 80 horas por mes en consultas y reuniones entre los vendedores y la oficina. En el video, Lucas, Horacio y Georgina cuentan qué hicieron, cómo lo trabajaron con el equipo y qué cambió en la empresa.",
         logo: "/images/empresas/dipora.png",
         rubro: "Distribuidora de alimentos",
         detalle: "Tablero para cada vendedor",
@@ -389,6 +409,9 @@ export const integraPapel = {
         nombre: "José Luis Díaz",
         empresa: "Estudio Milman & Asociados",
         ancla: "testimonio-milman",
+        slug: "estudio-milman",
+        resumen:
+          "Estudio Milman & Asociados es un estudio contable. Arrancaron con el Programa INTEGRA por un proceso y lo llevaron a todo el estudio: hoy tienen más de 25 tareas automatizadas en curso y más de 70 horas liberadas por mes. En el video, José Luis cuenta qué hicieron, cómo lo trabajaron con el equipo y qué cambió en el estudio.",
         logo: "/images/empresas/estudio-milman.png",
         rubro: "Estudio contable",
         detalle: "De un proceso a todo el estudio",
@@ -402,6 +425,9 @@ export const integraPapel = {
         nombre: "Matías Bernia",
         empresa: "Efiplast",
         ancla: "testimonio-efiplast",
+        slug: "efiplast",
+        resumen:
+          "Efiplast es una fábrica de plásticos. Con el Programa INTEGRA armaron un tablero de producción: el 20 % del tiempo de máquina se perdía y hoy lo ven en su tablero. En el video, Matías cuenta qué hicieron, cómo lo trabajaron con el equipo y qué cambió en la fábrica.",
         logo: "/images/empresas/efiplast.png",
         rubro: "Fábrica de plásticos",
         detalle: "Tablero de producción",

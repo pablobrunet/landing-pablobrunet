@@ -2300,10 +2300,33 @@ body.ip-calendario-visible .ip-vsl__marco.is-flotante .ip-vsl__pantalla {
   color: var(--tinta);
 }
 .ip-test__cta {
-  margin-top: 32px;
   border: 0;
   cursor: pointer;
   font-family: inherit;
+}
+/* Botón del video y, al lado, «Ver más» (página propia del caso): chico,
+   en tinta y con subrayado leve para que no compita con el botón. */
+.ip-test__acciones {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 12px 22px;
+  margin-top: 32px;
+}
+.ip-test__mas {
+  font-size: 14px;
+  font-weight: 600;
+  color: var(--tinta);
+  opacity: 0.75;
+  text-decoration: underline;
+  text-decoration-color: rgba(20, 36, 92, 0.3);
+  text-underline-offset: 4px;
+  transition: opacity 0.2s var(--ease), color 0.2s var(--ease);
+}
+.ip-test__mas:hover {
+  opacity: 1;
+  color: var(--azul);
+  text-decoration-color: currentColor;
 }
 
 /* Marco reservado mientras no llega el video: misma pantalla, con el logo

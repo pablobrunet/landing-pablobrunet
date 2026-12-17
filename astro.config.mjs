@@ -20,7 +20,7 @@ const EXCLUIDAS_DEL_SITEMAP = (ruta) =>
    '/programa-integra/gracias'].includes(ruta) ||
   // URLs viejas que sólo redirigen (ver `redirects` más abajo).
   ruta.startsWith('/blog/') && !FECHAS_BLOG[ruta] ||
-  ['/integra', '/integra/gracias', '/metodo-integra',
+  ['/integra', '/integra/gracias', '/metodo-integra', '/programa-integra/testimonio',
    '/servicios/estrategia-e-implementacion-de-ia',
    '/servicios/metodo-integra'].includes(ruta);
 
@@ -65,6 +65,9 @@ export default defineConfig({
     '/servicios/estrategia-e-implementacion-de-ia': '/programa-integra',
     '/servicios/metodo-integra': '/programa-integra',
     '/metodo-integra': '/programa-integra',
+    // Cada testimonio tiene su página en /programa-integra/testimonio/<caso>;
+    // la carpeta sola lleva a la lista de testimonios de la landing.
+    '/programa-integra/testimonio': '/programa-integra#testimonios',
     // Artículos que estuvieron publicados y salieron del blog (no son IA
     // aplicada a PyMEs): van al índice del blog en lugar de dar 404.
     '/blog/arca-condicion-iva-factura-electronica-diciembre-2026': '/blog',

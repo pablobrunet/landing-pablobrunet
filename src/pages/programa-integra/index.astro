@@ -451,9 +451,14 @@ const tilde = `<svg aria-hidden="true" viewBox="0 0 24 24" width="16" height="16
                         </div>
                       )}
                       {t.video && (
-                        <button class="ip-cta ip-test__cta" type="button" data-ip-test-play>
-                          <Fragment set:html={play} /> {d.testimonios.boton}
-                        </button>
+                        <div class="ip-test__acciones">
+                          <button class="ip-cta ip-test__cta" type="button" data-ip-test-play>
+                            <Fragment set:html={play} /> {d.testimonios.boton}
+                          </button>
+                          {/* Discreto a propósito: la página propia es sobre todo
+                              para los Destacados de LinkedIn. */}
+                          <a class="ip-test__mas" href={`/programa-integra/testimonio/${t.slug}`} aria-label={`${d.testimonios.verMas} sobre el testimonio de ${t.empresa}`}>{d.testimonios.verMas}</a>
+                        </div>
                       )}
                     </div>
                   </article>
