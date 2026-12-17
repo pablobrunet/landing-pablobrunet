@@ -148,6 +148,25 @@ const tilde = `<svg aria-hidden="true" viewBox="0 0 24 24" width="16" height="16
           </article>
 
           {
+            t.frases && t.frases.length > 0 && (
+              <section class="ip-caso__frases" aria-labelledby="ip-caso-frases">
+                <p class="ip-kick" id="ip-caso-frases">{d.testimonios.pagina.frases}</p>
+                <div class="ip-caso__frases-lista">
+                  {t.frases.map((f) => (
+                    <figure class="ip-caso__frase">
+                      <p class="ip-caso__frase-et">{f.tipo} · {f.quien}</p>
+                      {f.titulo && <h3 class="ip-caso__frase-tit">{f.titulo}</h3>}
+                      <blockquote>
+                        <p>«{f.texto}»</p>
+                      </blockquote>
+                    </figure>
+                  ))}
+                </div>
+              </section>
+            )
+          }
+
+          {
             otros.length > 0 && (
               <nav class="ip-caso__otros" aria-labelledby="ip-caso-otros">
                 <p class="ip-kick" id="ip-caso-otros">{d.testimonios.pagina.otros}</p>
@@ -225,6 +244,42 @@ const tilde = `<svg aria-hidden="true" viewBox="0 0 24 24" width="16" height="16
   .ip-caso .ip-test__cta {
     margin-top: 32px;
   }
+  .ip-caso__frases {
+    margin-top: 112px;
+  }
+  .ip-caso__frases-lista {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(320px, 1fr));
+    gap: 24px;
+    margin-top: 18px;
+  }
+  .ip-caso__frase {
+    display: flex;
+    flex-direction: column;
+    gap: 12px;
+    padding: 30px 32px 32px;
+    border-radius: var(--radio);
+    background: rgba(255, 255, 255, 0.72);
+    box-shadow: 0 1px 2px rgba(10, 18, 48, 0.08), 0 14px 28px -18px rgba(10, 18, 48, 0.45);
+  }
+  .ip-caso__frase-et {
+    font-size: 12px;
+    font-weight: 700;
+    letter-spacing: 0.08em;
+    text-transform: uppercase;
+    color: var(--azul);
+  }
+  .ip-caso__frase-tit {
+    font-size: 19px;
+    line-height: 1.3;
+    font-weight: 700;
+    color: var(--ultramar);
+  }
+  .ip-caso__frase blockquote p {
+    font-size: 18px;
+    line-height: 1.55;
+    color: var(--tinta);
+  }
   .ip-caso__otros {
     margin-top: 112px;
   }
@@ -301,8 +356,15 @@ const tilde = `<svg aria-hidden="true" viewBox="0 0 24 24" width="16" height="16
     .ip-caso .ip-caso__caso {
       margin-top: 56px;
     }
-    .ip-caso__otros {
+    .ip-caso__otros,
+    .ip-caso__frases {
       margin-top: 80px;
+    }
+    .ip-caso__frases-lista {
+      grid-template-columns: 1fr;
+    }
+    .ip-caso__frase {
+      padding: 24px 22px 26px;
     }
   }
 </style>

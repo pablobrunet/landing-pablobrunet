@@ -73,6 +73,10 @@ export interface Testimonio {
   duracionIso?: string;
   /** Fecha de publicación en la página, para Google (AAAA-MM-DD). */
   publicado?: string;
+  /** Frases textuales del video, sólo en la página propia del caso. Sin
+      minuto ni enlace al video (Pablo, 2026-12-17). Primero el resultado,
+      después la experiencia. titulo: aclara a qué se refiere la frase. */
+  frases?: { tipo: "Resultado" | "Experiencia"; quien: string; texto: string; titulo?: string }[];
 }
 
 /* Mismos bloqueos que el VSL: sin barra superior, título, dueño, botón de
@@ -379,6 +383,7 @@ export const integraPapel = {
     /** Página propia de cada caso (/programa-integra/testimonio/<slug>). */
     pagina: {
       kicker: "Testimonio · Programa INTEGRA",
+      frases: "En sus palabras",
       otros: "Otros testimonios",
       todos: "Ver todos los testimonios",
       conocer: "Conocer el Programa INTEGRA",
@@ -404,6 +409,20 @@ export const integraPapel = {
         portada: portadaDipora,
         duracionIso: "PT15M5S",
         publicado: "2026-12-17",
+        frases: [
+          {
+            tipo: "Resultado",
+            quien: "Equipo de Diporá",
+            titulo: "Identificar tareas para después automatizarlas",
+            texto: "Hizo que en muchas tareas podamos ser mucho más eficientes.",
+          },
+          {
+            tipo: "Experiencia",
+            quien: "Lucas Longhi",
+            texto:
+              "Ver los resultados y pronto tener alguna resolución práctica que se pueda aplicar en el negocio y que nosotros por ahí no la hubiésemos imaginado o que no la hubiésemos aprendido solo, porque implica mucho de jugar sin una guía, que es más complejo.",
+          },
+        ],
       },
       {
         nombre: "José Luis Díaz",
@@ -420,6 +439,20 @@ export const integraPapel = {
         portada: portadaMilman,
         duracionIso: "PT13M46S",
         publicado: "2026-12-15",
+        frases: [
+          {
+            tipo: "Resultado",
+            quien: "José Luis Díaz",
+            titulo: "De horas a menos de cinco minutos para detectar un error de configuración",
+            texto: "Ahora, en menos de cinco minutos detectamos el error rápidamente.",
+          },
+          {
+            tipo: "Experiencia",
+            quien: "José Luis Díaz",
+            texto:
+              "Nos ayudó mucho hasta reorganizarnos internamente y obviamente salieron un montón de tareas […] que no sabíamos que se podían llevar adelante.",
+          },
+        ],
       },
       {
         nombre: "Matías Bernia",
@@ -436,6 +469,19 @@ export const integraPapel = {
         portada: portadaEfiplast,
         duracionIso: "PT15M52S",
         publicado: "2026-12-16",
+        frases: [
+          {
+            tipo: "Resultado",
+            quien: "Matías Bernia",
+            texto: "También nos permitió realizar cotizaciones mucho más rápido. […] Vemos en tiempo real si hay una máquina parada.",
+          },
+          {
+            tipo: "Experiencia",
+            quien: "Matías Bernia",
+            texto:
+              "Con tu metodología de trabajo, con tu plataforma, con toda la enseñanza que nos diste en cuanto a inteligencia artificial, nos vino espectacular.",
+          },
+        ],
       },
     ] as Testimonio[],
   },
