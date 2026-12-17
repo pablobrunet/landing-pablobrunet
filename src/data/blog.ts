@@ -49,6 +49,8 @@ import { blogDic11 } from "./blog-dic-2026-11";
 import { blogDic12 } from "./blog-dic-2026-12";
 import { blogDic13 } from "./blog-dic-2026-13";
 import { blogDic14 } from "./blog-dic-2026-14";
+import { blogDic15 } from "./blog-dic-2026-15";
+import { blogDic16 } from "./blog-dic-2026-16";
 
 export interface Barra {
   label: string;
@@ -206,6 +208,8 @@ const blogSinOrdenar: Post[] = [
   ...blogDic12,
   ...blogDic13,
   ...blogDic14,
+  ...blogDic15,
+  ...blogDic16,
 
   /* =================================================================
      N01 — NOVEDADES DE IA PARA PYMES: AGOSTO Y SEPTIEMBRE DE 2026

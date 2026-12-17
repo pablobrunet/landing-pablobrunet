@@ -304,10 +304,10 @@ export const integraPapel = {
          `antes`: cómo era antes del programa. `antesProvisorio: true` = el
          antes es de muestra, sólo se ve en local hasta confirmarlo.
          `ejemplo: true` = caso entero de muestra: NO sale en producción. */
-      { antes: "160 h", valor: "90 h", texto: "por mes en cargar y controlar comprobantes.", etiqueta: "Estudio contable", detalle: "De un proceso a todo el estudio", empresa: "Estudio Milman & Asociados", logo: "/images/empresas/estudio-milman.png" },
-      { antes: "3 h", valor: "10 min", texto: "para conciliar los cupones del día.", etiqueta: "Estación de servicio", detalle: "Conciliación de tarjetas", empresa: "Shell Gálvez", logo: "/images/empresas/shell-galvez.png" },
+      { valor: "+70 hs", texto: "liberadas por mes, con más de 25 tareas automatizadas en curso.", etiqueta: "Estudio contable", detalle: "De un proceso a todo el estudio", empresa: "Estudio Milman & Asociados", logo: "/images/empresas/estudio-milman.png" },
+      { antes: "3 hs", valor: "10 min", texto: "para conciliar los cupones del día.", etiqueta: "Estación de servicio", detalle: "Conciliación de tarjetas", empresa: "Shell Gálvez", logo: "/images/empresas/shell-galvez.png" },
       { valor: "20 %", texto: "del tiempo de máquina se perdía. Hoy lo ven en su tablero.", etiqueta: "Fábrica de plásticos", detalle: "Tablero de producción", empresa: "Efiplast", logo: "/images/empresas/efiplast.png" },
-      { antes: "40", valor: "10", texto: "consultas por día de los vendedores a la oficina. Cada uno sigue lo suyo en su tablero.", etiqueta: "Distribuidora de alimentos", detalle: "Tablero para cada vendedor", empresa: "Diporá", logo: "/images/empresas/dipora.png" },
+      { valor: "80 hs", texto: "por mes de ahorro estimado en consultas y reuniones entre los vendedores y la oficina.", etiqueta: "Distribuidora de alimentos", detalle: "Tablero para cada vendedor", empresa: "Diporá", logo: "/images/empresas/dipora.png" },
     ] as { valor: string; texto: string; etiqueta: string; detalle: string; empresa: string; logo: string; antes?: string; antesProvisorio?: boolean; ejemplo?: boolean }[],
   },
 
@@ -375,7 +375,7 @@ export const integraPapel = {
         logo: "/images/empresas/dipora.png",
         rubro: "Distribuidora de alimentos",
         detalle: "Tablero para cada vendedor",
-        resultado: { antes: "40", valor: "10", texto: "consultas por día de los vendedores a la oficina. Cada uno sigue lo suyo en su tablero." },
+        resultado: { valor: "80 hs", texto: "por mes de ahorro estimado en consultas y reuniones entre los vendedores y la oficina." },
         video: loomTestimonio("a96edbd6a943439ab4fc65814e3ac3a4"),
         portada: portadaDipora,
         duracionIso: "PT15M5S",
@@ -387,7 +387,7 @@ export const integraPapel = {
         logo: "/images/empresas/estudio-milman.png",
         rubro: "Estudio contable",
         detalle: "De un proceso a todo el estudio",
-        resultado: { antes: "160 h", valor: "90 h", texto: "por mes en cargar y controlar comprobantes." },
+        resultado: { valor: "+70 hs", texto: "liberadas por mes, con más de 25 tareas automatizadas en curso." },
         video: loomTestimonio("c69eacbb290743cf8ee7215f59e7437b"),
         portada: portadaMilman,
         duracionIso: "PT13M46S",
