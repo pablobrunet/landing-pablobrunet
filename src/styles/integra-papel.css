@@ -483,9 +483,10 @@
   position: sticky;
   top: 0;
   z-index: 50;
-  background: rgba(247, 245, 240, 0.97);
-  -webkit-backdrop-filter: blur(10px);
-  backdrop-filter: blur(10px);
+  /* Opaco y del mismo tono que la placa del logo (placa-papel.svg): si el
+     menú dejara ver lo de abajo, sobre bloques oscuros la placa se notaría
+     como un recuadro más claro detrás de "integra". */
+  background: #f8f6f2;
   border-bottom: 1px solid rgba(10, 18, 48, 0.07);
 }
 .ip-nav__in {
