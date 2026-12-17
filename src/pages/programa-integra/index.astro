@@ -803,6 +803,33 @@ const tilde = `<svg aria-hidden="true" viewBox="0 0 24 24" width="16" height="16
     };
     iniciarTestimonios();
     document.addEventListener("astro:page-load", iniciarTestimonios);
+
+    /* Enlace por parámetro: /programa-integra?testimonio=dipora|efiplast|milman.
+       Sirve donde se pierde el «#» (LinkedIn, mensajes). Las tarjetas están
+       siempre visibles (no hay carrusel), así que alcanza con desplazar hasta
+       el testimonio; el scroll-margin-top global deja la cabecera fija afuera.
+       No reproduce nada. Si ya viene un «#» que existe, manda el «#».
+       Parámetro ausente o inválido = no hace nada. */
+    const irAlTestimonioDelParametro = () => {
+      const q = new URLSearchParams(location.search).get("testimonio");
+      if (!q || !/^(dipora|efiplast|milman)$/.test(q)) return;
+      if (location.hash && document.getElementById(decodeURIComponent(location.hash.slice(1)))) return;
+      const destino = document.getElementById(`testimonio-${q}`);
+      if (!destino) return;
+      const ir = () => destino.scrollIntoView({ block: "start", behavior: "instant" });
+      ir();
+      /* Las imágenes con carga diferida y el VSL cambian el alto de arriba:
+         se reajusta mientras la página termina de acomodarse, salvo que la
+         persona ya haya empezado a moverse sola. */
+      let movio = false;
+      const frenar = () => { movio = true; };
+      ["wheel", "touchstart", "keydown", "mousedown"].forEach((ev) => addEventListener(ev, frenar, { once: true, passive: true }));
+      const reajustar = () => { if (!movio) ir(); };
+      if (document.readyState !== "complete") addEventListener("load", reajustar, { once: true });
+      setTimeout(reajustar, 600);
+      setTimeout(reajustar, 1500);
+    };
+    irAlTestimonioDelParametro();
   </script>
 </Base>
 
