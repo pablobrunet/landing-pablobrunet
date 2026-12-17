@@ -884,16 +884,10 @@
     pointer-events: none;
     cursor: auto;
   }
-}
-/* Testimonios (celular y PC): con el reproductor ya cargado, la portada lo
-   tapa pero deja pasar el clic: cae directo en Loom y arranca sin demora. */
-.ip-test__pantalla.is-listo .ip-test__portada {
-  z-index: 1;
-  pointer-events: none;
-}
-.ip-test__pantalla.is-listo:hover .ip-test__portada img {
-  transform: scale(1.025);
-  filter: brightness(1.03);
+  .ip-test__pantalla.is-listo .ip-test__portada {
+    z-index: 1;
+    pointer-events: none;
+  }
 }
 .ip-vsl__pantalla.is-detenido:hover .ip-sonido--retomar {
   transform: translate(-50%, -50%) scale(1.04);

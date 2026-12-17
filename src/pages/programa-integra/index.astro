@@ -677,8 +677,7 @@ const tilde = `<svg aria-hidden="true" viewBox="0 0 24 24" width="16" height="16
        cargado, quieto, debajo de la portada, y la portada deja pasar el
        toque: el toque cae directo en el reproductor y arranca de una. El
        sitio se entera porque el foco pasa a ese reproductor. */
-    /* Desde 2026-12-17 vale también en PC: cargar el reproductor recién al hacer clic demoraba un segundo. */
-    const cargaQuieta = true;
+    const esTactil = window.matchMedia("(hover: none) and (pointer: coarse)").matches;
     const sacarReproductor = (pantalla: HTMLElement) => {
       pantalla.querySelector("iframe")?.remove();
       pantalla.querySelector(".ip-vsl__escudo")?.remove();
@@ -721,7 +720,7 @@ const tilde = `<svg aria-hidden="true" viewBox="0 0 24 24" width="16" height="16
       pantalla.classList.remove("is-reproduciendo", "is-listo");
       const portada = pantalla.querySelector<HTMLElement>(".ip-test__portada");
       if (portada) portada.hidden = false;
-      if (cargaQuieta) dejarListo(pantalla);
+      if (esTactil) dejarListo(pantalla);
     };
     const pausarTestimonios = (salvo?: HTMLElement) =>
       document.querySelectorAll<HTMLElement>("[data-ip-test].is-reproduciendo").forEach((p) => {
@@ -751,7 +750,7 @@ const tilde = `<svg aria-hidden="true" viewBox="0 0 24 24" width="16" height="16
       pausarTestimonios(pantalla);
       cerrarVslFlotante();
     };
-    if (cargaQuieta) {
+    if (esTactil) {
       const mirarFoco = () => {
         const a = document.activeElement;
         if (!(a instanceof HTMLIFrameElement)) return;
@@ -773,7 +772,7 @@ const tilde = `<svg aria-hidden="true" viewBox="0 0 24 24" width="16" height="16
     /* Lo mismo cuando el VSL se retoma tocando directo su reproductor. */
     document.addEventListener("ip-vsl-retomado", () => pausarTestimonios());
     const iniciarTestimonios = () => {
-      if (cargaQuieta && "IntersectionObserver" in window) {
+      if (esTactil && "IntersectionObserver" in window) {
         /* Se cargan quietos un rato antes de llegar a ellos. */
         const obs = new IntersectionObserver(
           (items) =>
