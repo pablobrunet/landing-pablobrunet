@@ -88,8 +88,8 @@ const datosEstructurados = noindex
     <meta property="og:title" content={title} />
     <meta property="og:description" content={description} />
     <meta property="og:image" content={imagenAbsoluta} />
-    {imagen === "/images/og/og.jpg" && <meta property="og:image:width" content="1200" />}
-    {imagen === "/images/og/og.jpg" && <meta property="og:image:height" content="630" />}
+    {imagen.startsWith("/images/og/") && <meta property="og:image:width" content="1200" />}
+    {imagen.startsWith("/images/og/") && <meta property="og:image:height" content="630" />}
     <meta name="twitter:card" content="summary_large_image" />
     {publicado && <meta property="article:published_time" content={publicado} />}
     {actualizado && <meta property="article:modified_time" content={actualizado} />}
