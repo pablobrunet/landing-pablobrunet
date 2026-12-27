@@ -101,14 +101,14 @@ for (const archivo of archivos) {
     if (total < 1500) problemas.push(`${total} palabras (mínimo 1.500)`);
     /* Sin ejemplos ni casos armados (ver CLAUDE.md). Los artículos anteriores
        a la regla quedan exceptuados hasta que se reescriban (los de dirección
-       «ejemplo-…» ya se reescribieron y se controlan). */
+       «ejemplo-…» y «15-ejemplos-…» ya se reescribieron y se controlan). */
     const desde = cabeza.match(/\n\s*fecha: "([^"]+)"/)?.[1] ?? "";
     const armado = `${slug} ${cabeza} ${cuerpo}`
-      .replace(/\bejemplo-[a-z0-9-]+/g, "") /* direcciones heredadas */
+      .replace(/\b(?:15-)?ejemplos?-[a-z0-9-]+/g, "") /* direcciones heredadas */
       .match(
       /\bejemplos?\b|\(supuesto|supongamos|imaginemos|datos supuestos|(caso|escenario) (inventado|armado)/i,
     );
-    if ((desde >= SIN_EJEMPLOS_DESDE || slug.startsWith("ejemplo-")) && armado) problemas.push(`menciona un ejemplo o caso armado: «${armado[0]}»`);
+    if ((desde >= SIN_EJEMPLOS_DESDE || /^(15-)?ejemplos?-/.test(slug)) && armado) problemas.push(`menciona un ejemplo o caso armado: «${armado[0]}»`);
     if (!/\n\s{4}paraQuien:/.test(cabeza)) problemas.push("falta paraQuien");
     if (!/\n\s{4}claves:/.test(cabeza)) problemas.push("faltan claves");
     const faqs = [...cuerpo.matchAll(/texto:\s*\n?\s*"((?:[^"\\]|\\.)*)"/g)]

@@ -468,7 +468,7 @@ export const blogDic15: Post[] = [
       {
         tipo: "parrafo",
         texto:
-          "**¿Sirve para empresas de cualquier rubro?** Sí. Las preguntas no dependen del rubro: hablan de tareas, información, personas y cuidados, que existen en un taller, un comercio, un estudio o una agropecuaria. Lo que cambia es qué tareas aparecen en el grupo 1. Si no sabés qué buscar, mirá [15 ejemplos reales de IA aplicada a PyMEs](/blog/15-ejemplos-reales-de-ia-aplicada-a-pymes) para tener referencias.",
+          "**¿Sirve para empresas de cualquier rubro?** Sí. Las preguntas no dependen del rubro: hablan de tareas, información, personas y cuidados, que existen en un taller, un comercio, un estudio o una agropecuaria. Lo que cambia es qué tareas aparecen en el grupo 1. Si no sabés qué buscar, mirá [15 tareas donde aplicar IA, área por área,](/blog/15-ejemplos-reales-de-ia-aplicada-a-pymes) para tener referencias.",
       },
       {
         tipo: "fuentes",
@@ -1100,7 +1100,7 @@ export const blogDic15: Post[] = [
       {
         tipo: "parrafo",
         texto:
-          "Para quien se traba, hay tres salidas. Si no sabe qué pedir, que cuente la tarea como se la contaría a un compañero nuevo y le pida al asistente que le haga las preguntas necesarias. Si el resultado no le gusta, que diga exactamente qué cambiaría. Y si no se le ocurre una tarea, que tome una de la lista de [15 ejemplos reales de IA aplicada a PyMEs](/blog/15-ejemplos-reales-de-ia-aplicada-a-pymes).",
+          "Para quien se traba, hay tres salidas. Si no sabe qué pedir, que cuente la tarea como se la contaría a un compañero nuevo y le pida al asistente que le haga las preguntas necesarias. Si el resultado no le gusta, que diga exactamente qué cambiaría. Y si no se le ocurre una tarea, que tome una de la lista de [15 tareas donde aplicar IA](/blog/15-ejemplos-reales-de-ia-aplicada-a-pymes).",
       },
       {
         tipo: "subtitulo",
