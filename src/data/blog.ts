@@ -51,6 +51,16 @@ import { blogDic13 } from "./blog-dic-2026-13";
 import { blogDic14 } from "./blog-dic-2026-14";
 import { blogDic15 } from "./blog-dic-2026-15";
 import { blogDic16 } from "./blog-dic-2026-16";
+import { blogDic17 } from "./blog-dic-2026-17";
+import { blogDic18 } from "./blog-dic-2026-18";
+import { blogDic19 } from "./blog-dic-2026-19";
+import { blogDic20 } from "./blog-dic-2026-20";
+import { blogDic21 } from "./blog-dic-2026-21";
+import { blogDic22 } from "./blog-dic-2026-22";
+import { blogDic23 } from "./blog-dic-2026-23";
+import { blogDic24 } from "./blog-dic-2026-24";
+import { blogDic25 } from "./blog-dic-2026-25";
+import { blogDic26 } from "./blog-dic-2026-26";
 
 export interface Barra {
   label: string;
@@ -209,7 +219,7 @@ const blogSinOrdenar: Post[] = [
   ...blogDic13,
   ...blogDic14,
   ...blogDic15,
-  ...blogDic16,
+  ...blogDic16, ...blogDic17, ...blogDic18, ...blogDic19, ...blogDic20, ...blogDic21, ...blogDic22, ...blogDic23, ...blogDic24, ...blogDic25, ...blogDic26,
 
   /* =================================================================
      N01 — NOVEDADES DE IA PARA PYMES: AGOSTO Y SEPTIEMBRE DE 2026

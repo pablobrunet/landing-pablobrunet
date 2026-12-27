@@ -1,0 +1,68 @@
+/* =====================================================================
+   BLOG — TANDA DICIEMBRE 2026 (parte 17)
+   ===================================================================== */
+import type { Post } from "./blog";
+
+export const blogDic17: Post[] = [
+  {
+    slug: "agente-de-gemini-en-google-workspace-business-como-activarlo",
+    titulo: "El agente de Gemini llegó a Google Workspace Business: cómo activarlo y qué controlar antes (diciembre de 2026)",
+    tituloSeo: "Agente de Gemini en Workspace: cómo activarlo",
+    categoria: "Novedades",
+    fecha: "2026-12-18",
+    fechaLabel: "18 de diciembre de 2026",
+    lectura: "8 min de lectura",
+    resumen:
+      "Google empezó a sumar el agente de Gemini a los planes Business Starter, Standard y Plus. En las cuentas existentes compradas directo a Google, un administrador tiene que activarlo, con un despliegue que va del 16 de diciembre a enero de 2027. Antes de prenderlo para todos conviene revisar permisos de Drive, elegir un grupo de prueba y acordar qué se revisa antes de enviar.",
+    paraQuien: "dueños, gerentes y responsables de área de PyMEs argentinas de 5 a 50 personas. Sirve para quien ya usa Gmail y Drive con dominio propio y quiere saber si prender el agente.",
+    claves: [
+      "**Activación:** en las cuentas Business existentes compradas en forma directa, el acceso arranca apagado hasta que un administrador lo habilita.",
+      "**Diferencia por plan:** en Standard y Plus aparece dentro de las aplicaciones de Workspace; en Starter se usa desde la web y el celular.",
+      "**Antes de prender:** ordenar quién puede ver qué en Drive, porque el agente trabaja sobre lo que cada usuario ya tiene permitido.",
+      "**Cómo probar:** un grupo chico, tres tareas concretas y dos semanas de registro.",
+    ],
+    img: "/images/blog/agente-de-gemini-en-google-workspace-business-como-activarlo.jpg",
+    imgLabel: "/images/blog/agente-de-gemini-en-google-workspace-business-como-activarlo.jpg",
+    cuerpo: [
+      { tipo: "parrafo", texto: "El agente de Gemini ya está llegando a los planes Business de Google Workspace, y en muchas cuentas existentes no se activa solo: un administrador tiene que habilitarlo. Si tu empresa trabaja con Gmail y Drive, la decisión de esta semana no es si la tecnología es interesante, sino a quién se la das primero, con qué información a la vista y quién revisa lo que hace." },
+      { tipo: "subtitulo", texto: "¿Qué anunció Google?" },
+      { tipo: "parrafo", texto: "Según la [publicación de Google Workspace Updates](https://workspaceupdates.googleblog.com/2026/12/bringing-gemini-agent-and-new-admin-controls-to-Google-Workspace-Business-plans.html), el agente de Gemini y nuevos controles de administración llegan a Business Starter, Standard y Plus. A diferencia de un asistente que sólo contesta preguntas, un agente puede encadenar pasos: buscar en tus archivos, redactar una respuesta, proponer una reunión u ordenar documentos a partir de un pedido escrito." },
+      { tipo: "parrafo", texto: "El despliegue es por etapas. Para clientes Business existentes, la habilitación por parte del administrador empieza el 16 de diciembre de 2026 y se extiende durante enero de 2027. Si todavía no ves la opción en tu consola, es esperable que aparezca más adelante dentro de ese período." },
+      { tipo: "tabla", titulo: "Qué cambia según tu situación", columnas: ["Situación", "Cómo llega el agente", "Qué te toca hacer"], filas: [["Cliente Business existente, compra directa a Google", "Apagado hasta que el administrador lo habilite", "Decidir, preparar y activar"], ["Cliente nuevo, compra directa", "Activado por defecto cuando el despliegue llega al dominio", "Revisar quién lo tiene y limitar si hace falta"], ["Plan Standard o Plus", "Disponible dentro de las aplicaciones de Workspace", "Probarlo en Gmail, Docs y Drive"], ["Plan Starter", "Gemini for business en web y celular", "Probar desde la aplicación, no dentro de cada herramienta"]] },
+      { tipo: "parrafo", texto: "Si compraste Workspace a través de un revendedor, preguntale cómo se habilita en tu caso y en qué fecha." },
+      { tipo: "subtitulo", texto: "¿Cómo se activa?" },
+      { tipo: "parrafo", texto: "El administrador entra en admin.google.com y sigue la ruta de IA y agentes, configuración, Gemini for business. Si aparece la opción de habilitar, el dominio está listo. Si aparece la opción de administrar el servicio, ya está activo. No se asignan licencias separadas: al habilitarlo, queda disponible para toda la organización, y después se puede ajustar por unidad organizativa o por grupo." },
+      { tipo: "parrafo", texto: "Ese detalle importa. Como el primer paso lo prende para todos, conviene tener los grupos armados antes, para restringirlo en el mismo momento y no dos semanas después. Si en tu empresa nadie sabe quién es el superadministrador de Workspace, ése es el primer problema a resolver: anotá quién es, quién lo reemplaza y dónde están guardados los datos de recuperación." },
+      { tipo: "subtitulo", texto: "¿Qué revisar antes de prenderlo?" },
+      { tipo: "parrafo", texto: "Las páginas de ayuda de Google explican que Gemini responde sólo con contenido al que el usuario ya tiene acceso. Es una buena regla, y también deja al descubierto los permisos mal puestos. Una planilla de sueldos compartida con «cualquiera de la empresa» hoy pasa inadvertida porque nadie la busca. Con un agente que busca por vos, alcanza con preguntar." },
+      { tipo: "lista", items: ["**Carpetas compartidas con toda la empresa:** revisá qué hay adentro y sacá lo sensible.", "**Enlaces abiertos:** buscá archivos accesibles para cualquiera que tenga el enlace.", "**Ex empleados y proveedores:** quitá accesos de quienes ya no trabajan con vos.", "**Versiones viejas:** archivá listas de precios y políticas vencidas, para que el agente no las use como vigentes.", "**Datos de clientes:** definí quién los necesita de verdad."] },
+      { tipo: "parrafo", texto: "Para ordenar este paso, sirve la guía de [planillas y carpetas antes de usar IA](/blog/ordenar-planillas-y-carpetas-antes-de-usar-ia). Una tarde de limpieza mejora las respuestas y reduce el riesgo al mismo tiempo." },
+      { tipo: "subtitulo", texto: "¿Qué pasa con los datos de la empresa?" },
+      { tipo: "parrafo", texto: "La documentación de Google para Workspace indica que el contenido de la organización no se usa para entrenar modelos generativos fuera de tu dominio sin permiso, y detalla controles como prevención de pérdida de datos y restricciones sobre archivos, según el plan. Leé la [página de privacidad de la IA en Workspace](https://workspace.google.com/security/ai-privacy/) y compará con lo que ofrece tu edición, porque no todos los controles están en todos los planes." },
+      { tipo: "parrafo", texto: "Dos cosas siguen siendo tu responsabilidad: qué información decide cargar cada persona y qué hace con la respuesta. Ninguna configuración reemplaza una regla escrita. Si todavía no la tenés, la [política de uso de IA en una página](/blog/politica-de-uso-de-ia-en-una-pagina) se puede completar en una reunión." },
+      { tipo: "subtitulo", texto: "¿Qué otras opciones conviene dejar apagadas al principio?" },
+      { tipo: "parrafo", texto: "Google indica que los modelos de terceros y los créditos prepagos de pago por uso vienen desactivados y requieren que el administrador los habilite. Para una primera etapa conviene dejarlos así. Sumar modelos o consumo extra antes de saber qué tareas funcionan complica el control de costos y hace más difícil entender de dónde salió un resultado." },
+      { tipo: "subtitulo", texto: "¿Cómo hacer una prueba de dos semanas?" },
+      { tipo: "parrafo", texto: "Elegí de tres a cinco personas de áreas distintas que ya usen Gmail y Drive todos los días. Dale a cada una una sola tarea concreta, medí cuánto tarda hoy y registrá cuánto tarda con el agente, incluyendo el tiempo de revisión." },
+      { tipo: "tabla", titulo: "Tres tareas para empezar (ejemplo)", columnas: ["Tarea", "Pedido posible", "Qué se revisa"], filas: [["Ponerse al día con un cliente", "Resumir los últimos correos y documentos sobre ese cliente", "Que no mezcle clientes ni omita un reclamo"], ["Preparar una respuesta", "Redactar un borrador con la lista de precios vigente", "Precio, plazo y condiciones"], ["Ordenar una carpeta", "Proponer una estructura y nombres para los archivos", "Que no mueva nada sin aprobación"]] },
+      { tipo: "parrafo", texto: "La regla para la prueba es una sola: lo que sale de la empresa lo aprueba una persona. Que el agente pueda redactar y proponer no significa que deba enviar. Antes de delegarle acciones, mirá en la documentación y en tu propia cuenta en qué casos pide confirmación y en cuáles no, y probalo con correos internos." },
+      { tipo: "subtitulo", texto: "¿Cómo medir si sirve?" },
+      { tipo: "parrafo", texto: "Al terminar las dos semanas, compará tres cosas: minutos por tarea, cantidad de correcciones y si la persona la volvería a usar sin que nadie se lo pida. Si el ahorro desaparece en la revisión, el problema suele estar en la información de base o en un pedido vago. La forma de hacer la cuenta sin engañarse está en [cómo calcular cuánto tiempo ahorra una tarea con IA](/blog/como-calcular-cuanto-tiempo-ahorra-una-tarea-con-ia)." },
+      { tipo: "subtitulo", texto: "¿Cambia lo que pagás?" },
+      { tipo: "parrafo", texto: "La habilitación no requiere comprar licencias separadas, pero eso no quiere decir que todos los planes incluyan lo mismo ni que no haya límites de uso. Antes de cambiar de plan para acceder a algo, revisá el detalle vigente en tu consola y en la comparación de ediciones, y leé nuestra guía de [planes de Google Workspace con Gemini](/blog/google-workspace-con-gemini-planes-y-precios-para-pymes). Y si pagás además otra herramienta de IA para las mismas tareas, es buen momento para [auditar las suscripciones](/blog/auditar-suscripciones-de-ia-pyme)." },
+      { tipo: "subtitulo", texto: "Un plan para las próximas cuatro semanas" },
+      { tipo: "lista", items: ["**Semana 1:** identificar al administrador, revisar permisos de Drive y armar el grupo de prueba.", "**Semana 2:** habilitar, restringir al grupo y explicar en media hora las tres tareas y la regla de revisión.", "**Semana 3:** registrar tiempos, errores y dudas en una planilla compartida.", "**Semana 4:** decidir por escrito si se extiende, se ajusta o se pausa, y quién queda a cargo."] },
+      { tipo: "subtitulo", texto: "Preguntas frecuentes" },
+      { tipo: "parrafo", texto: "**¿El agente de Gemini se activa solo en mi empresa?** Depende de cómo y cuándo contrataste. Google indica que en clientes Business existentes con compra directa el acceso queda apagado hasta que un administrador lo habilite, mientras que en clientes nuevos de autoservicio viene activado. Si compraste por un revendedor, consultale. En cualquier caso, entrá a la consola y verificá el estado actual antes de avisar al equipo." },
+      { tipo: "parrafo", texto: "**¿Tengo que pagar una licencia aparte?** La publicación de Google señala que habilitarlo no requiere licencias separadas en los planes Business alcanzados. Igual conviene revisar en tu consola qué funciones y qué límites corresponden a tu edición, porque Starter, Standard y Plus no ofrecen lo mismo. El pago por uso adicional viene desactivado y sólo se prende si un administrador lo decide." },
+      { tipo: "parrafo", texto: "**¿El agente puede ver todos los archivos de la empresa?** Según la documentación de Google, trabaja con el contenido al que el usuario que lo usa ya tiene acceso. El riesgo está en los permisos amplios que se fueron acumulando: carpetas abiertas a todos, enlaces públicos o accesos de gente que se fue. Revisalos antes de habilitarlo, porque el agente encuentra en segundos lo que antes nadie buscaba." },
+      { tipo: "parrafo", texto: "**¿Conviene activarlo para todo el equipo de entrada?** No es lo más prudente. Al habilitarlo queda disponible para toda la organización, así que conviene tener listo el grupo de prueba y limitarlo enseguida. Con pocas personas, tareas definidas y dos semanas de registro vas a saber qué funciona, qué errores aparecen y qué reglas faltan antes de sumar al resto." },
+      { tipo: "parrafo", texto: "**¿Qué diferencia hay entre el agente y el Gemini que ya usaba?** El asistente que responde una pregunta te devuelve texto para que hagas algo con él. El agente está pensado para encadenar pasos dentro de tus herramientas, como buscar información, preparar borradores, agendar u ordenar archivos. Por eso sube la importancia de los permisos y de la revisión: ya no se trata sólo de leer una respuesta." },
+      { tipo: "parrafo", texto: "**¿Sirve para una empresa que trabaja sobre todo por WhatsApp?** Sirve para la parte que vive en Gmail, Drive, Calendar y Docs, como presupuestos, listas, minutas o correos con proveedores. No reemplaza el canal de mensajería. Si la mayor parte de tus consultas llega por WhatsApp, empezá por ordenar ese flujo y después decidí si el agente aporta en la trastienda administrativa." },
+      { tipo: "fuentes", items: [
+          { label: "Google Workspace Updates: agente de Gemini en planes Business", url: "https://workspaceupdates.googleblog.com/2026/12/bringing-gemini-agent-and-new-admin-controls-to-Google-Workspace-Business-plans.html" },
+          { label: "Google Workspace: privacidad y seguridad de la IA", url: "https://workspace.google.com/security/ai-privacy/" },
+        ] },
+    ],
+  },
+];
