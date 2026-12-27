@@ -10,6 +10,8 @@
    grandes empresas) NO van, aunque le toquen de cerca a una PyME.
    Prueba antes de escribir: "¿esto se lo preguntaría una PyME que quiere
    incorporar IA?". Si la respuesta es no, no se publica.
+   NUNCA ejemplos ni casos armados: se tratan situaciones genéricas de cada
+   sector (reglas completas en CLAUDE.md).
    El artículo dice sólo lo confirmado; lo que queda abierto se vuelve una acción para el lector.
    scripts/chequear-blog.mjs frena la publicación si se rompe alguna regla.
    ---------------------------------------------------------------------

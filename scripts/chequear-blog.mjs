@@ -85,6 +85,7 @@ const palabrasCuerpo = (c) => {
   for (const m of c.matchAll(/(tipo|url|label)?(:\s*)?"((?:[^"\\]|\\.)*)"/g)) if (!m[1]) total += palabras(m[3]);
   return total;
 };
+const SIN_EJEMPLOS_DESDE = "2026-12-18";
 const fechas = new Map();
 let cortos = 0;
 for (const archivo of archivos) {
@@ -98,6 +99,13 @@ for (const archivo of archivos) {
     const problemas = [];
     const total = palabrasCuerpo(cuerpo);
     if (total < 1500) problemas.push(`${total} palabras (mínimo 1.500)`);
+    /* Sin ejemplos ni casos armados (ver CLAUDE.md). Los artículos anteriores
+       a la regla quedan exceptuados hasta que se reescriban. */
+    const desde = cabeza.match(/\n\s*fecha: "([^"]+)"/)?.[1] ?? "";
+    const armado = `${slug} ${cabeza} ${cuerpo}`.match(
+      /\bejemplos?\b|\(supuesto|supongamos|imaginemos|datos supuestos|(caso|escenario) (inventado|armado)/i,
+    );
+    if (desde >= SIN_EJEMPLOS_DESDE && armado) problemas.push(`menciona un ejemplo o caso armado: «${armado[0]}»`);
     if (!/\n\s{4}paraQuien:/.test(cabeza)) problemas.push("falta paraQuien");
     if (!/\n\s{4}claves:/.test(cabeza)) problemas.push("faltan claves");
     const faqs = [...cuerpo.matchAll(/texto:\s*\n?\s*"((?:[^"\\]|\\.)*)"/g)]
@@ -122,7 +130,7 @@ for (const archivo of archivos) {
   }
 }
 if (cortos) {
-  console.error(`\n${cortos} artículo(s) no cumplen el largo mínimo o la ficha completa. Ampliá antes de publicar.`);
+  console.error(`\n${cortos} artículo(s) no cumplen las reglas de largo, ficha o contenido. Corregí antes de publicar.`);
   process.exit(1);
 }
 console.log(`✓ Blog: ${archivos.length} archivos revisados, sin frases de proceso; ${fechas.size} artículos completos, uno por día.`);
