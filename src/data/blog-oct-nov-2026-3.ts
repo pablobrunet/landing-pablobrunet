@@ -816,7 +816,7 @@ export const blogOctNov3: Post[] = [
       {
         tipo: "parrafo",
         texto:
-          "Lo contamos con un caso en [un taller metalúrgico y sus cotizaciones](/blog/ejemplo-taller-metalurgico-cotizaciones-con-ia), y paso a paso en [IA para ventas: presupuestos y seguimiento](/blog/ia-para-ventas-pyme-presupuestos-seguimiento-clientes).",
+          "Lo desarrollamos en [cotizaciones en talleres metalúrgicos](/blog/ejemplo-taller-metalurgico-cotizaciones-con-ia), y paso a paso en [IA para ventas: presupuestos y seguimiento](/blog/ia-para-ventas-pyme-presupuestos-seguimiento-clientes).",
       },
       {
         tipo: "subtitulo",

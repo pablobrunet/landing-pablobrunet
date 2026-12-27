@@ -722,7 +722,7 @@ export const blogDic8: Post[] = [
       {
         tipo: "parrafo",
         texto:
-          "Si vendés en Mercado Libre, en Instagram o en una tienda online, la IA te ahorra mucho tiempo escribiendo. Dale los datos reales del producto —medidas, material, compatibilidades, para qué sirve— y pedile una descripción clara. Nunca le pidas que «complete» datos que no le diste: va a inventar. Lo contamos en [una tienda online y sus 120 fichas de producto](/blog/ejemplo-tienda-online-fichas-de-producto-con-ia) y en [cómo escribir publicaciones que se encuentren en Mercado Libre](/blog/mercado-libre-busqueda-con-ia-publicaciones).",
+          "Si vendés en Mercado Libre, en Instagram o en una tienda online, la IA te ahorra mucho tiempo escribiendo. Dale los datos reales del producto —medidas, material, compatibilidades, para qué sirve— y pedile una descripción clara. Nunca le pidas que «complete» datos que no le diste: va a inventar. Lo contamos en [fichas de producto en tiendas online](/blog/ejemplo-tienda-online-fichas-de-producto-con-ia) y en [cómo escribir publicaciones que se encuentren en Mercado Libre](/blog/mercado-libre-busqueda-con-ia-publicaciones).",
       },
       {
         tipo: "parrafo",

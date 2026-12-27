@@ -4524,23 +4524,23 @@ const blogSinOrdenar: Post[] = [
       },
       {
         tipo: "subtitulo",
-        texto: "Más ejemplos, contados en detalle",
+        texto: "El proceso completo, por sector",
       },
       {
         tipo: "parrafo",
         texto:
-          "Publicamos casos completos por rubro, con la tarea, la instrucción y cómo se midió:",
+          "Estos artículos desarrollan por sector la tarea, la instrucción y cómo medir el resultado:",
       },
       {
         tipo: "lista",
         items: [
-          "[Un taller metalúrgico y sus cotizaciones](/blog/ejemplo-taller-metalurgico-cotizaciones-con-ia).",
-          "[Una distribuidora y sus pedidos por WhatsApp](/blog/ejemplo-distribuidora-pedidos-por-whatsapp-con-ia).",
-          "[Un estudio contable y la documentación de clientes](/blog/ejemplo-estudio-contable-documentacion-de-clientes-con-ia).",
-          "[Una tienda online y sus fichas de producto](/blog/ejemplo-tienda-online-fichas-de-producto-con-ia).",
-          "[Un hotel pequeño y las consultas de huéspedes](/blog/ejemplo-hotel-pequeno-consultas-de-huespedes-con-ia).",
-          "[Un estudio de arquitectura y sus propuestas](/blog/ejemplo-estudio-de-arquitectura-propuestas-con-ia).",
-          "[Una agropecuaria y el asesoramiento de insumos](/blog/ejemplo-agropecuaria-asesoramiento-de-insumos-con-ia).",
+          "[Cotizaciones en talleres metalúrgicos](/blog/ejemplo-taller-metalurgico-cotizaciones-con-ia).",
+          "[Pedidos por WhatsApp en distribuidoras](/blog/ejemplo-distribuidora-pedidos-por-whatsapp-con-ia).",
+          "[Documentación de clientes en estudios contables](/blog/ejemplo-estudio-contable-documentacion-de-clientes-con-ia).",
+          "[Fichas de producto en tiendas online](/blog/ejemplo-tienda-online-fichas-de-producto-con-ia).",
+          "[Consultas de huéspedes en alojamientos chicos](/blog/ejemplo-hotel-pequeno-consultas-de-huespedes-con-ia).",
+          "[Propuestas en estudios de arquitectura](/blog/ejemplo-estudio-de-arquitectura-propuestas-con-ia).",
+          "[Consultas técnicas en comercios del agro](/blog/ejemplo-agropecuaria-asesoramiento-de-insumos-con-ia).",
         ],
       },
       {

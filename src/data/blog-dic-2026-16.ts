@@ -488,130 +488,132 @@ export const blogDic16: Post[] = [
   },
 
   /* =================================================================
-     8. EJEMPLO: CONSULTORIO
+     8. SECTOR: CONSULTORIO
      ================================================================= */
   {
     slug: "ejemplo-clinica-consultorio-turnos-y-consultas-con-ia",
-    titulo: "Un consultorio con tres profesionales y el teléfono siempre ocupado: cómo ordenar turnos y consultas con IA sin tocar datos de salud",
-    tituloSeo: "Consultorio: turnos y consultas de pacientes con IA",
-    categoria: "Casos",
+    titulo: "Consultorios y centros de salud: cómo ordenar turnos y consultas con IA sin tocar datos clínicos",
+    tituloSeo: "Consultorios: turnos y consultas de pacientes con IA",
+    categoria: "Método",
     fecha: "2026-08-24",
     fechaLabel: "24 de agosto de 2026",
     lectura: "9 min de lectura",
-    resumen:
-      "Un ejemplo armado, con supuestos a la vista: un consultorio privado con tres profesionales y una secretaria que atiende teléfono, mensajes y mostrador. Cómo se prepara una hoja de respuestas administrativas, qué redacta la IA, qué nunca se le consulta (diagnósticos, estudios, historias clínicas) y qué medir.",
+    resumen: "En los consultorios chicos, la secretaría atiende a la vez teléfono, mensajes y mostrador. Cómo preparar una hoja de respuestas administrativas, qué puede redactar la IA, qué nunca se le consulta (diagnósticos, estudios, historias clínicas) y qué medir.",
     paraQuien: "responsables de consultorios, centros odontológicos, kinesiología, psicología y otros servicios de salud chicos de Argentina, y de cualquier servicio que trabaja con turnos.",
     claves: [
       "**La IA se usa para lo administrativo:** turnos, indicaciones generales, horarios, coberturas y recordatorios.",
       "**Nada clínico:** diagnósticos, resultados e historias clínicas no pasan por herramientas de uso general.",
       "**Los datos de salud son datos sensibles** y tienen reglas más estrictas de protección.",
-      "**Cómo medir:** llamados perdidos, tiempo de respuesta y ausencias a turnos, antes y después.",
+      "**Cómo medir:** llamados perdidos, tiempo de respuesta y ausencias a turnos, antes y después."
     ],
     img: "/images/blog/ejemplo-clinica-consultorio-turnos-y-consultas-con-ia.jpg",
     imgLabel: "/images/blog/ejemplo-clinica-consultorio-turnos-y-consultas-con-ia.jpg",
     cuerpo: [
       {
+        tipo: "subtitulo",
+        texto: "La situación"
+      },
+      {
         tipo: "parrafo",
-        texto:
-          "**Aclaración:** este es un ejemplo armado. No es un cliente nuestro ni tiene resultados medidos. Los números son supuestos para que los cambies por los de tu consultorio.",
+        texto: "En los consultorios y centros de salud chicos, la secretaría atiende llamados, mensajes y mostrador al mismo tiempo. Las consultas son parecidas: «¿atienden mi obra social?», «¿qué estudios tengo que traer?», «¿puedo cambiar el turno?», «¿cuánto sale la consulta particular?». Cuando la línea está ocupada, el paciente corta y a veces llama a otro lugar."
       },
       {
         tipo: "subtitulo",
-        texto: "La situación",
+        texto: "La regla de oro: la IA no toca nada clínico"
       },
       {
         tipo: "parrafo",
-        texto:
-          "Un consultorio privado tiene tres profesionales y una secretaria. Entre llamados, mensajes de WhatsApp y personas en el mostrador, la secretaria casi no tiene un minuto sin interrupciones. Las consultas son siempre parecidas: «¿atienden mi obra social?», «¿qué estudios tengo que traer?», «¿puedo cambiar el turno del jueves?», «¿cuánto sale la consulta particular?». Cuando suena el teléfono y está ocupada, el paciente cuelga y a veces llama a otro consultorio.",
-      },
-      {
-        tipo: "subtitulo",
-        texto: "La regla de oro: la IA no toca nada clínico",
-      },
-      {
-        tipo: "parrafo",
-        texto:
-          "Antes de elegir una herramienta, el consultorio fija un límite: la inteligencia artificial se usa **sólo para tareas administrativas**. Nada de diagnósticos, resultados de estudios, historias clínicas ni consejos médicos en un asistente de uso general. La razón es doble. Primero, un error en lo clínico puede hacer daño. Segundo, los datos de salud son datos sensibles: la Ley de Protección de Datos Personales les da un tratamiento especial, y las normas sobre historia clínica de los pacientes exigen confidencialidad y cuidado. Cargarlos en una herramienta externa sin garantías es un riesgo que el consultorio no necesita correr.",
+        texto: "Antes de elegir una herramienta, el consultorio fija un límite: la inteligencia artificial se usa **sólo para tareas administrativas**. Nada de diagnósticos, resultados de estudios, historias clínicas ni consejos médicos en un asistente de uso general. La razón es doble. Primero, un error en lo clínico puede hacer daño. Segundo, los datos de salud son datos sensibles: la Ley de Protección de Datos Personales les da un tratamiento especial, y las normas sobre historia clínica de los pacientes exigen confidencialidad y cuidado. Cargarlos en una herramienta externa sin garantías es un riesgo que el consultorio no necesita correr."
       },
       {
         tipo: "tabla",
         titulo: "Qué se hace con IA y qué no",
-        columnas: ["Tarea", "¿Con IA?", "Cómo"],
-        filas: [
-          ["Responder preguntas de horarios, ubicación, coberturas y cómo prepararse", "Sí, con hoja de respuestas", "La IA redacta desde un documento revisado por el consultorio"],
-          ["Redactar recordatorios de turnos y mensajes de confirmación", "Sí", "Con un modelo de mensaje sin datos clínicos"],
-          ["Ordenar la agenda y proponer horarios para reprogramar", "Sí, con confirmación", "Una persona confirma en el sistema de turnos"],
-          ["Redactar el texto de las indicaciones generales de preparación de un estudio", "Sí, con revisión profesional", "El profesional aprueba el texto una vez, y queda fijo"],
-          ["Interpretar síntomas, estudios o resultados", "No", "Siempre el profesional"],
-          ["Cargar o resumir historias clínicas", "No", "Sólo en el sistema de gestión del consultorio"],
+        columnas: [
+          "Tarea",
+          "¿Con IA?",
+          "Cómo"
         ],
+        filas: [
+          [
+            "Responder preguntas de horarios, ubicación, coberturas y cómo prepararse",
+            "Sí, con hoja de respuestas",
+            "La IA redacta desde un documento revisado por el consultorio"
+          ],
+          [
+            "Redactar recordatorios de turnos y mensajes de confirmación",
+            "Sí",
+            "Con un modelo de mensaje sin datos clínicos"
+          ],
+          [
+            "Ordenar la agenda y proponer horarios para reprogramar",
+            "Sí, con confirmación",
+            "Una persona confirma en el sistema de turnos"
+          ],
+          [
+            "Redactar el texto de las indicaciones generales de preparación de un estudio",
+            "Sí, con revisión profesional",
+            "El profesional aprueba el texto una vez, y queda fijo"
+          ],
+          [
+            "Interpretar síntomas, estudios o resultados",
+            "No",
+            "Siempre el profesional"
+          ],
+          [
+            "Cargar o resumir historias clínicas",
+            "No",
+            "Sólo en el sistema de gestión del consultorio"
+          ]
+        ]
       },
       {
         tipo: "subtitulo",
-        texto: "El primer paso: una hoja de respuestas administrativas",
+        texto: "El primer paso: una hoja de respuestas administrativas"
       },
       {
         tipo: "parrafo",
-        texto:
-          "La secretaria y los profesionales anotan durante una semana cada pregunta que se repite y arman una hoja de dos páginas con las respuestas: horarios por profesional, obras sociales y prepagas que atienden, valor de la consulta particular y formas de pago, qué documentación llevar, cómo se cancela o reprograma un turno, cómo llegar y dónde estacionar, política de llegadas tarde y qué hacer ante una urgencia (siempre, derivar a una guardia). Cada respuesta la aprueba el responsable del consultorio.",
+        texto: "La secretaria y los profesionales anotan durante una semana cada pregunta que se repite y arman una hoja de dos páginas con las respuestas: horarios por profesional, obras sociales y prepagas que atienden, valor de la consulta particular y formas de pago, qué documentación llevar, cómo se cancela o reprograma un turno, cómo llegar y dónde estacionar, política de llegadas tarde y qué hacer ante una urgencia (siempre, derivar a una guardia). Cada respuesta la aprueba el responsable del consultorio."
       },
       {
         tipo: "parrafo",
-        texto:
-          "Esa hoja tiene que ser **público-administrativa**: nada de datos de pacientes ni de casos. Funciona igual que un cartel en la sala de espera, pero escrito de una vez y listo para usar. Con ella, un asistente de IA redacta respuestas completas, amables y coherentes, que la secretaria revisa y envía. Mirá la lógica general en [atención al cliente con IA: guía para WhatsApp, mail y redes](/blog/atencion-al-cliente-con-ia-pymes-guia-whatsapp-mail-redes).",
+        texto: "Esa hoja tiene que ser **público-administrativa**: nada de datos de pacientes ni de casos. Funciona igual que un cartel en la sala de espera, pero escrito de una vez y listo para usar. Con ella, un asistente de IA redacta respuestas completas, amables y coherentes, que la secretaria revisa y envía. Mirá la lógica general en [atención al cliente con IA: guía para WhatsApp, mail y redes](/blog/atencion-al-cliente-con-ia-pymes-guia-whatsapp-mail-redes)."
       },
       {
         tipo: "subtitulo",
-        texto: "Un mensaje de recordatorio sin datos clínicos",
+        texto: "Un mensaje de recordatorio sin datos clínicos"
       },
       {
         tipo: "cita",
-        texto:
-          "«Hola [nombre], te recordamos tu turno del [día] a las [hora] en [consultorio]. Si no podés venir, avisanos con 24 horas de anticipación respondiendo este mensaje para ofrecerle el horario a otra persona. Te esperamos».",
+        texto: "«Hola [nombre], te recordamos tu turno del [día] a las [hora] en [consultorio]. Si no podés venir, avisanos con 24 horas de anticipación respondiendo este mensaje para ofrecerle el horario a otra persona. Te esperamos»."
       },
       {
         tipo: "parrafo",
-        texto:
-          "Observá qué falta: no dice con qué profesional, ni para qué estudio o tratamiento. Si el mensaje se lee en una pantalla ajena o se reenvía, no revela nada sobre la salud de la persona. Es un criterio útil para todos los mensajes automáticos del consultorio: que se entiendan sin exponer información sensible.",
+        texto: "Observá qué falta: no dice con qué profesional, ni para qué estudio o tratamiento. Si el mensaje se lee en una pantalla ajena o se reenvía, no revela nada sobre la salud de la persona. Es un criterio útil para todos los mensajes automáticos del consultorio: que se entiendan sin exponer información sensible."
       },
       {
         tipo: "subtitulo",
-        texto: "Las cuentas, con supuestos a la vista",
-      },
-      {
-        tipo: "tabla",
-        titulo: "Atención administrativa por día (supuesto)",
-        columnas: ["", "Antes", "Después"],
-        filas: [
-          ["Consultas por día (teléfono y mensajes)", "50", "50"],
-          ["Minutos promedio por consulta", "3", "1,5 (revisar y enviar)"],
-          ["Minutos por día", "150", "75"],
-          ["Llamados perdidos por día", "8", "4 (se reencauzan al mensaje)"],
-          ["Ausencias a turnos por semana", "10", "7 (con recordatorio)"],
-        ],
-        fuente: "Supuestos de ejemplo; no son resultados medidos.",
+        texto: "Dónde está la ganancia"
       },
       {
         tipo: "parrafo",
-        texto:
-          "Más de una hora diaria liberada para atender mejor a quien está en el mostrador, y menos pacientes que se pierden por un teléfono ocupado. Pero el indicador que más importa a un consultorio es otro: **cuántos turnos se pierden por ausencias**, porque cada hueco en la agenda es un ingreso que no vuelve. Por eso conviene medir las ausencias durante un mes antes de empezar y compararlas después.",
+        texto: "La secretaría recupera tiempo para atender mejor a quien está en el mostrador y se pierden menos pacientes por un teléfono ocupado. Pero el indicador que más importa a un consultorio es **cuántos turnos se pierden por ausencias**, porque cada hueco en la agenda es un ingreso que no vuelve. Conviene medirlo durante un mes antes de empezar y compararlo después."
       },
       {
         tipo: "subtitulo",
-        texto: "Cómo se arma en cuatro semanas",
+        texto: "Cómo se arma en cuatro semanas"
       },
       {
         tipo: "lista",
         items: [
           "**Semana 1:** anotar las preguntas repetidas y medir llamados perdidos y ausencias.",
           "**Semana 2:** escribir y aprobar la hoja de respuestas administrativas.",
-          "**Semana 3:** probar con el asistente: treinta preguntas reales, con tres o cuatro trampa (por ejemplo, un paciente que describe síntomas y pide orientación; el asistente debe derivar al profesional o a la guardia).",
-          "**Semana 4:** usarlo en el día a día, con la secretaria revisando cada respuesta, y revisar los números.",
-        ],
+          "**Semana 3:** probar el asistente con preguntas reales y algunas trampa, como un paciente que describe síntomas y pide orientación; tiene que derivar al profesional o a la guardia.",
+          "**Semana 4:** usarlo en el día a día, con la secretaría revisando cada respuesta, y mirar los números."
+        ]
       },
       {
         tipo: "subtitulo",
-        texto: "Cuidados específicos de un servicio de salud",
+        texto: "Cuidados específicos de un servicio de salud"
       },
       {
         tipo: "lista",
@@ -620,26 +622,24 @@ export const blogDic16: Post[] = [
           "**Nada de nombres ni diagnósticos juntos** en un mismo mensaje.",
           "**Consentimiento y aviso:** si los mensajes automáticos recogen datos, informar para qué se usan y ofrecer una forma de pedir su baja.",
           "**Cuentas del consultorio,** con acceso sólo para quien las necesita, y contraseñas que se cambian cuando alguien se va.",
-          "**Consulta con un especialista** en protección de datos de salud antes de conectar la IA con el sistema de turnos o con la historia clínica.",
-        ],
+          "**Consulta con un especialista** en protección de datos de salud antes de conectar la IA con el sistema de turnos o con la historia clínica."
+        ]
       },
       {
         tipo: "subtitulo",
-        texto: "Qué puede salir mal",
+        texto: "Qué puede salir mal"
       },
       {
         tipo: "parrafo",
-        texto:
-          "El principal riesgo es que alguien, por apuro, use el asistente para algo clínico: «resumime esta historia» o «¿qué puede significar este resultado?». Para evitarlo hay que decirlo de entrada, ponerlo por escrito y repetirlo. El segundo riesgo es que el asistente invente una cobertura o un precio. Por eso la hoja de respuestas es la única fuente, y cada cambio de obra social o de valor se actualiza el mismo día. Si ocurre un error, el protocolo está en [qué hacer cuando la IA se equivoca con un cliente](/blog/que-hacer-cuando-la-ia-se-equivoca-con-un-cliente).",
+        texto: "El principal riesgo es que alguien, por apuro, use el asistente para algo clínico: «resumime esta historia» o «¿qué puede significar este resultado?». Para evitarlo hay que decirlo de entrada, ponerlo por escrito y repetirlo. El segundo riesgo es que el asistente invente una cobertura o un precio. Por eso la hoja de respuestas es la única fuente, y cada cambio de obra social o de valor se actualiza el mismo día. Si ocurre un error, el protocolo está en [qué hacer cuando la IA se equivoca con un cliente](/blog/que-hacer-cuando-la-ia-se-equivoca-con-un-cliente)."
       },
       {
         tipo: "parrafo",
-        texto:
-          "Un tercer riesgo, menos evidente, es la costumbre: con el tiempo, el equipo se confía y deja de leer lo que sale. Para evitarlo, una vez por semana la responsable del consultorio revisa diez respuestas elegidas al azar y anota si hubo algún error o algún dato de más. Es una revisión de cinco minutos que mantiene la atención alta y permite corregir a tiempo.",
+        texto: "Un tercer riesgo, menos evidente, es la costumbre: con el tiempo, el equipo se confía y deja de leer lo que sale. Para evitarlo, una vez por semana la responsable del consultorio revisa diez respuestas elegidas al azar y anota si hubo algún error o algún dato de más. Es una revisión de cinco minutos que mantiene la atención alta y permite corregir a tiempo."
       },
       {
         tipo: "subtitulo",
-        texto: "Qué medir",
+        texto: "Qué medir"
       },
       {
         tipo: "lista",
@@ -647,194 +647,188 @@ export const blogDic16: Post[] = [
           "**Llamados no atendidos por día,** con el registro de la central telefónica o una anotación manual.",
           "**Tiempo hasta la primera respuesta** a un mensaje.",
           "**Ausencias a turnos** por semana, con y sin recordatorio.",
-          "**Minutos diarios de la secretaria** dedicados a consultas repetidas.",
-        ],
+          "**Minutos diarios de la secretaria** dedicados a consultas repetidas."
+        ]
       },
       {
         tipo: "subtitulo",
-        texto: "Preguntas frecuentes",
+        texto: "Qué conviene acordar entre profesionales y secretaría"
       },
       {
         tipo: "parrafo",
-        texto:
-          "**¿Puedo usar ChatGPT para contestar mensajes de pacientes?** Para preguntas administrativas generales sí, siempre que el asistente no reciba datos de salud ni de identidad de los pacientes y que una persona revise la respuesta antes de enviarla. Para cualquier cosa que involucre síntomas, estudios o tratamientos, no. Conviene usar una cuenta del consultorio y revisar las condiciones del servicio sobre el uso de los datos. Ante dudas, consultá con un especialista en protección de datos.",
+        texto: "En un consultorio donde atienden varios profesionales, cada uno suele tener sus propias reglas: cuánto dura una primera consulta, con cuánta anticipación se cancela, qué coberturas acepta, cuándo admite un sobreturno. Mientras esas reglas viven en la memoria de la secretaría, ninguna herramienta puede ayudar y cualquier reemplazo se vuelve difícil. Antes de sumar la IA conviene escribirlas, resolver las diferencias y decidir quién avisa cuando algo cambia. También hay que acordar qué se hace con lo que la hoja no responde: quién lo contesta, en qué plazo y si después se incorpora. Ese acuerdo ordena la atención aunque el asistente nunca llegue a usarse, y evita que el paciente reciba una respuesta distinta según quién lo atienda."
+      },
+      {
+        tipo: "subtitulo",
+        texto: "Preguntas frecuentes"
       },
       {
         tipo: "parrafo",
-        texto:
-          "**¿Qué pasa con los datos de salud según la ley argentina?** La Ley 25.326 de Protección de los Datos Personales considera sensibles a los datos que revelan información de salud, y establece que nadie está obligado a proporcionarlos y que sólo pueden tratarse con las garantías que la norma prevé. Además, la Ley 26.529 regula los derechos del paciente y la historia clínica. Para decisiones concretas conviene el asesoramiento de un profesional del derecho especializado en la materia.",
+        texto: "**¿Puedo usar ChatGPT para contestar mensajes de pacientes?** Para preguntas administrativas generales sí, siempre que el asistente no reciba datos de salud ni de identidad de los pacientes y que una persona revise la respuesta antes de enviarla. Para cualquier cosa que involucre síntomas, estudios o tratamientos, no. Conviene usar una cuenta del consultorio y revisar las condiciones del servicio sobre el uso de los datos. Ante dudas, consultá con un especialista en protección de datos."
       },
       {
         tipo: "parrafo",
-        texto:
-          "**¿Sirve la IA para recordar turnos?** Sí, y suele ser de lo más útil. Un recordatorio claro, enviado uno o dos días antes y con una forma fácil de cancelar, reduce las ausencias y permite ofrecer el horario a otra persona. La IA ayuda a redactar variantes del mensaje y a ordenar la lista de a quién escribir. El envío puede hacerse con las herramientas que ya tenga el sistema de turnos, sin mandar listas de pacientes a un asistente de uso general.",
+        texto: "**¿Qué pasa con los datos de salud según la ley argentina?** La Ley 25.326 de Protección de los Datos Personales considera sensibles a los datos que revelan información de salud, y establece que nadie está obligado a proporcionarlos y que sólo pueden tratarse con las garantías que la norma prevé. Además, la Ley 26.529 regula los derechos del paciente y la historia clínica. Para decisiones concretas conviene el asesoramiento de un profesional del derecho especializado en la materia."
       },
       {
         tipo: "parrafo",
-        texto:
-          "**¿Qué hago con un paciente que escribe por una urgencia?** Tiene que haber una respuesta fija y visible: en una urgencia, comunicarse con el servicio de emergencias o ir a una guardia, y no esperar la respuesta del consultorio. El asistente no evalúa gravedad ni orienta. Si el mensaje parece urgente, la secretaria o el profesional lo atienden de inmediato. Conviene que la hoja de respuestas incluya el texto de derivación aprobado por los profesionales.",
+        texto: "**¿Sirve la IA para recordar turnos?** Sí, y suele ser de lo más útil. Un recordatorio claro, enviado uno o dos días antes y con una forma fácil de cancelar, reduce las ausencias y permite ofrecer el horario a otra persona. La IA ayuda a redactar variantes del mensaje y a ordenar la lista de a quién escribir. El envío puede hacerse con las herramientas que ya tenga el sistema de turnos, sin mandar listas de pacientes a un asistente de uso general."
       },
       {
         tipo: "parrafo",
-        texto:
-          "**¿Cuánto tiempo lleva armarlo?** Entre tres y cuatro semanas, con unas pocas horas de trabajo repartidas: la mayor parte del tiempo es escribir y aprobar la hoja de respuestas y probar el asistente. No hay que comprar sistemas ni cambiar el programa de turnos. Después se necesita una revisión mensual de treinta minutos para actualizar coberturas, valores y horarios. Si cambia la información y nadie actualiza la hoja, el asistente repite lo viejo.",
+        texto: "**¿Qué hago con un paciente que escribe por una urgencia?** Tiene que haber una respuesta fija y visible: en una urgencia, comunicarse con el servicio de emergencias o ir a una guardia, y no esperar la respuesta del consultorio. El asistente no evalúa gravedad ni orienta. Si el mensaje parece urgente, la secretaria o el profesional lo atienden de inmediato. Conviene que la hoja de respuestas incluya el texto de derivación aprobado por los profesionales."
       },
       {
         tipo: "parrafo",
-        texto:
-          "**¿Sirve para otros servicios con turnos?** Sí. El esquema es el mismo para una peluquería, un taller, un estudio contable o un gimnasio: una hoja de respuestas, recordatorios claros, reprogramaciones con confirmación humana y una regla de lo que no se hace con IA. En salud, el límite clínico es más estricto, pero la lógica de preparar la información, probar y medir es idéntica. Para empezar, mirá [por dónde empezar a implementar IA en una empresa](/blog/por-donde-empezar-a-implementar-ia-en-una-empresa).",
+        texto: "**¿Cuánto tiempo lleva armarlo?** Entre tres y cuatro semanas, con unas pocas horas de trabajo repartidas: la mayor parte del tiempo es escribir y aprobar la hoja de respuestas y probar el asistente. No hay que comprar sistemas ni cambiar el programa de turnos. Después se necesita una revisión mensual de treinta minutos para actualizar coberturas, valores y horarios. Si cambia la información y nadie actualiza la hoja, el asistente repite lo viejo."
+      },
+      {
+        tipo: "parrafo",
+        texto: "**¿Sirve para otros servicios con turnos?** Sí. El esquema es el mismo para una peluquería, un taller, un estudio contable o un gimnasio: una hoja de respuestas, recordatorios claros, reprogramaciones con confirmación humana y una regla de lo que no se hace con IA. En salud, el límite clínico es más estricto, pero la lógica de preparar la información, probar y medir es idéntica. Para empezar, mirá [por dónde empezar a implementar IA en una empresa](/blog/por-donde-empezar-a-implementar-ia-en-una-empresa)."
       },
       {
         tipo: "fuentes",
         items: [
           {
             label: "Ley 25.326 de Protección de los Datos Personales (Infoleg)",
-            url: "https://servicios.infoleg.gob.ar/infolegInternet/anexos/60000-64999/64790/norma.htm",
+            url: "https://servicios.infoleg.gob.ar/infolegInternet/anexos/60000-64999/64790/norma.htm"
           },
           {
             label: "Ley 26.529 de Derechos del Paciente, Historia Clínica y Consentimiento Informado (Infoleg)",
-            url: "https://servicios.infoleg.gob.ar/infolegInternet/anexos/160000-164999/160432/norma.htm",
+            url: "https://servicios.infoleg.gob.ar/infolegInternet/anexos/160000-164999/160432/norma.htm"
           },
           {
             label: "Agencia de Acceso a la Información Pública — Protección de datos personales",
-            url: "https://www.argentina.gob.ar/aaip/datospersonales",
-          },
-        ],
-      },
-    ],
+            url: "https://www.argentina.gob.ar/aaip/datospersonales"
+          }
+        ]
+      }
+    ]
   },
 
   /* =================================================================
-     9. EJEMPLO: INMOBILIARIA
+     9. SECTOR: INMOBILIARIA
      ================================================================= */
   {
     slug: "ejemplo-inmobiliaria-fichas-y-consultas-con-ia",
-    titulo: "Una inmobiliaria con sesenta propiedades y treinta consultas por día: cómo ordenar fichas y primeras respuestas con IA",
-    tituloSeo: "Inmobiliaria: fichas de propiedades y consultas con IA",
-    categoria: "Casos",
+    titulo: "Inmobiliarias: cómo ordenar las fichas de propiedades y las primeras respuestas con IA",
+    tituloSeo: "Inmobiliarias: fichas de propiedades y consultas con IA",
+    categoria: "Ventas",
     fecha: "2026-08-25",
     fechaLabel: "25 de agosto de 2026",
     lectura: "9 min de lectura",
-    resumen:
-      "Un ejemplo armado, con supuestos a la vista: una inmobiliaria chica que publica en varios portales y recibe consultas por WhatsApp y mail. Cómo se arma una ficha única por propiedad, qué redacta la IA (descripciones y primeras respuestas), qué confirma siempre una persona (precio, disponibilidad y condiciones) y qué medir.",
+    resumen: "En las inmobiliarias chicas y medianas, cada cambio hay que corregirlo en varios portales y las consultas se repiten. Cómo armar una ficha única por propiedad, qué redacta la IA, qué confirma siempre una persona y qué medir.",
     paraQuien: "dueños y corredores de inmobiliarias chicas y medianas de Argentina, y de cualquier negocio que publica productos únicos en varios lugares y responde las mismas preguntas.",
     claves: [
       "**El punto de partida es una ficha única por propiedad,** con datos verificados, de la que salen todas las publicaciones.",
       "**La IA redacta** descripciones, títulos y primeras respuestas; **una persona confirma** precio, disponibilidad y condiciones.",
       "**Se evita el error clásico:** datos distintos en cada portal, o propiedades ya alquiladas que siguen publicadas.",
-      "**Cómo medir:** tiempo hasta la primera respuesta, visitas coordinadas por consulta y consultas sin respuesta.",
+      "**Cómo medir:** tiempo hasta la primera respuesta, visitas coordinadas por consulta y consultas sin respuesta."
     ],
     img: "/images/blog/ejemplo-inmobiliaria-fichas-y-consultas-con-ia.jpg",
     imgLabel: "/images/blog/ejemplo-inmobiliaria-fichas-y-consultas-con-ia.jpg",
     cuerpo: [
       {
+        tipo: "subtitulo",
+        texto: "La situación"
+      },
+      {
         tipo: "parrafo",
-        texto:
-          "**Aclaración:** este es un ejemplo armado. No es un cliente nuestro ni tiene resultados medidos. Los números son supuestos para que los cambies por los de tu inmobiliaria.",
+        texto: "En las inmobiliarias, las propiedades se publican en el sitio propio, en portales y en redes. Cada vez que cambia un precio o se alquila un departamento hay que corregirlo en todos lados, y alguno suele quedar desactualizado. Las preguntas se repiten: «¿sigue disponible?», «¿aceptan mascotas?», «¿cuánto son las expensas?». Quien consulta suele escribir a varias inmobiliarias a la vez, y el que contesta primero suele quedarse con la visita."
       },
       {
         tipo: "subtitulo",
-        texto: "La situación",
+        texto: "El primer paso no es la IA: es una ficha única por propiedad"
       },
       {
         tipo: "parrafo",
-        texto:
-          "Una inmobiliaria con tres corredores administra unas sesenta propiedades en venta y alquiler. Las publica en su sitio, en dos portales y en redes. Cada vez que cambia un precio o se alquila un departamento, hay que corregirlo en cuatro lugares, y a veces alguno queda desactualizado. Las consultas llegan por todos lados, y las preguntas se repiten: «¿sigue disponible?», «¿aceptan mascotas?», «¿cuánto son las expensas?», «¿se puede ver mañana?». Quien consulta suele escribirle a varias inmobiliarias a la vez, y el que contesta primero suele quedarse con la visita.",
-      },
-      {
-        tipo: "subtitulo",
-        texto: "El primer paso no es la IA: es una ficha única por propiedad",
+        texto: "Antes de usar cualquier herramienta, la inmobiliaria arma una **ficha única** para cada propiedad, en una planilla compartida o en una hoja por propiedad. Tiene siempre los mismos campos: dirección y barrio, tipo, metros cubiertos y descubiertos, ambientes, antigüedad, estado, precio y moneda, expensas, servicios, si acepta mascotas, requisitos de garantía en alquileres, fecha de última verificación y quién la verificó. Esa ficha es la única fuente de verdad: todo lo que se publica o se responde sale de ahí."
       },
       {
         tipo: "parrafo",
-        texto:
-          "Antes de usar cualquier herramienta, la inmobiliaria arma una **ficha única** para cada propiedad, en una planilla compartida o en una hoja por propiedad. Tiene siempre los mismos campos: dirección y barrio, tipo, metros cubiertos y descubiertos, ambientes, antigüedad, estado, precio y moneda, expensas, servicios, si acepta mascotas, requisitos de garantía en alquileres, fecha de última verificación y quién la verificó. Esa ficha es la única fuente de verdad: todo lo que se publica o se responde sale de ahí.",
-      },
-      {
-        tipo: "parrafo",
-        texto:
-          "La columna que más ayuda es **fecha de última verificación**. Si una ficha lleva más de quince días sin revisarse, se marca en amarillo en la propia planilla (o con un aviso en la columna de estado) y alguien llama al propietario para confirmar. Así se evita uno de los problemas que más enojan a quien consulta: preguntar por una propiedad que ya no está.",
+        texto: "La columna que más ayuda es **fecha de última verificación**. Si una ficha lleva más de quince días sin revisarse, se marca en amarillo en la propia planilla (o con un aviso en la columna de estado) y alguien llama al propietario para confirmar. Así se evita uno de los problemas que más enojan a quien consulta: preguntar por una propiedad que ya no está."
       },
       {
         tipo: "tabla",
         titulo: "Qué hace la IA y qué confirma siempre una persona",
-        columnas: ["Tarea", "Quién la hace"],
-        filas: [
-          ["Redactar el título y la descripción de la publicación a partir de la ficha", "La IA redacta; el corredor revisa que coincida con la ficha"],
-          ["Adaptar el texto a cada portal (largo, formato, tono)", "La IA; el corredor revisa"],
-          ["Responder «¿sigue disponible?» y preguntas con respuesta en la ficha", "La IA redacta el borrador; una persona confirma disponibilidad antes de enviar"],
-          ["Precio, rebajas y negociación", "Una persona, siempre"],
-          ["Condiciones de contrato, garantías y requisitos legales", "Una persona, con asesoramiento profesional"],
-          ["Descripción de fotos y detección de datos incompletos en la ficha", "La IA propone; una persona decide"],
+        columnas: [
+          "Tarea",
+          "Quién la hace"
         ],
+        filas: [
+          [
+            "Redactar el título y la descripción de la publicación a partir de la ficha",
+            "La IA redacta; el corredor revisa que coincida con la ficha"
+          ],
+          [
+            "Adaptar el texto a cada portal (largo, formato, tono)",
+            "La IA; el corredor revisa"
+          ],
+          [
+            "Responder «¿sigue disponible?» y preguntas con respuesta en la ficha",
+            "La IA redacta el borrador; una persona confirma disponibilidad antes de enviar"
+          ],
+          [
+            "Precio, rebajas y negociación",
+            "Una persona, siempre"
+          ],
+          [
+            "Condiciones de contrato, garantías y requisitos legales",
+            "Una persona, con asesoramiento profesional"
+          ],
+          [
+            "Descripción de fotos y detección de datos incompletos en la ficha",
+            "La IA propone; una persona decide"
+          ]
+        ]
       },
       {
         tipo: "subtitulo",
-        texto: "De la ficha a la publicación",
+        texto: "De la ficha a la publicación"
       },
       {
         tipo: "parrafo",
-        texto:
-          "Con la ficha completa, el corredor la pega en el asistente y pide un texto con una estructura fija. Un pedido que funciona:",
+        texto: "Con la ficha completa, el corredor la pega en el asistente y pide un texto con una estructura fija. Un pedido que funciona:"
       },
       {
         tipo: "cita",
-        texto:
-          "«Con los datos de esta ficha, redactá una descripción de unas 120 palabras para un portal inmobiliario, en español rioplatense, tono cálido y concreto. Mencioná sólo lo que figure en la ficha. No agregues adjetivos que no puedas respaldar con datos (por ejemplo, no digas “luminoso” si la ficha no lo indica). Si falta algún dato importante para quien busca, listalo al final como pregunta para el corredor».",
+        texto: "«Con los datos de esta ficha, redactá una descripción de unas 120 palabras para un portal inmobiliario, en español rioplatense, tono cálido y concreto. Mencioná sólo lo que figure en la ficha. No agregues adjetivos que no puedas respaldar con datos (no digas “luminoso” si la ficha no lo indica). Si falta algún dato importante para quien busca, listalo al final como pregunta para el corredor»."
       },
       {
         tipo: "parrafo",
-        texto:
-          "La última instrucción es útil: el asistente señala qué le falta a la ficha (¿tiene cochera?, ¿cuánto son las expensas?), en lugar de inventar. Y la regla de «sólo lo que figure en la ficha» evita las exageraciones que luego generan reclamos. En una operación inmobiliaria, una descripción equivocada sobre metros, estado o servicios puede convertirse en un problema serio, así que cada texto lo lee el corredor antes de publicar.",
+        texto: "La última instrucción es útil: el asistente señala qué le falta a la ficha (¿tiene cochera?, ¿cuánto son las expensas?), en lugar de inventar. Y la regla de «sólo lo que figure en la ficha» evita las exageraciones que luego generan reclamos. En una operación inmobiliaria, una descripción equivocada sobre metros, estado o servicios puede convertirse en un problema serio, así que cada texto lo lee el corredor antes de publicar."
       },
       {
         tipo: "subtitulo",
-        texto: "Primeras respuestas, rápido y sin inventar",
+        texto: "Primeras respuestas, rápido y sin inventar"
       },
       {
         tipo: "parrafo",
-        texto:
-          "Para las consultas, el corredor pega la pregunta junto con la ficha de la propiedad y pide un borrador de respuesta. El asistente contesta con los datos que hay, y para lo que no figura dice «lo confirmo y te escribo». Antes de enviar, el corredor verifica la disponibilidad. Una respuesta de 30 segundos revisada vale más que una perfecta a las 24 horas. Es la misma lógica que explicamos en [ejemplo: hotel pequeño y consultas de huéspedes con IA](/blog/ejemplo-hotel-pequeno-consultas-de-huespedes-con-ia).",
+        texto: "Para las consultas, se pega la pregunta junto con la ficha de la propiedad y se pide un borrador de respuesta. El asistente contesta con los datos que hay, y para lo que no figura dice «lo confirmo y te escribo». Antes de enviar, una persona verifica la disponibilidad. Una respuesta rápida y revisada vale más que una perfecta al día siguiente. Es la misma lógica de [las consultas en alojamientos chicos](/blog/ejemplo-hotel-pequeno-consultas-de-huespedes-con-ia)."
       },
       {
         tipo: "parrafo",
-        texto:
-          "También se puede armar un mensaje para coordinar la visita con tres horarios posibles, un recordatorio el día anterior y un seguimiento después de la visita, con una pregunta concreta («¿qué te pareció?, ¿querés que te muestre otras opciones en la misma zona?»). Para ordenar ese seguimiento, la planilla del artículo [seguimiento de clientes sin CRM, con IA y una planilla](/blog/seguimiento-de-clientes-sin-crm-con-ia-y-una-planilla) sirve tal cual.",
+        texto: "También se puede armar un mensaje para coordinar la visita con tres horarios posibles, un recordatorio el día anterior y un seguimiento después de la visita, con una pregunta concreta («¿qué te pareció?, ¿querés que te muestre otras opciones en la misma zona?»). Para ordenar ese seguimiento, la planilla del artículo [seguimiento de clientes sin CRM, con IA y una planilla](/blog/seguimiento-de-clientes-sin-crm-con-ia-y-una-planilla) sirve tal cual."
       },
       {
         tipo: "subtitulo",
-        texto: "Las cuentas, con supuestos a la vista",
-      },
-      {
-        tipo: "tabla",
-        titulo: "Consultas y publicaciones (supuesto)",
-        columnas: ["", "Antes", "Después"],
-        filas: [
-          ["Consultas por día", "30", "30"],
-          ["Minutos por consulta", "5", "2,5 (revisar y enviar)"],
-          ["Minutos por día", "150", "75"],
-          ["Tiempo para publicar una propiedad nueva", "60 minutos", "25 minutos (ficha + texto revisado)"],
-          ["Tiempo hasta la primera respuesta", "Horas", "Dentro de la hora en horario de atención"],
-        ],
-        fuente: "Supuestos de ejemplo; no son resultados medidos.",
+        texto: "Dónde está la ganancia"
       },
       {
         tipo: "parrafo",
-        texto:
-          "El tiempo que se libera es útil, pero el indicador clave para una inmobiliaria es **cuántas consultas se convierten en una visita coordinada**. Una respuesta rápida y concreta no cierra una operación, pero aumenta las chances de que la persona venga a ver la propiedad. Por eso conviene contar, antes y después, cuántas consultas terminan en visita.",
+        texto: "El tiempo que se libera es útil, pero el indicador clave para una inmobiliaria es **cuántas consultas se convierten en una visita coordinada**. Una respuesta rápida y concreta no cierra una operación, pero aumenta las chances de que la persona vaya a ver la propiedad. Por eso conviene contar ese dato antes y después."
       },
       {
         tipo: "subtitulo",
-        texto: "Fotos, planos y videos",
+        texto: "Fotos, planos y videos"
       },
       {
         tipo: "parrafo",
-        texto:
-          "Los asistentes pueden mirar las fotos de la propiedad y sugerir descripciones de ambientes, o detectar qué falta: si no hay foto de la cocina o del baño, es una buena señal para pedir más material. También sirve para armar el texto del pie de cada imagen en los portales. Lo que nunca debe hacerse es usar IA para modificar fotos de forma que cambie cómo se ve la propiedad: agregar muebles, quitar defectos o cambiar el cielo. Es engañoso, afecta la confianza y, además, puede generar reclamos por publicidad engañosa.",
+        texto: "Los asistentes pueden mirar las fotos de la propiedad y sugerir descripciones de ambientes, o detectar qué falta: si no hay foto de la cocina o del baño, es una buena señal para pedir más material. También sirve para armar el texto del pie de cada imagen en los portales. Lo que nunca debe hacerse es usar IA para modificar fotos de forma que cambie cómo se ve la propiedad: agregar muebles, quitar defectos o cambiar el cielo. Es engañoso, afecta la confianza y, además, puede generar reclamos por publicidad engañosa."
       },
       {
         tipo: "subtitulo",
-        texto: "Cuidados específicos del rubro",
+        texto: "Cuidados específicos del rubro"
       },
       {
         tipo: "lista",
@@ -843,175 +837,183 @@ export const blogDic16: Post[] = [
           "**Precios en dólares o pesos:** que figure siempre la moneda y la fecha de verificación, y que el asistente no convierta ni actualice valores por su cuenta.",
           "**Condiciones del contrato:** los requisitos de garantía, los plazos y las cláusulas los explica una persona. La IA puede ayudar a redactar un resumen, pero no reemplaza el asesoramiento legal.",
           "**Datos personales de quienes consultan:** pedí sólo lo necesario, informá para qué se usan y cuidá quién accede a la planilla. Mirá [es seguro subir datos de la empresa a ChatGPT](/blog/es-seguro-subir-datos-empresa-chatgpt).",
-          "**Discriminación:** el asistente no debe filtrar ni orientar a los interesados según su origen, edad, género u otra característica. Las respuestas son iguales para todas las personas.",
-        ],
+          "**Discriminación:** el asistente no debe filtrar ni orientar a los interesados según su origen, edad, género u otra característica. Las respuestas son iguales para todas las personas."
+        ]
       },
       {
         tipo: "subtitulo",
-        texto: "Cómo se arma en tres semanas",
+        texto: "Cómo se arma en tres semanas"
       },
       {
         tipo: "lista",
         items: [
-          "**Semana 1:** definir los campos de la ficha, cargar las diez propiedades más consultadas y medir el estado actual (tiempo de respuesta, consultas sin responder, visitas por consulta).",
+          "**Semana 1:** definir los campos de la ficha, cargar las propiedades más consultadas y medir el estado actual (tiempo de respuesta, consultas sin responder, visitas por consulta).",
           "**Semana 2:** completar el resto de las fichas, redactar las descripciones con IA y revisarlas, y publicar con un único criterio en todos los portales.",
-          "**Semana 3:** usar el método para las consultas del día a día y comparar los números con los de la semana 1.",
-        ],
+          "**Semana 3:** usar el método para las consultas del día a día y comparar los números con los de la semana 1."
+        ]
       },
       {
         tipo: "subtitulo",
-        texto: "Qué puede salir mal",
+        texto: "Qué puede salir mal"
       },
       {
         tipo: "parrafo",
-        texto:
-          "Lo más probable es que la ficha se desactualice: se alquiló una propiedad y nadie la sacó, o cambió el precio y sólo se corrigió en un portal. Por eso la fecha de verificación y la persona responsable son parte esencial del método. Lo segundo es que el asistente use un adjetivo o un dato que no estaba en la ficha. La regla «sólo lo que figura» y la lectura del corredor antes de publicar lo evitan. Y lo tercero es no medir: sin los números de antes, nadie sabe si el cambio sirvió. Para esto último, [cómo medir si la IA sirve en una PyME](/blog/como-medir-si-ia-sirve-pyme).",
+        texto: "Lo más probable es que la ficha se desactualice: se alquiló una propiedad y nadie la sacó, o cambió el precio y sólo se corrigió en un portal. Por eso la fecha de verificación y la persona responsable son parte esencial del método. Lo segundo es que el asistente use un adjetivo o un dato que no estaba en la ficha. La regla «sólo lo que figura» y la lectura del corredor antes de publicar lo evitan. Y lo tercero es no medir: sin los números de antes, nadie sabe si el cambio sirvió. Para esto último, [cómo medir si la IA sirve en una PyME](/blog/como-medir-si-ia-sirve-pyme)."
       },
       {
         tipo: "subtitulo",
-        texto: "Preguntas frecuentes",
+        texto: "Preguntas frecuentes"
       },
       {
         tipo: "parrafo",
-        texto:
-          "**¿Puedo publicar descripciones escritas por IA en los portales?** Sí, siempre que el contenido sea veraz, coincida con la ficha y lo revise una persona. Los portales exigen que la información sea correcta, y vos sos responsable de lo que se publica. Conviene evitar textos genéricos: pedile al asistente que use los datos propios de cada propiedad, como la orientación, la cercanía a servicios y el estado, para que las publicaciones se distingan de las de otras inmobiliarias.",
+        texto: "**¿Puedo publicar descripciones escritas por IA en los portales?** Sí, siempre que el contenido sea veraz, coincida con la ficha y lo revise una persona. Los portales exigen que la información sea correcta, y vos sos responsable de lo que se publica. Conviene evitar textos genéricos: pedile al asistente que use los datos propios de cada propiedad, como la orientación, la cercanía a servicios y el estado, para que las publicaciones se distingan de las de otras inmobiliarias."
       },
       {
         tipo: "parrafo",
-        texto:
-          "**¿La IA puede decirle a un interesado cuánto vale una propiedad?** No debería. El valor y su negociación son decisión del propietario y del corredor, y dependen de factores que cambian. Un asistente puede ayudar a ordenar datos de propiedades comparables que vos le des, para que prepares una tasación, pero el número final es tuyo. Si el asistente estima un precio por su cuenta, puede inventarlo, y un valor equivocado genera problemas con los propietarios.",
+        texto: "**¿La IA puede decirle a un interesado cuánto vale una propiedad?** No debería. El valor y su negociación son decisión del propietario y del corredor, y dependen de factores que cambian. Un asistente puede ayudar a ordenar datos de propiedades comparables que vos le des, para que prepares una tasación, pero el número final es tuyo. Si el asistente estima un precio por su cuenta, puede inventarlo, y un valor equivocado genera problemas con los propietarios."
       },
       {
         tipo: "parrafo",
-        texto:
-          "**¿Qué herramienta conviene usar?** Para empezar, un asistente de uso general en una cuenta de la inmobiliaria, junto con una planilla compartida. Algunos programas de gestión inmobiliaria incorporan funciones de IA para redactar publicaciones o responder consultas; puede valer la pena probarlas si ya trabajás con uno. Antes de comprar nada, hacé la ficha única y medí. Con ese orden, vas a poder comparar herramientas con criterio, usando la [grilla de 8 preguntas para comparar herramientas de IA](/blog/grilla-de-8-preguntas-para-comparar-herramientas-de-ia).",
+        texto: "**¿Qué herramienta conviene usar?** Para empezar, un asistente de uso general en una cuenta de la inmobiliaria, junto con una planilla compartida. Algunos programas de gestión inmobiliaria incorporan funciones de IA para redactar publicaciones o responder consultas; puede valer la pena probarlas si ya trabajás con uno. Antes de comprar nada, hacé la ficha única y medí. Con ese orden, vas a poder comparar herramientas con criterio, usando la [grilla de 8 preguntas para comparar herramientas de IA](/blog/grilla-de-8-preguntas-para-comparar-herramientas-de-ia)."
       },
       {
         tipo: "parrafo",
-        texto:
-          "**¿Sirve para propiedades en alquiler temporario o comercial?** Sí. El método es el mismo: una ficha con los datos que se preguntan en cada caso, textos redactados desde la ficha y respuestas revisadas. Cambian los campos: en un alquiler temporario importan la capacidad, las reglas de la casa y la disponibilidad por fechas; en un local comercial, los metros, la habilitación y el tipo de actividad permitida. Armá una ficha distinta para cada tipo de propiedad.",
+        texto: "**¿Sirve para propiedades en alquiler temporario o comercial?** Sí. El método es el mismo: una ficha con los datos que se preguntan en cada caso, textos redactados desde la ficha y respuestas revisadas. Cambian los campos: en un alquiler temporario importan la capacidad, las reglas de la casa y la disponibilidad por fechas; en un local comercial, los metros, la habilitación y el tipo de actividad permitida. Armá una ficha distinta para cada tipo de propiedad."
       },
       {
         tipo: "parrafo",
-        texto:
-          "**¿Cómo evito que las publicaciones se desactualicen?** Con una persona responsable, una fecha de verificación en cada ficha y una revisión semanal de las que llevan más de quince días sin una nueva verificación. Cuando una propiedad se alquila o se vende, se marca en la ficha y se baja de todos los portales el mismo día. La IA puede ayudarte a listar qué fichas están vencidas y a redactar el mensaje de consulta al propietario, pero la verificación la hace una persona.",
+        texto: "**¿Cómo evito que las publicaciones se desactualicen?** Con una persona responsable, una fecha de verificación en cada ficha y una revisión semanal de las que llevan más de quince días sin una nueva verificación. Cuando una propiedad se alquila o se vende, se marca en la ficha y se baja de todos los portales el mismo día. La IA puede ayudarte a listar qué fichas están vencidas y a redactar el mensaje de consulta al propietario, pero la verificación la hace una persona."
       },
       {
         tipo: "parrafo",
-        texto:
-          "**¿Qué datos de los interesados puedo guardar?** Los que necesites para atenderlos, como nombre, contacto y qué buscan, y nada más. Informá para qué los usás y ofrecé una forma de pedir la baja. No cargues documentos ni información financiera en un asistente de uso general. Si vas a guardar estos datos en una base propia, la Ley de Protección de Datos Personales tiene requisitos de registro y de seguridad; consultá con quien asesora a tu inmobiliaria.",
+        texto: "**¿Qué datos de los interesados puedo guardar?** Los que necesites para atenderlos, como nombre, contacto y qué buscan, y nada más. Informá para qué los usás y ofrecé una forma de pedir la baja. No cargues documentos ni información financiera en un asistente de uso general. Si vas a guardar estos datos en una base propia, la Ley de Protección de Datos Personales tiene requisitos de registro y de seguridad; consultá con quien asesora a tu inmobiliaria."
       },
       {
         tipo: "fuentes",
         items: [
           {
             label: "Ley 25.326 de Protección de los Datos Personales (Infoleg)",
-            url: "https://servicios.infoleg.gob.ar/infolegInternet/anexos/60000-64999/64790/norma.htm",
+            url: "https://servicios.infoleg.gob.ar/infolegInternet/anexos/60000-64999/64790/norma.htm"
           },
           {
             label: "Ley 24.240 de Defensa del Consumidor (Infoleg)",
-            url: "https://servicios.infoleg.gob.ar/infolegInternet/anexos/0-4999/638/norma.htm",
+            url: "https://servicios.infoleg.gob.ar/infolegInternet/anexos/0-4999/638/norma.htm"
           },
           {
             label: "Agencia de Acceso a la Información Pública — Protección de datos personales",
-            url: "https://www.argentina.gob.ar/aaip/datospersonales",
-          },
-        ],
-      },
-    ],
+            url: "https://www.argentina.gob.ar/aaip/datospersonales"
+          }
+        ]
+      }
+    ]
   },
 
   /* =================================================================
-     10. EJEMPLO: RESTAURANTE
+     10. SECTOR: RESTAURANTE
      ================================================================= */
   {
     slug: "ejemplo-restaurante-resenas-proveedores-y-carta-con-ia",
-    titulo: "Un restaurante con veinte mesas y mil tareas a la vez: reseñas, pedidos a proveedores y carta con IA",
-    tituloSeo: "Restaurante: reseñas, proveedores y carta con IA",
-    categoria: "Casos",
+    titulo: "Restaurantes y bares: cómo usar IA para reseñas, pedidos a proveedores y carta",
+    tituloSeo: "Gastronomía: reseñas, proveedores y carta con IA",
+    categoria: "Método",
     fecha: "2026-08-26",
     fechaLabel: "26 de agosto de 2026",
     lectura: "9 min de lectura",
-    resumen:
-      "Un ejemplo armado, con supuestos a la vista: un restaurante de veinte mesas donde el dueño también hace compras y atiende las redes. Cómo la IA ayuda con tres tareas concretas (responder reseñas, preparar pedidos a proveedores y mantener la carta y sus descripciones), qué sigue siendo siempre humano (cocina, alérgenos y precios) y qué medir.",
+    resumen: "En la gastronomía, las tareas de escritorio quedan para cuando sobra un rato. Cómo la IA ayuda con las reseñas, los pedidos a proveedores y las descripciones de la carta, qué sigue siendo humano (cocina, alérgenos y precios) y qué medir.",
     paraQuien: "dueños y encargados de restaurantes, bares, cafeterías y locales gastronómicos de Argentina, y de cualquier negocio de atención al público que responde reseñas y compra a varios proveedores.",
     claves: [
       "**Tres tareas, no una revolución:** reseñas, pedidos a proveedores y carta.",
       "**Las reseñas se responden con voz propia:** la IA propone, el dueño aprueba y firma.",
       "**Alérgenos, ingredientes y precios** los confirma siempre una persona de la cocina.",
-      "**Cómo medir:** minutos semanales dedicados, reseñas respondidas y faltantes de mercadería.",
+      "**Cómo medir:** minutos semanales dedicados, reseñas respondidas y faltantes de mercadería."
     ],
     img: "/images/blog/ejemplo-restaurante-resenas-proveedores-y-carta-con-ia.jpg",
     imgLabel: "/images/blog/ejemplo-restaurante-resenas-proveedores-y-carta-con-ia.jpg",
     cuerpo: [
       {
+        tipo: "subtitulo",
+        texto: "La situación"
+      },
+      {
         tipo: "parrafo",
-        texto:
-          "**Aclaración:** este es un ejemplo armado. No es un cliente nuestro ni tiene resultados medidos. Los números son supuestos para que los cambies por los de tu local.",
+        texto: "En los restaurantes y bares chicos, quien dirige el local suele también cocinar algunos días, hacer las compras, armar la carta y contestar las redes. Las reseñas sin responder se acumulan, los pedidos a proveedores se hacen de memoria y a veces falta algo en pleno fin de semana."
       },
       {
         tipo: "subtitulo",
-        texto: "La situación",
+        texto: "Tres tareas para empezar, y nada más"
       },
       {
         tipo: "parrafo",
-        texto:
-          "Un restaurante de veinte mesas, con un dueño que también cocina algunos días, un encargado de salón y cinco personas más entre cocina y atención. El dueño hace las compras, arma la carta, contesta los mensajes de las redes y mira las reseñas cuando le queda un rato, o sea casi nunca. Las reseñas sin responder se acumulan, los pedidos a los proveedores se hacen de memoria y a veces falta algo un sábado a la noche, y los platos del día se anotan a mano en una pizarra.",
-      },
-      {
-        tipo: "subtitulo",
-        texto: "Tres tareas para empezar, y nada más",
-      },
-      {
-        tipo: "parrafo",
-        texto:
-          "El error más común en un negocio gastronómico es querer «implementar IA» en todo. Conviene elegir tareas chicas, repetidas y que se hagan fuera del servicio, cuando hay tiempo para revisar. En este ejemplo son tres: responder reseñas, preparar pedidos a proveedores y mantener la carta y sus descripciones. La cocina, el trato en el salón y todo lo que sucede en pleno servicio siguen siendo humanos.",
+        texto: "El error más común en un negocio gastronómico es querer «implementar IA» en todo. Conviene elegir tareas chicas, repetidas y que se hagan fuera del servicio, cuando hay tiempo para revisar. Tres cumplen esas condiciones: responder reseñas, preparar pedidos a proveedores y mantener la carta y sus descripciones. La cocina, el trato en el salón y todo lo que sucede en pleno servicio siguen siendo humanos."
       },
       {
         tipo: "tabla",
         titulo: "Qué se hace con IA y qué no",
-        columnas: ["Tarea", "¿Con IA?", "Quién decide"],
-        filas: [
-          ["Responder reseñas en Google y otras plataformas", "Sí, como borrador", "El dueño o el encargado aprueban y firman"],
-          ["Preparar la lista de pedido a cada proveedor", "Sí, a partir de lo que falta", "Quien compra revisa cantidades"],
-          ["Redactar descripciones de platos para la carta y las redes", "Sí, con la receta como fuente", "La cocina confirma ingredientes y alérgenos"],
-          ["Precios de la carta", "No", "El dueño"],
-          ["Alérgenos, ingredientes y aptitud (sin TACC, vegano, etc.)", "No inventar nunca", "La cocina, con la receta a la vista"],
-          ["Atención en el salón y reclamos de mesa", "No", "El equipo, en el momento"],
+        columnas: [
+          "Tarea",
+          "¿Con IA?",
+          "Quién decide"
         ],
+        filas: [
+          [
+            "Responder reseñas en Google y otras plataformas",
+            "Sí, como borrador",
+            "El dueño o el encargado aprueban y firman"
+          ],
+          [
+            "Preparar la lista de pedido a cada proveedor",
+            "Sí, a partir de lo que falta",
+            "Quien compra revisa cantidades"
+          ],
+          [
+            "Redactar descripciones de platos para la carta y las redes",
+            "Sí, con la receta como fuente",
+            "La cocina confirma ingredientes y alérgenos"
+          ],
+          [
+            "Precios de la carta",
+            "No",
+            "El dueño"
+          ],
+          [
+            "Alérgenos, ingredientes y aptitud (sin TACC, vegano, etc.)",
+            "No inventar nunca",
+            "La cocina, con la receta a la vista"
+          ],
+          [
+            "Atención en el salón y reclamos de mesa",
+            "No",
+            "El equipo, en el momento"
+          ]
+        ]
       },
       {
         tipo: "subtitulo",
-        texto: "Tarea 1: responder las reseñas",
+        texto: "Tarea 1: responder las reseñas"
       },
       {
         tipo: "parrafo",
-        texto:
-          "Las reseñas son la vidriera del local: mucha gente decide dónde comer mirando las estrellas y leyendo cómo respondió el dueño. Contestar bien lleva tiempo y cuesta encontrar las palabras, sobre todo ante una crítica injusta. Acá la IA ayuda bien: el dueño pega la reseña y pide un borrador con su tono. Un pedido que funciona:",
+        texto: "Las reseñas son la vidriera del local: mucha gente decide dónde comer mirando las estrellas y leyendo cómo respondió el dueño. Contestar bien lleva tiempo y cuesta encontrar las palabras, sobre todo ante una crítica injusta. Acá la IA ayuda bien: el dueño pega la reseña y pide un borrador con su tono. Un pedido que funciona:"
       },
       {
         tipo: "cita",
-        texto:
-          "«Sos el dueño de un restaurante familiar en Santa Fe. Respondé esta reseña en dos o tres frases, con tono cálido y directo, sin frases hechas. Agradecé, mencioná un detalle concreto de lo que dijo la persona y, si hay una queja, reconocela sin ponerte a la defensiva y ofrecé una forma de resolverlo (escribir a [mail] o llamar al [teléfono]). No prometas descuentos ni compensaciones. No uses signos de exclamación en exceso».",
+        texto: "> «Sos responsable de un restaurante familiar. Respondé esta reseña en dos o tres frases, con tono cálido y directo, sin frases hechas. Agradecé, mencioná un detalle concreto de lo que dijo la persona y, si hay una queja, reconocela sin ponerte a la defensiva y ofrecé una forma de resolverlo (escribir a [mail] o llamar al [teléfono]). No prometas descuentos ni compensaciones»."
       },
       {
         tipo: "parrafo",
-        texto:
-          "El dueño lee el borrador, lo ajusta con sus palabras y lo publica con su nombre. Para las críticas serias, como una intoxicación, una discusión con el personal o un cobro mal hecho, **no se usa el borrador automático**: se averigua qué pasó, y se responde de manera personal y breve, invitando a hablar por un canal privado. Y nunca se publican datos del cliente ni detalles de lo ocurrido en su mesa.",
+        texto: "El dueño lee el borrador, lo ajusta con sus palabras y lo publica con su nombre. Para las críticas serias, como una intoxicación, una discusión con el personal o un cobro mal hecho, **no se usa el borrador automático**: se averigua qué pasó, y se responde de manera personal y breve, invitando a hablar por un canal privado. Y nunca se publican datos del cliente ni detalles de lo ocurrido en su mesa."
       },
       {
         tipo: "parrafo",
-        texto:
-          "Una ayuda extra: una vez por mes, el dueño pega las últimas treinta reseñas y le pide al asistente que agrupe lo que se repite: qué elogian, qué critican, en qué días. Es un resumen de lo que piensan los clientes, que de otro modo nadie leería completo. Si varios mencionan la demora de los viernes, ya sabés en qué trabajar.",
+        texto: "Una ayuda extra: una vez por mes, se pegan las últimas reseñas y se le pide al asistente que agrupe lo que se repite: qué elogian, qué critican, en qué días. Es un resumen de lo que piensan los clientes, que de otro modo nadie leería completo. Si la demora de un día puntual aparece varias veces, ya se sabe en qué trabajar."
       },
       {
         tipo: "subtitulo",
-        texto: "Tarea 2: pedidos a proveedores sin depender de la memoria",
+        texto: "Tarea 2: pedidos a proveedores sin depender de la memoria"
       },
       {
         tipo: "parrafo",
-        texto:
-          "Hoy el pedido se hace «mirando la heladera». La alternativa es simple: una planilla con los productos, el proveedor de cada uno, la cantidad habitual por día de la semana y el stock mínimo. El encargado cuenta lo que hay al cierre, anota las cantidades y pega la planilla en el asistente con un pedido fijo: que arme un mensaje por proveedor con lo que falta para llegar a la cantidad habitual, ordenado por producto, con el tono y el saludo que usa la casa.",
+        texto: "Hoy el pedido se hace «mirando la heladera». La alternativa es simple: una planilla con los productos, el proveedor de cada uno, la cantidad habitual por día de la semana y el stock mínimo. El encargado cuenta lo que hay al cierre, anota las cantidades y pega la planilla en el asistente con un pedido fijo: que arme un mensaje por proveedor con lo que falta para llegar a la cantidad habitual, ordenado por producto, con el tono y el saludo que usa la casa."
       },
       {
         tipo: "lista",
@@ -1019,64 +1021,48 @@ export const blogDic16: Post[] = [
           "**Una hoja por proveedor,** con días de entrega, horario límite para pedir y mínimo de compra.",
           "**El asistente propone, quien compra decide.** Si hay un evento o un feriado, las cantidades las ajusta una persona.",
           "**Se anotan los faltantes del servicio:** si un sábado faltó algo, queda registrado y se sube el stock mínimo.",
-          "**Se compara cada tanto:** pegar las dos o tres últimas facturas de un producto y pedir una comparación de precios por unidad. Hay ideas en [comparar presupuestos de proveedores con IA](/blog/comparar-presupuestos-de-proveedores-con-ia).",
-        ],
+          "**Se compara cada tanto:** pegar las dos o tres últimas facturas de un producto y pedir una comparación de precios por unidad. Hay ideas en [comparar presupuestos de proveedores con IA](/blog/comparar-presupuestos-de-proveedores-con-ia)."
+        ]
       },
       {
         tipo: "parrafo",
-        texto:
-          "Con esto no se automatiza la compra, se ordena. Y se evita el clásico: el viernes a las 16 descubrir que no hay lo que se necesita para el fin de semana y que el proveedor ya cerró el pedido.",
+        texto: "Con esto no se automatiza la compra, se ordena. Y se evita el clásico: descubrir sobre la hora del fin de semana que falta un producto y que el proveedor ya cerró los pedidos."
       },
       {
         tipo: "subtitulo",
-        texto: "Tarea 3: la carta y las descripciones de platos",
+        texto: "Tarea 3: la carta y las descripciones de platos"
       },
       {
         tipo: "parrafo",
-        texto:
-          "Describir los platos con ganas lleva tiempo, y una carta con descripciones flojas o desparejas vende menos. El dueño pasa la receta de cada plato, con ingredientes y forma de preparación, y pide una descripción de unas veinte palabras, con un estilo definido: cálida, concreta y sin adjetivos exagerados. El resultado sirve para la carta, para la pizarra del día y para las publicaciones en redes.",
+        texto: "Describir los platos con ganas lleva tiempo, y una carta con descripciones flojas o desparejas vende menos. El dueño pasa la receta de cada plato, con ingredientes y forma de preparación, y pide una descripción de unas veinte palabras, con un estilo definido: cálida, concreta y sin adjetivos exagerados. El resultado sirve para la carta, para la pizarra del día y para las publicaciones en redes."
       },
       {
         tipo: "parrafo",
-        texto:
-          "Con una regla central: **el asistente describe sólo lo que figura en la receta.** Si la receta no dice que lleva frutos secos, la descripción no puede mencionarlos ni omitirlos sin consultar. Los alérgenos son un tema de seguridad: la información la confirma la cocina leyendo la receta real, la completa a mano si hace falta, y recién entonces se publica. No se le pregunta a la IA «¿esto es apto para celíacos?»: puede contestar con seguridad algo equivocado, y las consecuencias para una persona alérgica pueden ser graves. Ante cualquier duda, se consulta con quien cocina, y al cliente se le avisa con honestidad.",
+        texto: "Con una regla central: **el asistente describe sólo lo que figura en la receta.** Si la receta no dice que lleva frutos secos, la descripción no puede mencionarlos ni omitirlos sin consultar. Los alérgenos son un tema de seguridad: la información la confirma la cocina leyendo la receta real, la completa a mano si hace falta, y recién entonces se publica. No se le pregunta a la IA «¿esto es apto para celíacos?»: puede contestar con seguridad algo equivocado, y las consecuencias para una persona alérgica pueden ser graves. Ante cualquier duda, se consulta con quien cocina, y al cliente se le avisa con honestidad."
       },
       {
         tipo: "subtitulo",
-        texto: "Las cuentas, con supuestos a la vista",
-      },
-      {
-        tipo: "tabla",
-        titulo: "Tareas administrativas por semana (supuesto)",
-        columnas: ["Tarea", "Antes (minutos)", "Después (minutos)"],
-        filas: [
-          ["Responder reseñas (15 por semana)", "120", "45"],
-          ["Armar pedidos a proveedores", "150", "75"],
-          ["Escribir la carta y las novedades del día en redes", "90", "40"],
-          ["Total semanal", "360", "160"],
-        ],
-        fuente: "Supuestos de ejemplo; no son resultados medidos.",
+        texto: "Dónde está la ganancia"
       },
       {
         tipo: "parrafo",
-        texto:
-          "Unas tres horas y media por semana que el dueño puede dedicar a lo que más importa en un restaurante: estar en el salón, probar los platos y conversar con los clientes. Con este tipo de supuestos hay que ser prudentes: los números reales se miran durante un mes, cronometrando cada tarea antes de usar IA y después. Si querés una guía para hacerlo, mirá [cómo calcular cuánto tiempo ahorra una tarea con IA](/blog/como-calcular-cuanto-tiempo-ahorra-una-tarea-con-ia).",
+        texto: "Las horas que salen del escritorio vuelven a lo que más importa en un restaurante: estar en el salón, probar los platos y conversar con los clientes. Para saber cuánto es en cada local, se cronometra cada tarea antes de usar IA y durante un mes después. La guía está en [cómo calcular cuánto tiempo ahorra una tarea con IA](/blog/como-calcular-cuanto-tiempo-ahorra-una-tarea-con-ia)."
       },
       {
         tipo: "subtitulo",
-        texto: "Cómo se arma en tres semanas",
+        texto: "Cómo se arma en tres semanas"
       },
       {
         tipo: "lista",
         items: [
           "**Semana 1:** medir cuántos minutos lleva cada tarea y cuántas reseñas están sin responder. Armar la planilla de proveedores.",
           "**Semana 2:** responder las reseñas pendientes con borradores revisados, y armar los dos primeros pedidos con la planilla.",
-          "**Semana 3:** redactar las descripciones de cinco platos con las recetas, con confirmación de la cocina, y volver a medir los tiempos.",
-        ],
+          "**Semana 3:** redactar las descripciones de cinco platos con las recetas, con confirmación de la cocina, y volver a medir los tiempos."
+        ]
       },
       {
         tipo: "subtitulo",
-        texto: "Cuidados específicos del rubro",
+        texto: "Cuidados específicos del rubro"
       },
       {
         tipo: "lista",
@@ -1085,12 +1071,12 @@ export const blogDic16: Post[] = [
           "**Reseñas:** que no suenen robotizadas. Si todas las respuestas empiezan igual, los clientes lo notan. Variá y poné siempre un detalle real.",
           "**Reseñas falsas o pagadas:** no las pidas ni las generes con IA. Las plataformas las penalizan y dañan la confianza.",
           "**Datos de clientes y reservas:** no pegues listas de reservas con nombres y teléfonos en un asistente de uso general.",
-          "**Precios:** no los cambia ni los sugiere la IA sola. Los define el dueño con los costos a la vista.",
-        ],
+          "**Precios:** no los cambia ni los sugiere la IA sola. Los define el dueño con los costos a la vista."
+        ]
       },
       {
         tipo: "subtitulo",
-        texto: "Qué medir",
+        texto: "Qué medir"
       },
       {
         tipo: "lista",
@@ -1098,60 +1084,54 @@ export const blogDic16: Post[] = [
           "**Minutos semanales** de las tres tareas, antes y después.",
           "**Reseñas sin responder** al cierre de cada semana.",
           "**Faltantes de mercadería** durante el servicio, contados en una planilla.",
-          "**Tendencia de las reseñas:** estrellas promedio y temas que se repiten, mes a mes.",
-        ],
+          "**Tendencia de las reseñas:** estrellas promedio y temas que se repiten, mes a mes."
+        ]
       },
       {
         tipo: "subtitulo",
-        texto: "Preguntas frecuentes",
+        texto: "Preguntas frecuentes"
       },
       {
         tipo: "parrafo",
-        texto:
-          "**¿Está bien responder las reseñas con ayuda de una IA?** Sí, si lo que se publica refleja lo que pensás y lo firmás vos. Una respuesta clara y respetuosa, aunque haya tenido ayuda para redactarla, es mejor que ninguna. Lo que conviene evitar son las respuestas idénticas y los mensajes que no mencionan nada del comentario. Leé siempre el borrador, agregá un detalle real de lo que dijo la persona y cambiá lo que no suene a tu local.",
+        texto: "**¿Está bien responder las reseñas con ayuda de una IA?** Sí, si lo que se publica refleja lo que pensás y lo firmás vos. Una respuesta clara y respetuosa, aunque haya tenido ayuda para redactarla, es mejor que ninguna. Lo que conviene evitar son las respuestas idénticas y los mensajes que no mencionan nada del comentario. Leé siempre el borrador, agregá un detalle real de lo que dijo la persona y cambiá lo que no suene a tu local."
       },
       {
         tipo: "parrafo",
-        texto:
-          "**¿Puede la IA armar el menú del día o sugerir platos?** Puede proponer ideas a partir de lo que tengas en stock o de la temporada, y es una ayuda para romper la rutina. Pero la decisión depende de costos, capacidad de la cocina y de lo que tus clientes piden, cosas que sólo conocés vos. Usala como una conversación para generar opciones, y quedate con las que cierran en números y en trabajo. Y siempre revisá los ingredientes y alérgenos con la receta.",
+        texto: "**¿Puede la IA armar el menú del día o sugerir platos?** Puede proponer ideas a partir de lo que tengas en stock o de la temporada, y es una ayuda para romper la rutina. Pero la decisión depende de costos, capacidad de la cocina y de lo que tus clientes piden, cosas que sólo conocés vos. Usala como una conversación para generar opciones, y quedate con las que cierran en números y en trabajo. Y siempre revisá los ingredientes y alérgenos con la receta."
       },
       {
         tipo: "parrafo",
-        texto:
-          "**¿Sirve para un bar o una cafetería chica, con una o dos personas?** Sí, quizás más todavía, porque ahí el tiempo es el recurso más escaso. Las reseñas, los pedidos y las publicaciones de redes pueden resolverse con una rutina corta, como veinte minutos por la mañana, con un asistente y las plantillas guardadas. Empezá por la tarea que más te pesa, y no sumes otra hasta que la primera esté funcionando con comodidad.",
+        texto: "**¿Sirve para un bar o una cafetería chica, con una o dos personas?** Sí, quizás más todavía, porque ahí el tiempo es el recurso más escaso. Las reseñas, los pedidos y las publicaciones de redes pueden resolverse con una rutina corta, como veinte minutos por la mañana, con un asistente y las plantillas guardadas. Empezá por la tarea que más te pesa, y no sumes otra hasta que la primera esté funcionando con comodidad."
       },
       {
         tipo: "parrafo",
-        texto:
-          "**¿Puedo usarla para responder mensajes de reservas por WhatsApp?** Se puede, con cuidado. Lo que la IA puede hacer es redactar respuestas con los horarios, la dirección y las condiciones de reserva, siempre desde un texto que vos escribiste y aprobaste. La disponibilidad de mesas la confirma una persona mirando el libro de reservas. Y no pegues listados de clientes en el asistente. Para las ideas generales, mirá [atención al cliente con IA: guía para WhatsApp, mail y redes](/blog/atencion-al-cliente-con-ia-pymes-guia-whatsapp-mail-redes).",
+        texto: "**¿Puedo usarla para responder mensajes de reservas por WhatsApp?** Se puede, con cuidado. Lo que la IA puede hacer es redactar respuestas con los horarios, la dirección y las condiciones de reserva, siempre desde un texto que vos escribiste y aprobaste. La disponibilidad de mesas la confirma una persona mirando el libro de reservas. Y no pegues listados de clientes en el asistente. Para las ideas generales, mirá [atención al cliente con IA: guía para WhatsApp, mail y redes](/blog/atencion-al-cliente-con-ia-pymes-guia-whatsapp-mail-redes)."
       },
       {
         tipo: "parrafo",
-        texto:
-          "**¿Qué hago si el equipo de cocina desconfía de la IA?** Empezá por las tareas que no tocan su trabajo, como las reseñas o los pedidos, y mostrá que les saca papeleo sin invadir la cocina. Dejá claro que los alérgenos y las recetas son de ellos y que el asistente no decide nada ahí. Muchas resistencias bajan cuando ven que el pedido a proveedores sale ordenado y que ya no falta nada un sábado a la noche. Más en [por qué un equipo no quiere usar IA](/blog/empleados-no-quieren-usar-ia-por-que-y-que-hacer).",
+        texto: "**¿Qué hago si el equipo de cocina desconfía de la IA?** Empezá por las tareas que no tocan su trabajo, como las reseñas o los pedidos, y mostrá que les saca papeleo sin invadir la cocina. Dejá claro que los alérgenos y las recetas son de ellos y que el asistente no decide nada ahí. Muchas resistencias bajan cuando ven que el pedido a proveedores sale ordenado y que ya no falta nada un sábado a la noche. Más en [por qué un equipo no quiere usar IA](/blog/empleados-no-quieren-usar-ia-por-que-y-que-hacer)."
       },
       {
         tipo: "parrafo",
-        texto:
-          "**¿Hay que avisarle a los clientes que usamos IA?** Para las reseñas y las publicaciones, no es necesario aclararlo cuando una persona las revisa y las firma, igual que cuando alguien te ayuda a escribir un texto. Lo importante es que lo publicado sea cierto. Si algún día usás un asistente que conversa directamente con los clientes, por ejemplo para reservas, conviene presentarlo como asistente automático y ofrecer siempre un camino hacia una persona.",
+        texto: "**¿Hay que avisarle a los clientes que usamos IA?** Para las reseñas y las publicaciones, no es necesario aclararlo cuando una persona las revisa y las firma, igual que cuando alguien te ayuda a escribir un texto. Lo importante es que lo publicado sea cierto. Si algún día usás un asistente que conversa directamente con los clientes para tomar reservas, conviene presentarlo como asistente automático y ofrecer siempre un camino hacia una persona."
       },
       {
         tipo: "fuentes",
         items: [
           {
             label: "Ley 24.240 de Defensa del Consumidor (Infoleg)",
-            url: "https://servicios.infoleg.gob.ar/infolegInternet/anexos/0-4999/638/norma.htm",
+            url: "https://servicios.infoleg.gob.ar/infolegInternet/anexos/0-4999/638/norma.htm"
           },
           {
             label: "Ley 25.326 de Protección de los Datos Personales (Infoleg)",
-            url: "https://servicios.infoleg.gob.ar/infolegInternet/anexos/60000-64999/64790/norma.htm",
+            url: "https://servicios.infoleg.gob.ar/infolegInternet/anexos/60000-64999/64790/norma.htm"
           },
           {
             label: "Anthropic — Reduce hallucinations (documentación)",
-            url: "https://platform.claude.com/docs/en/test-and-evaluate/strengthen-guardrails/reduce-hallucinations",
-          },
-        ],
-      },
-    ],
+            url: "https://platform.claude.com/docs/en/test-and-evaluate/strengthen-guardrails/reduce-hallucinations"
+          }
+        ]
+      }
+    ]
   },
 ];

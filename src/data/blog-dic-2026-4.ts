@@ -663,7 +663,7 @@ export const blogDic4: Post[] = [
       {
         tipo: "parrafo",
         texto:
-          "No hace falta ordenar toda la empresa. Para la mayoría de las primeras pruebas alcanza con tres planillas en orden: la **lista de precios vigente**, la **lista de clientes** con un código único y la **lista de productos o servicios** con sus datos principales. Son la base de los presupuestos, las respuestas a clientes y los análisis de ventas. Lo vemos en casos concretos en [un taller metalúrgico y sus cotizaciones](/blog/ejemplo-taller-metalurgico-cotizaciones-con-ia) y en [una distribuidora y sus pedidos por WhatsApp](/blog/ejemplo-distribuidora-pedidos-por-whatsapp-con-ia).",
+          "No hace falta ordenar toda la empresa. Para la mayoría de las primeras pruebas alcanza con tres planillas en orden: la **lista de precios vigente**, la **lista de clientes** con un código único y la **lista de productos o servicios** con sus datos principales. Son la base de los presupuestos, las respuestas a clientes y los análisis de ventas. Lo vemos aplicado en [cotizaciones en talleres metalúrgicos](/blog/ejemplo-taller-metalurgico-cotizaciones-con-ia) y en [pedidos por WhatsApp en distribuidoras](/blog/ejemplo-distribuidora-pedidos-por-whatsapp-con-ia).",
       },
       {
         tipo: "parrafo",

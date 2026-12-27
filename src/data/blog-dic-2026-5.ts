@@ -365,7 +365,7 @@ export const blogDic5: Post[] = [
       {
         tipo: "lista",
         items: [
-          "**Pedidos que llegan por correo o WhatsApp a una planilla.** Ver [una distribuidora y sus pedidos](/blog/ejemplo-distribuidora-pedidos-por-whatsapp-con-ia).",
+          "**Pedidos que llegan por correo o WhatsApp a una planilla.** Ver [pedidos por WhatsApp en distribuidoras](/blog/ejemplo-distribuidora-pedidos-por-whatsapp-con-ia).",
           "**Facturas de proveedores a una planilla de compras,** con control de totales.",
           "**Recordatorios de cobranza semanales,** preparados para que una persona los revise y envíe.",
           "**Aviso de consulta nueva** desde el formulario de la web al responsable comercial.",
@@ -582,7 +582,7 @@ export const blogDic5: Post[] = [
       {
         tipo: "parrafo",
         texto:
-          "Gemini tiene un enfoque parecido con sus skills y con el acceso a Drive; lo explicamos en [Google cambia los Gems por skills](/blog/skills-de-gemini-reemplazan-gems-equipo) y en [Workspace con Gemini](/blog/google-workspace-con-gemini-planes-y-precios-para-pymes). Si querés ver los proyectos aplicados a casos, mirá [un taller metalúrgico y sus cotizaciones](/blog/ejemplo-taller-metalurgico-cotizaciones-con-ia) o [una agropecuaria y sus hojas técnicas](/blog/ejemplo-agropecuaria-asesoramiento-de-insumos-con-ia).",
+          "Gemini tiene un enfoque parecido con sus skills y con el acceso a Drive; lo explicamos en [Google cambia los Gems por skills](/blog/skills-de-gemini-reemplazan-gems-equipo) y en [Workspace con Gemini](/blog/google-workspace-con-gemini-planes-y-precios-para-pymes). Si querés ver los proyectos aplicados a un sector, mirá [cotizaciones en talleres metalúrgicos](/blog/ejemplo-taller-metalurgico-cotizaciones-con-ia) o [hojas técnicas en comercios del agro](/blog/ejemplo-agropecuaria-asesoramiento-de-insumos-con-ia).",
       },
       {
         tipo: "subtitulo",
@@ -824,7 +824,7 @@ export const blogDic5: Post[] = [
       {
         tipo: "parrafo",
         texto:
-          "Para las fichas de producto, el trabajo que más rinde con IA es el texto, no la imagen: lo contamos en [una tienda online y sus 120 fichas](/blog/ejemplo-tienda-online-fichas-de-producto-con-ia). Para un comercio que publica seguido, mirá la [guía de IA para comercios y locales](/blog/ia-para-comercios-y-locales-sin-area-de-sistemas). Y si estás armando la política de la empresa, sumá una línea sobre imágenes en [la política de uso de IA en una página](/blog/politica-de-uso-de-ia-en-una-pagina).",
+          "Para las fichas de producto, el trabajo que más rinde con IA es el texto, no la imagen: lo contamos en [fichas de producto en tiendas online](/blog/ejemplo-tienda-online-fichas-de-producto-con-ia). Para un comercio que publica seguido, mirá la [guía de IA para comercios y locales](/blog/ia-para-comercios-y-locales-sin-area-de-sistemas). Y si estás armando la política de la empresa, sumá una línea sobre imágenes en [la política de uso de IA en una página](/blog/politica-de-uso-de-ia-en-una-pagina).",
       },
       {
         tipo: "subtitulo",

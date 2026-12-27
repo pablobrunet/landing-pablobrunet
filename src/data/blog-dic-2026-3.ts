@@ -1,159 +1,149 @@
 /* =====================================================================
    BLOG — TANDA DICIEMBRE 2026 (parte 3 de 5)
-   3 ejemplos armados + 3 de metodología
+   3 artículos sectoriales + 3 de metodología
    ===================================================================== */
 import type { Post } from "./blog";
 
 export const blogDic3: Post[] = [
   /* =================================================================
-     E5 — EJEMPLO ARMADO: HOTEL PEQUEÑO
+     E5 — SECTOR: HOTEL PEQUEÑO
      ================================================================= */
   {
     slug: "ejemplo-hotel-pequeno-consultas-de-huespedes-con-ia",
-    titulo: "Un hotel de doce habitaciones y las mismas veinte preguntas de siempre: cómo responder rápido sin perder el trato personal",
-    tituloSeo: "Hotel pequeño: responder consultas de huéspedes con IA",
-    categoria: "Casos",
+    titulo: "Hoteles y cabañas chicas: cómo responder rápido las consultas de siempre sin perder el trato personal",
+    tituloSeo: "Alojamientos chicos: responder consultas con IA",
+    categoria: "Ventas",
     fecha: "2026-10-29",
     fechaLabel: "29 de octubre de 2026",
     lectura: "8 min de lectura",
-    resumen:
-      "Un ejemplo armado, con supuestos a la vista: un hotel pequeño que recibe consultas por WhatsApp, mail y mensajes de plataformas. Cómo se prepara una hoja de datos, qué redacta la IA, qué sigue siendo siempre humano (tarifas y disponibilidad) y qué medir.",
+    resumen: "En los alojamientos chicos, las consultas llegan por WhatsApp, mail y plataformas, y se repiten. Cómo preparar una hoja de datos, qué puede redactar la IA, qué confirma siempre una persona (tarifas y disponibilidad) y qué medir.",
     paraQuien: "dueños y encargados de hoteles, cabañas, hosterías y alojamientos chicos de Argentina, y de cualquier negocio que responde las mismas preguntas todos los días.",
     claves: [
       "**El punto de partida no es un bot:** es una hoja de datos con las veinte respuestas de siempre, escrita y revisada.",
       "**La IA redacta, una persona confirma:** tarifas y disponibilidad siempre las confirma alguien del hotel.",
       "**Qué se gana:** respuestas más rápidas y parejas, sin perder el trato personal que eligen los huéspedes.",
-      "**Cómo saber si sirve:** medir tiempo hasta la primera respuesta y reservas cerradas por consulta, antes y después.",
+      "**Cómo saber si sirve:** medir tiempo hasta la primera respuesta y reservas cerradas por consulta, antes y después."
     ],
     img: "/images/blog/ejemplo-hotel-pequeno-consultas-de-huespedes-con-ia.jpg",
     imgLabel: "/images/blog/ejemplo-hotel-pequeno-consultas-de-huespedes-con-ia.jpg",
     cuerpo: [
       {
+        tipo: "subtitulo",
+        texto: "La situación"
+      },
+      {
         tipo: "parrafo",
-        texto:
-          "**Aclaración:** este es un ejemplo armado. No es un cliente nuestro ni tiene resultados medidos. Los números son supuestos para que los cambies por los de tu alojamiento.",
+        texto: "En los hoteles, hosterías y cabañas de pocas habitaciones, la misma persona que recibe a los huéspedes atiende el teléfono, cobra y coordina la limpieza. Las consultas llegan por varios canales y se repiten: horario de ingreso, mascotas, estacionamiento, cómo llegar, qué incluye el desayuno. Las que llegan de noche se contestan a la mañana, y a veces el huésped ya reservó en otro lugar."
       },
       {
         tipo: "subtitulo",
-        texto: "La situación",
+        texto: "El primer paso no es la IA: es una hoja de datos"
       },
       {
         tipo: "parrafo",
-        texto:
-          "Un hotel de doce habitaciones tiene a una persona en recepción que también atiende teléfonos, cobra y coordina limpieza. Las consultas llegan por tres lugares y se repiten: horario de check-in, si aceptan mascotas, si hay estacionamiento, cómo llegar desde la terminal, qué incluye el desayuno. Las que llegan de noche se contestan a la mañana, y a veces el huésped ya reservó en otro lugar.",
-      },
-      {
-        tipo: "subtitulo",
-        texto: "El primer paso no es la IA: es una hoja de datos",
-      },
-      {
-        tipo: "parrafo",
-        texto:
-          "Antes de usar cualquier herramienta, el hotel escribe **una hoja con todo lo que se pregunta y su respuesta correcta**: horarios, políticas, servicios, cómo llegar, qué hay cerca. Una página, revisada por el dueño. Esa hoja es el único lugar de donde la IA puede sacar información.",
+        texto: "Antes de usar cualquier herramienta, el alojamiento escribe **una hoja con todo lo que se pregunta y su respuesta correcta**: horarios, políticas, servicios, cómo llegar, qué hay cerca. Una página, revisada por el responsable. Esa hoja es el único lugar de donde la IA puede sacar información."
       },
       {
         tipo: "tabla",
         titulo: "Qué contesta la IA y qué no",
-        columnas: ["Tipo de consulta", "Quién responde"],
-        filas: [
-          ["Horarios, políticas, servicios, cómo llegar", "La IA redacta desde la hoja; recepción aprueba"],
-          ["Disponibilidad de fechas", "Una persona, mirando el sistema"],
-          ["Tarifas y descuentos", "Una persona"],
-          ["Reclamos y situaciones delicadas", "Una persona, sin excepción"],
-          ["Pedidos especiales (cuna, dieta, llegada tarde)", "La IA arma el borrador; una persona confirma"],
+        columnas: [
+          "Tipo de consulta",
+          "Quién responde"
         ],
+        filas: [
+          [
+            "Horarios, políticas, servicios, cómo llegar",
+            "La IA redacta desde la hoja; recepción aprueba"
+          ],
+          [
+            "Disponibilidad de fechas",
+            "Una persona, mirando el sistema"
+          ],
+          [
+            "Tarifas y descuentos",
+            "Una persona"
+          ],
+          [
+            "Reclamos y situaciones delicadas",
+            "Una persona, sin excepción"
+          ],
+          [
+            "Pedidos especiales (cuna, dieta, llegada tarde)",
+            "La IA arma el borrador; una persona confirma"
+          ]
+        ]
       },
       {
         tipo: "subtitulo",
-        texto: "Las cuentas, con supuestos a la vista",
-      },
-      {
-        tipo: "tabla",
-        titulo: "Atención de consultas por día (supuesto)",
-        columnas: ["", "Antes", "Después"],
-        filas: [
-          ["Consultas por día", "25", "25"],
-          ["Minutos por consulta", "4", "2 (revisar y enviar)"],
-          ["Minutos por día", "100", "50"],
-          ["Tiempo hasta la primera respuesta", "Horas; de noche, a la mañana siguiente", "Dentro de la hora en horario de atención"],
-        ],
-        fuente: "Supuestos de ejemplo; no son resultados medidos.",
+        texto: "Dónde está la ganancia"
       },
       {
         tipo: "parrafo",
-        texto:
-          "Casi una hora diaria liberada para quien está en recepción. Pero lo que cuenta para un alojamiento es la velocidad: quien consulta suele escribirles a varios lugares, y el que responde primero y con claridad tiene ventaja. El indicador sería **cuántas consultas quedan sin responder pasadas 24 horas**, antes y después.",
+        texto: "Los borradores liberan tiempo de recepción, pero lo que más cuenta para un alojamiento es la velocidad: quien consulta suele escribir a varios lugares, y el que responde primero y con claridad tiene ventaja. El indicador a seguir es **cuántas consultas quedan sin responder pasadas 24 horas**, antes y después."
       },
       {
         tipo: "subtitulo",
-        texto: "Lo que puede salir mal",
+        texto: "Lo que puede salir mal"
       },
       {
         tipo: "lista",
         items: [
-          "**Una política vieja en la hoja.** Si cambió el horario de check-in y la hoja no, la IA lo repite con total seguridad.",
+          "**Una política vieja en la hoja.** Si cambió el horario de ingreso y la hoja no, la IA lo repite con total seguridad.",
           "**Prometer lo que no se puede.** «Sí, aceptamos mascotas» sin aclarar tamaño o costo. La hoja tiene que decir los límites.",
-          "**Perder el trato personal.** Un mensaje perfecto pero frío no es el estilo de un hotel chico. Se incluye en la instrucción el tono de la casa y un ejemplo.",
-        ],
+          "**Perder el trato personal.** Un mensaje perfecto pero frío no es el estilo de un alojamiento chico. La instrucción tiene que describir el tono de la casa."
+        ]
       },
       {
         tipo: "subtitulo",
-        texto: "Cómo aplicarlo en tu alojamiento, paso a paso",
+        texto: "Cómo aplicarlo, paso a paso"
       },
       {
         tipo: "parrafo",
-        texto:
-          "El ejemplo sirve para un hotel, pero el método vale para cualquier alojamiento chico: cabañas, hosterías, departamentos temporarios. Lo ordenamos en los cuatro pasos que usamos en el [Método INTEGRA](/programa-integra): ordenar, elegir, probar y decidir.",
+        texto: "El método vale para hoteles, cabañas, hosterías y departamentos temporarios, y se ordena en cuatro pasos que usamos en el [Método INTEGRA](/programa-integra): ordenar, elegir, probar y decidir."
       },
       {
         tipo: "parrafo",
-        texto:
-          "**1. Ordenar: juntar las preguntas reales.** Bajá los chats de WhatsApp, los correos y los mensajes de las plataformas de reservas de las últimas cuatro semanas. Borrá nombres y teléfonos y pedile a la IA que agrupe las preguntas por tema. En casi todos los alojamientos aparecen las mismas: horario de ingreso y salida, desayuno, estacionamiento, mascotas, cómo llegar, formas de pago, política de cancelación, si hay cuna, si se puede hacer el ingreso más temprano.",
+        texto: "**1. Ordenar: juntar las preguntas reales.** Bajá los chats de WhatsApp, los correos y los mensajes de las plataformas de reservas de las últimas cuatro semanas. Borrá nombres y teléfonos y pedile a la IA que agrupe las preguntas por tema. En casi todos los alojamientos aparecen las mismas: horario de ingreso y salida, desayuno, estacionamiento, mascotas, cómo llegar, formas de pago, política de cancelación, si hay cuna, si se puede hacer el ingreso más temprano."
       },
       {
         tipo: "parrafo",
-        texto:
-          "**2. Elegir: escribir la hoja de datos.** Para cada tema, una respuesta correcta y corta, revisada por quien atiende la recepción. Lo que cambia según la fecha —tarifas, disponibilidad, promociones— no va en la hoja: queda marcado como «lo confirma una persona». Esa hoja es lo que la IA va a usar para redactar, y también sirve para capacitar a quien entra a trabajar en temporada.",
+        texto: "**2. Elegir: escribir la hoja de datos.** Para cada tema, una respuesta correcta y corta, revisada por quien atiende la recepción. Lo que cambia según la fecha —tarifas, disponibilidad, promociones— no va en la hoja: queda marcado como «lo confirma una persona». Esa hoja es lo que la IA va a usar para redactar, y también sirve para capacitar a quien entra a trabajar en temporada."
       },
       {
         tipo: "parrafo",
-        texto:
-          "**3. Probar: dos semanas con borradores.** Quien atiende pega cada consulta en ChatGPT, Claude o Gemini, con la hoja de datos adjunta en un proyecto, y recibe un borrador. Lo corrige y lo envía. Durante esas dos semanas se anota cuánto tarda cada respuesta y qué hubo que corregir. Si la corrección es siempre la misma, se mejora la hoja de datos.",
+        texto: "**3. Probar: dos semanas con borradores.** Quien atiende pega cada consulta en ChatGPT, Claude o Gemini, con la hoja de datos adjunta en un proyecto, y recibe un borrador. Lo corrige y lo envía. Durante esas dos semanas se anota cuánto tarda cada respuesta y qué hubo que corregir. Si la corrección es siempre la misma, se mejora la hoja de datos."
       },
       {
         tipo: "parrafo",
-        texto:
-          "**4. Decidir: qué queda.** Al final, con los números a la vista, se decide si los borradores siguen, si se suman respuestas rápidas en WhatsApp Business o si conviene un asistente que responda solo las preguntas generales. Lo analizamos en [Meta Business Agent en WhatsApp](/blog/meta-business-agent-whatsapp-que-es-que-revisar) y en la [guía de atención al cliente con IA](/blog/atencion-al-cliente-con-ia-pymes-guia-whatsapp-mail-redes).",
+        texto: "**4. Decidir: qué queda.** Al final, con los números a la vista, se decide si los borradores siguen, si se suman respuestas rápidas en WhatsApp Business o si conviene un asistente que responda solo las preguntas generales. Lo analizamos en [Meta Business Agent en WhatsApp](/blog/meta-business-agent-whatsapp-que-es-que-revisar) y en la [guía de atención al cliente con IA](/blog/atencion-al-cliente-con-ia-pymes-guia-whatsapp-mail-redes)."
       },
       {
         tipo: "subtitulo",
-        texto: "Qué herramienta usar",
+        texto: "Qué herramienta usar"
       },
       {
         tipo: "lista",
         items: [
           "**Para redactar con la hoja de datos:** cualquiera de las tres grandes (ChatGPT, Claude o Gemini) con un proyecto o espacio donde quede guardada la hoja. Lo explicamos en [Claude y ChatGPT con los documentos de tu empresa](/blog/claude-y-chatgpt-con-los-documentos-de-tu-empresa-proyectos).",
           "**Para responder rápido en WhatsApp:** las respuestas rápidas de WhatsApp Business, que son gratis, cargadas con las respuestas de la hoja.",
-          "**Para huéspedes de otros países:** la misma herramienta traduce el borrador; una persona revisa que el tono y los datos se mantengan.",
-        ],
+          "**Para huéspedes de otros países:** la misma herramienta traduce el borrador; una persona revisa que el tono y los datos se mantengan."
+        ]
       },
       {
         tipo: "subtitulo",
-        texto: "Qué medir",
+        texto: "Qué medir"
       },
       {
         tipo: "parrafo",
-        texto:
-          "Tres números alcanzan: **tiempo hasta la primera respuesta** (tomá una muestra de 20 consultas por semana), **consultas que terminan en reserva** y **errores en lo que se respondió**. Medilos dos semanas antes de cambiar nada y dos semanas después. Si el tiempo baja y las reservas no caen, la prueba funcionó. Si querés el método completo, está en [cómo medir si la IA le sirve a tu PyME](/blog/como-medir-si-ia-sirve-pyme).",
+        texto: "Tres números alcanzan: **tiempo hasta la primera respuesta** (tomá una muestra de 20 consultas por semana), **consultas que terminan en reserva** y **errores en lo que se respondió**. Medilos dos semanas antes de cambiar nada y dos semanas después. Si el tiempo baja y las reservas no caen, la prueba funcionó. Si querés el método completo, está en [cómo medir si la IA le sirve a tu PyME](/blog/como-medir-si-ia-sirve-pyme)."
       },
       {
         tipo: "subtitulo",
-        texto: "Las consultas que más se repiten en un alojamiento chico",
+        texto: "Las consultas que más se repiten en un alojamiento chico"
       },
       {
         tipo: "parrafo",
-        texto:
-          "En hoteles, cabañas y hosterías de pocas habitaciones, las consultas se parecen mucho entre sí. Si la hoja de datos responde estas, cubre la mayor parte del volumen:",
+        texto: "En hoteles, cabañas y hosterías de pocas habitaciones, las consultas se parecen mucho entre sí. Si la hoja de datos responde estas, cubre la mayor parte del volumen:"
       },
       {
         tipo: "lista",
@@ -164,147 +154,143 @@ export const blogDic3: Post[] = [
           "**Mascotas, niños y camas adicionales.**",
           "**Formas de pago, seña y política de cancelación.**",
           "**Estacionamiento, wifi, aire acondicionado o calefacción.**",
-          "**Qué hacer cerca:** restaurantes, paseos y distancias.",
-        ],
+          "**Qué hacer cerca:** restaurantes, paseos y distancias."
+        ]
       },
       {
         tipo: "parrafo",
-        texto:
-          "La disponibilidad y el precio son los datos más delicados, porque cambian todos los días. La IA no debería confirmar nunca una reserva ni un precio por su cuenta: puede preparar la respuesta con la información general y dejar marcado que la disponibilidad la confirma una persona mirando el sistema de reservas.",
+        texto: "La disponibilidad y el precio son los datos más delicados, porque cambian todos los días. La IA no debería confirmar nunca una reserva ni un precio por su cuenta: puede preparar la respuesta con la información general y dejar marcado que la disponibilidad la confirma una persona mirando el sistema de reservas."
       },
       {
         tipo: "subtitulo",
-        texto: "Cómo responder en otros idiomas",
+        texto: "Cómo responder en otros idiomas"
       },
       {
         tipo: "parrafo",
-        texto:
-          "Muchos alojamientos reciben consultas en portugués o en inglés, sobre todo en temporada. La IA ayuda mucho en esto: puede preparar la respuesta en el idioma del huésped a partir de la hoja de datos en español. Conviene revisar que los datos —horarios, precios, direcciones— queden iguales en la traducción, y tener escritas en cada idioma las tres o cuatro frases que más se usan, para que el tono sea siempre el mismo.",
+        texto: "Muchos alojamientos reciben consultas en portugués o en inglés, sobre todo en temporada. La IA ayuda mucho en esto: puede preparar la respuesta en el idioma del huésped a partir de la hoja de datos en español. Conviene revisar que los datos —horarios, precios, direcciones— queden iguales en la traducción, y tener escritas en cada idioma las tres o cuatro frases que más se usan, para que el tono sea siempre el mismo."
       },
       {
         tipo: "cita",
-        texto:
-          "Respondé esta consulta en el mismo idioma en que está escrita, con la información de la hoja de datos del alojamiento. No confirmes disponibilidad ni precio final: indicá que lo confirmamos en el día. Tono cordial y breve.",
+        texto: "Respondé esta consulta en el mismo idioma en que está escrita, con la información de la hoja de datos del alojamiento. No confirmes disponibilidad ni precio final: indicá que lo confirmamos en el día. Tono cordial y breve."
       },
       {
         tipo: "subtitulo",
-        texto: "Preguntas frecuentes",
+        texto: "El antes y el después de la estadía"
       },
       {
         tipo: "parrafo",
-        texto:
-          "**¿Hace falta un bot que conteste solo?** No para empezar. En un alojamiento chico, la mayor mejora viene de tener las respuestas de siempre escritas y de que la IA prepare borradores que una persona revisa. Eso ya acelera mucho y mantiene el trato personal. Un bot que responda solo tiene sentido después, sólo para preguntas generales, y con derivación rápida a una persona para tarifas, disponibilidad y pedidos especiales.",
+        texto: "En los alojamientos chicos, la conversación no termina cuando se confirma la reserva. Antes de la llegada conviene enviar la hora de ingreso, cómo llegar y a quién avisar si hay una demora; durante la estadía, resolver pedidos simples; y después, agradecer y pedir una opinión. Son mensajes repetidos, buenos candidatos para tener redactados de antemano con ayuda de la IA y personalizarlos antes de enviar. La respuesta a una reseña negativa es distinta: la escribe o la revisa con cuidado el responsable, sin discutir ni exponer datos del huésped. Ordenar estos momentos hace que la atención no dependa de quién está de turno y que ningún huésped quede sin la información que necesitaba."
+      },
+      {
+        tipo: "subtitulo",
+        texto: "Preguntas frecuentes"
       },
       {
         tipo: "parrafo",
-        texto:
-          "**¿Y los mensajes en otros idiomas?** La IA traduce bien los borradores, así que una recepción que sólo habla español puede responder en inglés o portugués con buena calidad. Conviene que alguien revise que los datos —horarios, precios, condiciones— no cambien al traducir, y mantener el mismo tono cordial. Para frases que se usan siempre, lo mejor es guardar la traducción revisada en la hoja de datos.",
+        texto: "**¿Hace falta un bot que conteste solo?** No para empezar. En un alojamiento chico, la mayor mejora viene de tener las respuestas de siempre escritas y de que la IA prepare borradores que una persona revisa. Eso ya acelera mucho y mantiene el trato personal. Un bot que responda solo tiene sentido después, sólo para preguntas generales, y con derivación rápida a una persona para tarifas, disponibilidad y pedidos especiales."
       },
       {
         tipo: "parrafo",
-        texto:
-          "**¿Qué datos de los huéspedes se pueden subir a la IA?** Lo mínimo necesario para responder la consulta. Para redactar un borrador no hace falta el nombre completo, el documento ni el teléfono del huésped. Usá un plan de trabajo, no una cuenta personal gratuita, y escribí en la política del hotel qué datos se pueden subir. Los datos de pago nunca deberían pasar por una herramienta de IA de uso general.",
+        texto: "**¿Y los mensajes en otros idiomas?** La IA traduce bien los borradores, así que una recepción que sólo habla español puede responder en inglés o portugués con buena calidad. Conviene que alguien revise que los datos —horarios, precios, condiciones— no cambien al traducir, y mantener el mismo tono cordial. Para frases que se usan siempre, lo mejor es guardar la traducción revisada en la hoja de datos."
       },
       {
         tipo: "parrafo",
-        texto:
-          "**¿Cuánto tiempo puede ahorrar un hotel chico con IA en las consultas?** Depende del volumen de consultas y de cuánto se tarda hoy en responder. El ejemplo del artículo usa supuestos para que hagas tu propia cuenta. La forma seria de saberlo es medir: anotá durante dos semanas cuánto lleva responder y cuántas consultas llegan, probá con borradores de IA otras dos semanas y compará, contando también el tiempo de revisar.",
+        texto: "**¿Qué datos de los huéspedes se pueden subir a la IA?** Lo mínimo necesario para responder la consulta. Para redactar un borrador no hace falta el nombre completo, el documento ni el teléfono del huésped. Usá un plan de trabajo, no una cuenta personal gratuita, y escribí en la política del hotel qué datos se pueden subir. Los datos de pago nunca deberían pasar por una herramienta de IA de uso general."
       },
       {
         tipo: "parrafo",
-        texto:
-          "**¿La IA puede confirmar reservas o disponibilidad?** No conviene que lo haga sola. La disponibilidad y las tarifas cambian todo el tiempo y un error genera una sobreventa o un huésped enojado. La IA puede preparar la respuesta con los datos que le da una persona, pero la confirmación la hace siempre alguien del alojamiento, mirando el sistema de reservas o la planilla actualizada.",
+        texto: "**¿Cuánto tiempo puede ahorrar un alojamiento chico con IA en las consultas?** Depende del volumen de consultas y de cuánto se tarda hoy en responder. La forma seria de saberlo es medir: anotar durante dos semanas cuánto lleva responder y cuántas consultas llegan, probar con borradores de IA otras dos semanas y comparar, contando también el tiempo de revisar. Con esos datos se decide qué dejar."
       },
       {
         tipo: "parrafo",
-        texto:
-          "Si querés armar la hoja de datos de tu alojamiento y probar con tus consultas reales, lo hacemos en el [Programa INTEGRA](/programa-integra). El primer paso es una Consultoría Estratégica Gratuita.",
+        texto: "**¿La IA puede confirmar reservas o disponibilidad?** No conviene que lo haga sola. La disponibilidad y las tarifas cambian todo el tiempo y un error genera una sobreventa o un huésped enojado. La IA puede preparar la respuesta con los datos que le da una persona, pero la confirmación la hace siempre alguien del alojamiento, mirando el sistema de reservas o la planilla actualizada."
       },
-    ],
+      {
+        tipo: "parrafo",
+        texto: "Si querés armar la hoja de datos de tu alojamiento y probar con tus consultas reales, lo hacemos en el [Programa INTEGRA](/programa-integra). El primer paso es una Consultoría Estratégica Gratuita."
+      }
+    ]
   },
 
   /* =================================================================
-     E6 — EJEMPLO ARMADO: ESTUDIO DE ARQUITECTURA
+     E6 — SECTOR: ESTUDIO DE ARQUITECTURA
      ================================================================= */
   {
     slug: "ejemplo-estudio-de-arquitectura-propuestas-con-ia",
-    titulo: "Un estudio de arquitectura y sus propuestas de honorarios: cómo salir de la página en blanco sin perder criterio",
-    tituloSeo: "Estudio de arquitectura: propuestas con ayuda de IA",
-    categoria: "Casos",
+    titulo: "Estudios de arquitectura e ingeniería: cómo armar propuestas de honorarios con IA sin perder criterio",
+    tituloSeo: "Estudios de arquitectura: propuestas con ayuda de IA",
+    categoria: "Ventas",
     fecha: "2026-11-01",
     fechaLabel: "1 de noviembre de 2026",
     lectura: "8 min de lectura",
-    resumen:
-      "Un ejemplo armado, con supuestos a la vista: un estudio de tres profesionales que arma unas seis propuestas por mes. Cómo se prepara el borrador con las notas de la primera reunión y un modelo propio, qué decide siempre el arquitecto y cuánto podría adelantarse la respuesta al cliente.",
+    resumen: "En los estudios chicos, las propuestas suelen armarse de cero mientras el cliente espera y compara. Cómo preparar el borrador con las notas de la primera reunión y un modelo propio, qué decide siempre el profesional y qué medir.",
     paraQuien: "socios y profesionales de estudios de arquitectura, ingeniería, diseño y otros servicios profesionales que arman propuestas de honorarios en Argentina.",
     claves: [
       "**La tarea:** pasar de las notas de la primera reunión a un borrador de propuesta con el modelo propio del estudio.",
       "**Lo que decide siempre el profesional:** alcance, honorarios, plazos y criterio técnico.",
       "**Qué se gana:** responder antes al cliente, con propuestas más prolijas y parejas entre socios.",
-      "**Cómo probarlo:** con las próximas cinco propuestas, midiendo días hasta el envío y propuestas aceptadas.",
+      "**Cómo probarlo:** con las próximas propuestas, midiendo días hasta el envío y propuestas aceptadas."
     ],
     img: "/images/blog/ejemplo-estudio-de-arquitectura-propuestas-con-ia.jpg",
     imgLabel: "/images/blog/ejemplo-estudio-de-arquitectura-propuestas-con-ia.jpg",
     cuerpo: [
       {
+        tipo: "subtitulo",
+        texto: "La situación"
+      },
+      {
         tipo: "parrafo",
-        texto:
-          "**Aclaración:** este es un ejemplo armado. No es un cliente nuestro ni tiene resultados medidos. Los números son supuestos para que hagas la cuenta de tu estudio.",
+        texto: "En los estudios de arquitectura e ingeniería, después de la primera reunión hay que armar una propuesta: alcance, etapas, honorarios y condiciones. Como suele armarse casi de cero cada vez, lleva varias horas que compiten con el trabajo de proyecto, y mientras tanto el cliente espera, compara y a veces elige a quien le contestó antes."
       },
       {
         tipo: "subtitulo",
-        texto: "La situación",
+        texto: "La tarea: del borrador a la propuesta"
       },
       {
         tipo: "parrafo",
-        texto:
-          "Un estudio de tres profesionales recibe consultas de remodelaciones y obras chicas. Después de la primera reunión con el cliente, hay que armar una propuesta: alcance, etapas, honorarios y condiciones. Cada una lleva unas cinco horas porque cada vez se arma casi de cero, y mientras tanto el cliente espera, compara y a veces elige a quien le contestó antes.",
-      },
-      {
-        tipo: "subtitulo",
-        texto: "La tarea: del borrador a la propuesta",
-      },
-      {
-        tipo: "parrafo",
-        texto:
-          "El arquitecto anota durante la reunión lo que el cliente pidió, el presupuesto que maneja y lo que le preocupa. Con esas notas y **el modelo de propuesta del estudio**, la IA arma un primer borrador: descripción del trabajo, etapas y condiciones. El arquitecto pone el criterio: alcance real, honorarios y plazos.",
+        texto: "El arquitecto anota durante la reunión lo que el cliente pidió, el presupuesto que maneja y lo que le preocupa. Con esas notas y **el modelo de propuesta del estudio**, la IA arma un primer borrador: descripción del trabajo, etapas y condiciones. El arquitecto pone el criterio: alcance real, honorarios y plazos."
       },
       {
         tipo: "tabla",
         titulo: "Qué hace cada uno",
-        columnas: ["Parte de la propuesta", "Quién la define"],
-        filas: [
-          ["Descripción de lo que el cliente pidió", "La IA, desde las notas; el arquitecto corrige"],
-          ["Etapas y entregables", "El modelo del estudio; el arquitecto adapta"],
-          ["Honorarios", "El arquitecto, siempre"],
-          ["Plazos", "El arquitecto, según su agenda real"],
-          ["Condiciones generales", "Texto fijo del estudio, revisado por quien corresponda"],
+        columnas: [
+          "Parte de la propuesta",
+          "Quién la define"
         ],
+        filas: [
+          [
+            "Descripción de lo que el cliente pidió",
+            "La IA, desde las notas; el arquitecto corrige"
+          ],
+          [
+            "Etapas y entregables",
+            "El modelo del estudio; el arquitecto adapta"
+          ],
+          [
+            "Honorarios",
+            "El arquitecto, siempre"
+          ],
+          [
+            "Plazos",
+            "El arquitecto, según su agenda real"
+          ],
+          [
+            "Condiciones generales",
+            "Texto fijo del estudio, revisado por quien corresponda"
+          ]
+        ]
       },
       {
         tipo: "subtitulo",
-        texto: "Las cuentas, con supuestos a la vista",
-      },
-      {
-        tipo: "tabla",
-        titulo: "Propuestas por mes (supuesto)",
-        columnas: ["", "Antes", "Después"],
-        filas: [
-          ["Propuestas por mes", "6", "6"],
-          ["Horas por propuesta", "5", "2,5"],
-          ["Horas al mes", "30", "15"],
-          ["Días entre la reunión y la propuesta", "5", "2"],
-        ],
-        fuente: "Supuestos de ejemplo; no son resultados medidos.",
+        texto: "Dónde está la ganancia"
       },
       {
         tipo: "parrafo",
-        texto:
-          "Quince horas al mes es mucho para un estudio chico, pero lo que importa es el tiempo de respuesta: pasar de cinco a dos días entre la reunión y la propuesta puede hacer la diferencia con el cliente que está comparando. El indicador a seguir: de las propuestas enviadas, cuántas se aceptan, antes y después.",
+        texto: "El tiempo de redacción que se libera es valioso para un estudio chico, pero lo que más pesa es el plazo de respuesta: enviar la propuesta mientras la reunión todavía está fresca puede hacer la diferencia con un cliente que está comparando. El indicador a seguir es cuántas de las propuestas enviadas se aceptan, antes y después."
       },
       {
         tipo: "subtitulo",
-        texto: "Lo que puede salir mal",
+        texto: "Lo que puede salir mal"
       },
       {
         tipo: "lista",
@@ -312,26 +298,24 @@ export const blogDic3: Post[] = [
           "**Alcance ambiguo.** Un borrador prolijo que dice «incluye todo» genera problemas más adelante. El alcance se escribe con lo que se incluye y lo que no.",
           "**Normativa inventada.** La IA no debe citar artículos del código de edificación ni requisitos municipales: eso lo verifica el profesional contra la fuente.",
           "**Honorarios que no reflejan el trabajo.** La IA no sabe cuánto cuesta tu hora ni tu complejidad. No se le pide.",
-          "**Datos del cliente.** Direcciones y nombres, en un plan de empresa.",
-        ],
+          "**Datos del cliente.** Direcciones y nombres, en un plan de empresa."
+        ]
       },
       {
         tipo: "subtitulo",
-        texto: "Cómo se probaría",
+        texto: "Cómo se probaría"
       },
       {
         tipo: "parrafo",
-        texto:
-          "Con las próximas tres propuestas reales: el arquitecto las arma como siempre y compara el tiempo y el contenido con el borrador de la IA. Si el borrador le ahorra más de una hora y no obliga a rehacer secciones enteras, se sigue. Para armar el modelo de instrucciones se puede usar [esta plantilla](/blog/plantilla-de-instrucciones-para-tareas-repetidas-con-ia).",
+        texto: "Con las próximas tres propuestas reales: el profesional las arma como siempre y compara el tiempo y el contenido con el borrador de la IA. Si el borrador le ahorra trabajo y no obliga a rehacer secciones enteras, se sigue. Para armar las instrucciones se puede usar [esta plantilla](/blog/plantilla-de-instrucciones-para-tareas-repetidas-con-ia)."
       },
       {
         tipo: "subtitulo",
-        texto: "Cómo armar el modelo de propuesta del estudio",
+        texto: "Cómo armar el modelo de propuesta del estudio"
       },
       {
         tipo: "parrafo",
-        texto:
-          "La calidad del borrador depende casi por completo del modelo que le das a la IA. Antes de la primera prueba, juntá tres propuestas que hayan salido bien —idealmente de tipos de obra distintos— y armá con ellas un documento base con las secciones fijas del estudio:",
+        texto: "La calidad del borrador depende casi por completo del modelo que le das a la IA. Antes de la primera prueba, juntá tres propuestas que hayan salido bien —idealmente de tipos de obra distintos— y armá con ellas un documento base con las secciones fijas del estudio:"
       },
       {
         tipo: "lista",
@@ -340,196 +324,184 @@ export const blogDic3: Post[] = [
           "**Entendimiento del encargo:** lo que el cliente pidió, con sus palabras. Esta parte la arma la IA a partir de las notas de la reunión.",
           "**Alcance:** etapas incluidas (anteproyecto, proyecto, documentación, dirección de obra) y lo que queda afuera.",
           "**Honorarios y forma de pago:** siempre los completa el profesional.",
-          "**Plazos y próximos pasos:** con fechas que el estudio puede cumplir.",
-        ],
+          "**Plazos y próximos pasos:** con fechas que el estudio puede cumplir."
+        ]
       },
       {
         tipo: "parrafo",
-        texto:
-          "Guardalo en un proyecto de ChatGPT o Claude junto con las instrucciones, para no repetir todo en cada propuesta. Lo explicamos en [Claude y ChatGPT con los documentos de tu empresa](/blog/claude-y-chatgpt-con-los-documentos-de-tu-empresa-proyectos).",
+        texto: "Guardalo en un proyecto de ChatGPT o Claude junto con las instrucciones, para no repetir todo en cada propuesta. Lo explicamos en [Claude y ChatGPT con los documentos de tu empresa](/blog/claude-y-chatgpt-con-los-documentos-de-tu-empresa-proyectos)."
       },
       {
         tipo: "subtitulo",
-        texto: "Una instrucción para empezar",
+        texto: "Una instrucción para empezar"
       },
       {
         tipo: "cita",
-        texto:
-          "Con las notas de la reunión adjuntas y el modelo de propuesta del estudio, redactá el borrador de las secciones «Entendimiento del encargo» y «Alcance». Usá sólo lo que dicen las notas. Lo que no esté claro (superficie, etapas, plazos), marcalo entre corchetes con la pregunta para el cliente. No completes honorarios.",
+        texto: "Con las notas de la reunión adjuntas y el modelo de propuesta del estudio, redactá el borrador de las secciones «Entendimiento del encargo» y «Alcance». Usá sólo lo que dicen las notas. Lo que no esté claro (superficie, etapas, plazos), marcalo entre corchetes con la pregunta para el cliente. No completes honorarios."
       },
       {
         tipo: "parrafo",
-        texto:
-          "La última línea es la más importante: **los honorarios no se delegan**. La IA puede ayudar a ordenar cómo se presentan, pero el número sale del criterio del estudio, de su forma de calcular y de lo que conoce del cliente.",
+        texto: "La última línea es la más importante: **los honorarios no se delegan**. La IA puede ayudar a ordenar cómo se presentan, pero el número sale del criterio del estudio, de su forma de calcular y de lo que conoce del cliente."
       },
       {
         tipo: "subtitulo",
-        texto: "Qué medir y cómo decidir",
+        texto: "Qué medir y cómo decidir"
       },
       {
         tipo: "parrafo",
-        texto:
-          "Con las próximas cinco propuestas, anotá tres cosas: **días entre la primera reunión y el envío**, **horas de trabajo de cada propuesta** y **si el cliente la aceptó**. Compará con las cinco anteriores. Si el plazo de envío baja y la tasa de aceptación no cae, la prueba funcionó y conviene dejar el modelo como forma de trabajo del estudio. Para la cuenta de horas, usá la guía de [cómo calcular cuánto tiempo ahorra una tarea](/blog/como-calcular-cuanto-tiempo-ahorra-una-tarea-con-ia).",
+        texto: "Con las próximas cinco propuestas, anotá tres cosas: **días entre la primera reunión y el envío**, **horas de trabajo de cada propuesta** y **si el cliente la aceptó**. Compará con las cinco anteriores. Si el plazo de envío baja y la tasa de aceptación no cae, la prueba funcionó y conviene dejar el modelo como forma de trabajo del estudio. Para la cuenta de horas, usá la guía de [cómo calcular cuánto tiempo ahorra una tarea](/blog/como-calcular-cuanto-tiempo-ahorra-una-tarea-con-ia)."
       },
       {
         tipo: "parrafo",
-        texto:
-          "El mismo método sirve para cualquier servicio profesional que arma propuestas: estudios contables, consultoras, agencias, ingenierías. Lo contamos desde el lado comercial en la [guía de IA para ventas](/blog/ia-para-ventas-pyme-presupuestos-seguimiento-clientes).",
+        texto: "El mismo método sirve para cualquier servicio profesional que arma propuestas: estudios contables, consultoras, agencias, ingenierías. Lo contamos desde el lado comercial en la [guía de IA para ventas](/blog/ia-para-ventas-pyme-presupuestos-seguimiento-clientes)."
       },
       {
         tipo: "subtitulo",
-        texto: "Cómo adaptar el ejemplo a tu estudio",
+        texto: "Qué tiene que tener el modelo"
       },
       {
         tipo: "parrafo",
-        texto:
-          "Los supuestos son de un estudio de arquitectura chico, pero el método sirve para cualquier empresa que arma propuestas a medida: estudios de ingeniería, diseño, consultoras, empresas constructoras. La pieza central es el modelo de propuesta del estudio, con sus secciones fijas y sus textos de base. Sin ese modelo, la IA arma propuestas genéricas que hay que reescribir; con él, prepara un borrador que se parece a lo que el estudio ya manda y que sólo hay que ajustar.",
+        texto: "Las empresas de servicios que presupuestan a medida —estudios de ingeniería y diseño, consultoras, constructoras— comparten la misma pieza central: un modelo de propuesta con secciones fijas y textos de base. Sin ese modelo, la IA arma propuestas genéricas que hay que reescribir; con él, prepara un borrador que se parece a lo que la empresa ya manda y que sólo hay que ajustar."
       },
       {
         tipo: "lista",
         items: [
           "**Las secciones fijas:** presentación del estudio, alcance, etapas, honorarios, plazos y condiciones.",
           "**Los textos que se repiten** en cada propuesta, revisados y aprobados una vez.",
-          "**Dos o tres propuestas reales** ya enviadas, como ejemplo de tono y nivel de detalle.",
-          "**Las reglas de honorarios,** que nunca calcula la IA sola: el borrador deja el espacio marcado para que lo complete una persona.",
-        ],
+          "**Propuestas reales ya enviadas,** como referencia de tono y nivel de detalle.",
+          "**La regla de honorarios:** nunca los calcula la IA sola; el borrador deja el espacio marcado para que los complete una persona."
+        ]
       },
       {
         tipo: "subtitulo",
-        texto: "Lo que la propuesta no puede perder",
+        texto: "Lo que la propuesta no puede perder"
       },
       {
         tipo: "parrafo",
-        texto:
-          "Una propuesta de un estudio vende, sobre todo, la comprensión del proyecto del cliente. Por eso, la parte que describe qué entendió el estudio de lo que el cliente necesita conviene escribirla siempre a partir de las notas de la reunión, revisarla con especial cuidado y personalizarla. La IA ayuda a ordenar esas notas y a redactar con claridad, pero si el cliente siente que recibió un texto genérico, la propuesta pierde fuerza aunque esté prolija. El ahorro de tiempo tiene que ir a las secciones fijas, no a la que demuestra que el estudio escuchó.",
+        texto: "Una propuesta de un estudio vende, sobre todo, la comprensión del proyecto del cliente. Por eso, la parte que describe qué entendió el estudio de lo que el cliente necesita conviene escribirla siempre a partir de las notas de la reunión, revisarla con especial cuidado y personalizarla. La IA ayuda a ordenar esas notas y a redactar con claridad, pero si el cliente siente que recibió un texto genérico, la propuesta pierde fuerza aunque esté prolija. El ahorro de tiempo tiene que ir a las secciones fijas, no a la que demuestra que el estudio escuchó."
       },
       {
         tipo: "subtitulo",
-        texto: "Cómo seguir después de la primera propuesta",
+        texto: "Cómo seguir después de la primera propuesta"
       },
       {
         tipo: "parrafo",
-        texto:
-          "Cuando el modelo funciona para propuestas, el mismo material sirve para otras piezas del estudio que hoy llevan tiempo: el informe de avance de obra para el cliente, el acta de cada visita y el resumen de cambios pedidos durante el proyecto. En todos los casos la lógica es la misma: un modelo con secciones fijas, notas reales como punto de partida y una persona del estudio que revisa antes de enviar. Conviene sumar estas tareas de a una, midiendo el tiempo antes y después, para saber cuál rinde más en tu estudio.",
+        texto: "Cuando el modelo funciona para propuestas, el mismo material sirve para otras piezas del estudio que hoy llevan tiempo: el informe de avance de obra para el cliente, el acta de cada visita y el resumen de cambios pedidos durante el proyecto. En todos los casos la lógica es la misma: un modelo con secciones fijas, notas reales como punto de partida y una persona del estudio que revisa antes de enviar. Conviene sumar estas tareas de a una, midiendo el tiempo antes y después, para saber cuál rinde más en tu estudio."
       },
       {
         tipo: "subtitulo",
-        texto: "Preguntas frecuentes",
+        texto: "El seguimiento de la propuesta enviada"
       },
       {
         tipo: "parrafo",
-        texto:
-          "**¿Le molesta al cliente que se use IA?** En general, al cliente le importa que la propuesta llegue rápido, que entienda bien lo que pidió y que los honorarios sean claros. Si la IA ayuda a redactar pero el criterio, el alcance y el número son del estudio, la propuesta sigue siendo del estudio. Lo que sí molesta es recibir un texto genérico que no refleja la conversación, y eso se evita revisando.",
+        texto: "En muchos estudios, la propuesta se envía y queda a la espera: nadie vuelve a escribir por falta de tiempo o por no parecer insistente. Conviene acordar de antemano cuándo se hace el primer contacto, quién lo hace y qué se ofrece en él, como aclarar dudas sobre el alcance o las etapas. La IA puede preparar ese mensaje a partir de la propuesta enviada, para que hable del proyecto del cliente y no suene a recordatorio genérico. Anotar después la respuesta, incluido el motivo cuando es negativa, muestra si el problema suele estar en los honorarios, en los plazos o en el alcance, y permite ajustar el modelo para las siguientes."
+      },
+      {
+        tipo: "subtitulo",
+        texto: "Preguntas frecuentes"
       },
       {
         tipo: "parrafo",
-        texto:
-          "**¿Sirve para las memorias descriptivas?** Sirve para un primer borrador a partir de las notas del proyecto, de la misma forma que con las propuestas: con un modelo del estudio y la instrucción de no inventar datos técnicos. Las superficies, materiales, normas y decisiones de diseño las verifica siempre el profesional. Es una tarea donde la IA ahorra tiempo de redacción, no de criterio.",
+        texto: "**¿Le molesta al cliente que se use IA?** En general, al cliente le importa que la propuesta llegue rápido, que entienda bien lo que pidió y que los honorarios sean claros. Si la IA ayuda a redactar pero el criterio, el alcance y el número son del estudio, la propuesta sigue siendo del estudio. Lo que sí molesta es recibir un texto genérico que no refleja la conversación, y eso se evita revisando."
       },
       {
         tipo: "parrafo",
-        texto:
-          "**¿Qué herramienta de IA conviene para un estudio de arquitectura?** Para redactar propuestas y memorias alcanza con ChatGPT, Claude o Gemini en un plan de trabajo, que permita guardar el modelo del estudio en un proyecto y no use los datos para entrenar. Elegí la que el equipo ya conoce. Las herramientas de imágenes con IA son otro tema, con sus propios cuidados sobre derechos y uso comercial.",
+        texto: "**¿Sirve para las memorias descriptivas?** Sirve para un primer borrador a partir de las notas del proyecto, de la misma forma que con las propuestas: con un modelo del estudio y la instrucción de no inventar datos técnicos. Las superficies, materiales, normas y decisiones de diseño las verifica siempre el profesional. Es una tarea donde la IA ahorra tiempo de redacción, no de criterio."
       },
       {
         tipo: "parrafo",
-        texto:
-          "**¿La IA puede calcular honorarios?** Puede ayudar con cuentas si le das la fórmula del estudio y los datos, pero el número final no conviene delegarlo. Los honorarios dependen de la complejidad, del cliente, de la competencia y del criterio de los socios, cosas que la IA no conoce. Si se usa para calcular, cada número se verifica a mano antes de enviarlo.",
+        texto: "**¿Qué herramienta de IA conviene para un estudio de arquitectura?** Para redactar propuestas y memorias alcanza con ChatGPT, Claude o Gemini en un plan de trabajo, que permita guardar el modelo del estudio en un proyecto y no use los datos para entrenar. Elegí la que el equipo ya conoce. Las herramientas de imágenes con IA son otro tema, con sus propios cuidados sobre derechos y uso comercial."
       },
       {
         tipo: "parrafo",
-        texto:
-          "**¿Cuánto tiempo se ahorra con propuestas armadas con IA?** Depende de cuánto lleva hoy cada propuesta y de cuán bueno sea el modelo del estudio. El ejemplo del artículo usa supuestos para que hagas tu cuenta. La forma de saberlo es medir con las próximas cinco propuestas: horas de trabajo y días hasta el envío, comparados con las cinco anteriores, sumando el tiempo de revisión.",
+        texto: "**¿La IA puede calcular honorarios?** Puede ayudar con cuentas si le das la fórmula del estudio y los datos, pero el número final no conviene delegarlo. Los honorarios dependen de la complejidad, del cliente, de la competencia y del criterio de los socios, cosas que la IA no conoce. Si se usa para calcular, cada número se verifica a mano antes de enviarlo."
       },
       {
         tipo: "parrafo",
-        texto:
-          "Si querés probar esto con tus propuestas reales, lo hacemos en el [Programa INTEGRA](/programa-integra). El primer paso es una Consultoría Estratégica Gratuita.",
+        texto: "**¿Cuánto tiempo se ahorra con propuestas armadas con IA?** Depende de cuánto lleva hoy cada propuesta y de cuán bueno sea el modelo del estudio. La forma de saberlo es medir con las próximas cinco propuestas las horas de trabajo y los días hasta el envío, compararlos con las cinco anteriores e incluir en la cuenta el tiempo de revisión."
       },
-    ],
+      {
+        tipo: "parrafo",
+        texto: "Si querés probar esto con tus propuestas reales, lo hacemos en el [Programa INTEGRA](/programa-integra). El primer paso es una Consultoría Estratégica Gratuita."
+      }
+    ]
   },
 
   /* =================================================================
-     E7 — EJEMPLO ARMADO: AGROPECUARIA
+     E7 — SECTOR: AGROPECUARIA
      ================================================================= */
   {
     slug: "ejemplo-agropecuaria-asesoramiento-de-insumos-con-ia",
-    titulo: "Una agropecuaria y las consultas sobre productos: cómo encontrar rápido la hoja técnica correcta sin reemplazar al ingeniero agrónomo",
-    tituloSeo: "Agropecuaria: consultas de insumos con IA, con límites",
-    categoria: "Casos",
+    titulo: "PyMEs agropecuarias y de insumos: cómo encontrar rápido el dato en la hoja técnica sin reemplazar al ingeniero agrónomo",
+    tituloSeo: "Insumos agropecuarios: consultas con IA, con límites",
+    categoria: "Método",
     fecha: "2026-11-06",
     fechaLabel: "6 de noviembre de 2026",
     lectura: "8 min de lectura",
-    resumen:
-      "Un ejemplo armado, con supuestos a la vista: un comercio de insumos agropecuarios donde el mostrador pasa horas buscando datos de productos en hojas técnicas. Cómo se organizaría un buscador con las hojas del fabricante, qué consultas siempre pasan al profesional matriculado y qué medir.",
+    resumen: "En los comercios de insumos agropecuarios, buena parte del día se va buscando datos en hojas técnicas. Cómo ordenar esa biblioteca, qué puede responder la IA con la fuente a la vista, qué consultas siempre pasan al profesional matriculado y qué medir.",
     paraQuien: "dueños y encargados de agronomías, comercios de insumos agropecuarios, veterinarias y distribuidoras técnicas de Argentina.",
     claves: [
       "**La tarea:** encontrar rápido en las hojas técnicas del fabricante el dato que pide el cliente en el mostrador.",
       "**El límite que no se discute:** las recomendaciones de uso y dosis las da el profesional matriculado.",
       "**Qué se gana:** menos tiempo buscando PDFs, respuestas con la fuente a la vista y menos consultas que esperan al ingeniero.",
-      "**Cómo probarlo:** con las hojas de los 50 productos más vendidos y un registro de consultas durante tres semanas.",
+      "**Cómo probarlo:** con las hojas de los 50 productos más vendidos y un registro de consultas durante tres semanas."
     ],
     img: "/images/blog/ejemplo-agropecuaria-asesoramiento-de-insumos-con-ia.jpg",
     imgLabel: "/images/blog/ejemplo-agropecuaria-asesoramiento-de-insumos-con-ia.jpg",
     cuerpo: [
       {
+        tipo: "subtitulo",
+        texto: "La situación"
+      },
+      {
         tipo: "parrafo",
-        texto:
-          "**Aclaración:** este es un ejemplo armado. No es un cliente nuestro ni tiene resultados medidos. Los números son supuestos para que los reemplaces por los de tu comercio.",
+        texto: "En las PyMEs de insumos agropecuarios, el mostrador recibe todos los días preguntas del tipo «¿se puede mezclar esto con aquello?», «¿qué plazo de carencia tiene?», «¿cuánto rinde un bidón?». Para contestar, quien atiende busca en las hojas técnicas de los fabricantes, repartidas entre correos, carpetas y sitios web, y muchas veces tiene que interrumpir al ingeniero agrónomo."
       },
       {
         tipo: "subtitulo",
-        texto: "La situación",
+        texto: "La tarea: encontrar rápido lo que dice el fabricante"
       },
       {
         tipo: "parrafo",
-        texto:
-          "Una agropecuaria con tres vendedores y un ingeniero agrónomo atiende a productores de la zona. Una parte importante de las consultas son del tipo «¿se puede mezclar esto con aquello?», «¿qué plazo de carencia tiene?», «¿cuánto rinde un bidón?». Para contestar, el vendedor busca en hojas técnicas de los fabricantes, y a veces tiene que interrumpir al ingeniero.",
-      },
-      {
-        tipo: "subtitulo",
-        texto: "La tarea: encontrar rápido lo que dice el fabricante",
-      },
-      {
-        tipo: "parrafo",
-        texto:
-          "Se cargan en una herramienta de IA **sólo las hojas técnicas y marbetes oficiales** de los productos que la casa vende. El vendedor pregunta y la herramienta responde con lo que dice el documento, citando de qué hoja lo sacó. No «sabe» de agronomía: busca y resume lo que está escrito.",
+        texto: "Se cargan en una herramienta de IA **sólo las hojas técnicas y marbetes oficiales** de los productos que la casa vende. El vendedor pregunta y la herramienta responde con lo que dice el documento, citando de qué hoja lo sacó. No «sabe» de agronomía: busca y resume lo que está escrito."
       },
       {
         tipo: "tabla",
         titulo: "Qué responde la herramienta y qué no",
-        columnas: ["Consulta", "Cómo se resuelve"],
-        filas: [
-          ["Qué dice la hoja del fabricante (rendimiento, presentación, plazo de carencia)", "La herramienta, citando el documento; el vendedor lo verifica"],
-          ["Qué dosis usar en un lote concreto", "El ingeniero agrónomo"],
-          ["Compatibilidad entre dos productos", "El ingeniero agrónomo, con la hoja a la vista"],
-          ["Qué hacer ante una plaga o problema en el cultivo", "El ingeniero agrónomo"],
+        columnas: [
+          "Consulta",
+          "Cómo se resuelve"
         ],
+        filas: [
+          [
+            "Qué dice la hoja del fabricante (rendimiento, presentación, plazo de carencia)",
+            "La herramienta, citando el documento; el vendedor lo verifica"
+          ],
+          [
+            "Qué dosis usar en un lote concreto",
+            "El ingeniero agrónomo"
+          ],
+          [
+            "Compatibilidad entre dos productos",
+            "El ingeniero agrónomo, con la hoja a la vista"
+          ],
+          [
+            "Qué hacer ante una plaga o problema en el cultivo",
+            "El ingeniero agrónomo"
+          ]
+        ]
       },
       {
         tipo: "subtitulo",
-        texto: "Las cuentas, con supuestos a la vista",
-      },
-      {
-        tipo: "tabla",
-        titulo: "Consultas de producto por día (supuesto)",
-        columnas: ["", "Antes", "Después"],
-        filas: [
-          ["Consultas sobre datos de producto", "20", "20"],
-          ["Minutos por consulta", "8", "3"],
-          ["Horas por día", "2,7", "1"],
-          ["Interrupciones al ingeniero", "A medir", "A medir"],
-        ],
-        fuente: "Supuestos de ejemplo; no son resultados medidos.",
+        texto: "Dónde está la ganancia"
       },
       {
         tipo: "parrafo",
-        texto:
-          "Con esos supuestos serían unas **1,7 horas por día** menos en búsquedas. Pero el indicador que más importa en este negocio es otro: cuántas veces por semana el ingeniero tiene que dejar lo que está haciendo para contestar algo que figuraba en una hoja. Si esa cifra baja, su tiempo vuelve a visitas y asesoramiento, que es lo que el cliente valora.",
+        texto: "La primera ganancia es el tiempo de búsqueda en el mostrador. Pero el indicador que más importa en este rubro es otro: cuántas veces por semana el profesional tiene que dejar lo que está haciendo para contestar algo que figuraba en una hoja. Si esa cifra baja, su tiempo vuelve a las visitas y al asesoramiento, que es lo que el productor valora."
       },
       {
         tipo: "subtitulo",
-        texto: "Los límites que no se discuten",
+        texto: "Los límites que no se discuten"
       },
       {
         tipo: "lista",
@@ -537,26 +509,24 @@ export const blogDic3: Post[] = [
           "**Sólo documentos oficiales.** Si la herramienta tiene acceso a internet abierto, puede traer datos de cualquier lugar.",
           "**La recomendación técnica es de un profesional matriculado.** La herramienta busca lo que dice el fabricante; no decide qué aplicar.",
           "**Hojas actualizadas.** Un producto cambia de formulación o de normativa y la hoja vieja queda cargada. Alguien tiene que ser responsable de reemplazarla.",
-          "**Si no está en la hoja, la respuesta es «no figura»**, y el vendedor consulta.",
-        ],
+          "**Si no está en la hoja, la respuesta es «no figura»**, y el vendedor consulta."
+        ]
       },
       {
         tipo: "subtitulo",
-        texto: "Cómo se probaría",
+        texto: "Cómo se probaría"
       },
       {
         tipo: "parrafo",
-        texto:
-          "Con cincuenta preguntas reales de las últimas semanas, cuyas respuestas ya se conocen. Se mide cuántas contestó bien, cuántas dijo «no figura» y cuántas inventó. Si inventa una sola vez, se revisa cómo está cargada la información antes de usarla en el mostrador. Más sobre cómo decidir si seguir o parar en [esta nota](/blog/cuando-abandonar-una-prueba-de-ia).",
+        texto: "Con preguntas reales de las últimas semanas, cuyas respuestas ya se conocen. Se mide cuántas contestó bien, cuántas dijo «no figura» y cuántas inventó. Si inventa una sola vez, se revisa cómo está cargada la información antes de usarla en el mostrador. Más sobre cómo decidir si seguir o parar en [esta nota](/blog/cuando-abandonar-una-prueba-de-ia)."
       },
       {
         tipo: "subtitulo",
-        texto: "Cómo armar la biblioteca de hojas técnicas",
+        texto: "Cómo armar la biblioteca de hojas técnicas"
       },
       {
         tipo: "parrafo",
-        texto:
-          "Todo depende de que los documentos estén ordenados. Antes de cualquier herramienta, conviene hacer este trabajo, que además sirve aunque nunca se use IA:",
+        texto: "Todo depende de que los documentos estén ordenados. Antes de cualquier herramienta, conviene hacer este trabajo, que además sirve aunque nunca se use IA:"
       },
       {
         tipo: "lista",
@@ -564,110 +534,102 @@ export const blogDic3: Post[] = [
           "**Elegí los 50 productos más consultados,** no todo el catálogo. Con eso se cubre la mayoría de las consultas del mostrador.",
           "**Bajá la hoja técnica y la etiqueta oficial de cada uno** desde el sitio del fabricante, en su versión vigente.",
           "**Nombrá los archivos igual:** marca, producto y fecha de la versión. Así se sabe cuál es la vigente.",
-          "**Guardalos en una carpeta compartida** con un responsable de actualizarla cuando el fabricante publica una versión nueva.",
-        ],
+          "**Guardalos en una carpeta compartida** con un responsable de actualizarla cuando el fabricante publica una versión nueva."
+        ]
       },
       {
         tipo: "parrafo",
-        texto:
-          "Con esa carpeta, se puede armar un proyecto en ChatGPT o Claude, o usar Gemini con los archivos de Drive, para que la IA responda **sólo con lo que dicen esos documentos y citando de dónde sale cada dato**. Lo explicamos en [Claude y ChatGPT con los documentos de tu empresa](/blog/claude-y-chatgpt-con-los-documentos-de-tu-empresa-proyectos). Si la carpeta está desordenada, empezá por [ordenar planillas y carpetas](/blog/ordenar-planillas-y-carpetas-antes-de-usar-ia).",
+        texto: "Con esa carpeta, se puede armar un proyecto en ChatGPT o Claude, o usar Gemini con los archivos de Drive, para que la IA responda **sólo con lo que dicen esos documentos y citando de dónde sale cada dato**. Lo explicamos en [Claude y ChatGPT con los documentos de tu empresa](/blog/claude-y-chatgpt-con-los-documentos-de-tu-empresa-proyectos). Si la carpeta está desordenada, empezá por [ordenar planillas y carpetas](/blog/ordenar-planillas-y-carpetas-antes-de-usar-ia)."
       },
       {
         tipo: "subtitulo",
-        texto: "Una instrucción para el mostrador",
+        texto: "Una instrucción para el mostrador"
       },
       {
         tipo: "cita",
-        texto:
-          "Respondé sólo con la información de las hojas técnicas cargadas. Para cada dato, indicá el producto, el documento y la sección de donde sale. Si la consulta es sobre dosis, mezclas, aplicación en un cultivo puntual o algo que no está en los documentos, respondé: «Esta consulta la responde el ingeniero agrónomo».",
+        texto: "Respondé sólo con la información de las hojas técnicas cargadas. Para cada dato, indicá el producto, el documento y la sección de donde sale. Si la consulta es sobre dosis, mezclas, aplicación en un cultivo puntual o algo que no está en los documentos, respondé: «Esta consulta la responde el ingeniero agrónomo»."
       },
       {
         tipo: "parrafo",
-        texto:
-          "Esa última regla es la que protege al negocio y al productor. La IA ayuda a encontrar, no a recomendar. En el rubro agropecuario, una recomendación equivocada puede costar una cosecha, y la responsabilidad profesional no se delega.",
+        texto: "Esa última regla es la que protege al negocio y al productor. La IA ayuda a encontrar, no a recomendar. En el rubro agropecuario, una recomendación equivocada puede costar una cosecha, y la responsabilidad profesional no se delega."
       },
       {
         tipo: "subtitulo",
-        texto: "Qué medir durante la prueba",
+        texto: "Qué medir durante la prueba"
       },
       {
         tipo: "parrafo",
-        texto:
-          "Durante tres semanas, quien atiende el mostrador anota en una planilla cada consulta: qué se preguntó, si la IA encontró el dato, si el dato era correcto (verificado en la hoja) y si la consulta tuvo que pasar al ingeniero. Con eso se responden dos preguntas: **¿cuánto tiempo se ahorra buscando?** y **¿cuántas consultas se resuelven sin esperar al profesional?** Si las respuestas son buenas, se suman más productos. Si la IA se equivoca seguido, se revisa la carpeta y las instrucciones antes de seguir.",
+        texto: "Durante tres semanas, quien atiende el mostrador anota en una planilla cada consulta: qué se preguntó, si la IA encontró el dato, si el dato era correcto (verificado en la hoja) y si la consulta tuvo que pasar al ingeniero. Con eso se responden dos preguntas: **¿cuánto tiempo se ahorra buscando?** y **¿cuántas consultas se resuelven sin esperar al profesional?** Si las respuestas son buenas, se suman más productos. Si la IA se equivoca seguido, se revisa la carpeta y las instrucciones antes de seguir."
       },
       {
         tipo: "parrafo",
-        texto:
-          "El mismo método sirve para cualquier rubro con mucha documentación técnica: ferreterías industriales, repuestos, insumos médicos, materiales de construcción. Lo contamos también en [IA en una fábrica PyME](/blog/ia-en-la-industria-pyme-claude-for-manufacturing).",
+        texto: "El mismo método sirve para cualquier rubro con mucha documentación técnica: ferreterías industriales, repuestos, insumos médicos, materiales de construcción. Lo contamos también en [IA en una fábrica PyME](/blog/ia-en-la-industria-pyme-claude-for-manufacturing)."
       },
       {
         tipo: "subtitulo",
-        texto: "Cómo adaptar el ejemplo a tu comercio",
+        texto: "Qué cambia según el tipo de comercio"
       },
       {
         tipo: "parrafo",
-        texto:
-          "Los supuestos son de un comercio de insumos agropecuarios, pero el método sirve para cualquier empresa que asesora con información técnica de fabricantes: ferreterías industriales, veterinarias, casas de repuestos, distribuidoras de productos de limpieza profesional. En todos los casos, el vendedor pierde tiempo buscando en hojas técnicas, y el error de dar un dato equivocado tiene consecuencias. Lo que cambia es la biblioteca de documentos: hojas técnicas, fichas de seguridad, manuales o catálogos, según el rubro.",
+        texto: "El mismo problema aparece en las ferreterías industriales, las veterinarias, las casas de repuestos y las distribuidoras de productos de limpieza profesional: se asesora con información de fabricantes, se pierde tiempo buscándola y un dato equivocado tiene consecuencias. Lo que cambia es la biblioteca de documentos: hojas técnicas, fichas de seguridad, manuales o catálogos, según el rubro."
       },
       {
         tipo: "parrafo",
-        texto:
-          "La regla que no cambia es la de los límites: la IA encuentra y resume lo que dice el fabricante, citando el documento, y el profesional decide qué recomendar. En rubros donde un error puede afectar la salud, un cultivo o un animal, esa regla no se negocia, y conviene que esté escrita en la instrucción y en la política de la empresa.",
+        texto: "La regla que no cambia es la de los límites: la IA encuentra y resume lo que dice el fabricante, citando el documento, y el profesional decide qué recomendar. En rubros donde un error puede afectar la salud, un cultivo o un animal, esa regla no se negocia, y conviene que esté escrita en la instrucción y en la política de la empresa."
       },
       {
         tipo: "subtitulo",
-        texto: "Qué hacer con las preguntas que la biblioteca no responde",
+        texto: "Qué hacer con las preguntas que la biblioteca no responde"
       },
       {
         tipo: "parrafo",
-        texto:
-          "Durante la prueba van a aparecer consultas que ningún documento cubre. Es información valiosa: anotalas en una lista, con la fecha y quién preguntó. Algunas se resuelven pidiendo al fabricante un documento que falta; otras muestran que el comercio necesita una respuesta propia, escrita por el profesional, que se suma a la biblioteca. Con el tiempo, esa lista se achica y la biblioteca cubre casi todo lo que se pregunta en el mostrador.",
+        texto: "Durante la prueba van a aparecer consultas que ningún documento cubre. Es información valiosa: anotalas en una lista, con la fecha y quién preguntó. Algunas se resuelven pidiendo al fabricante un documento que falta; otras muestran que el comercio necesita una respuesta propia, escrita por el profesional, que se suma a la biblioteca. Con el tiempo, esa lista se achica y la biblioteca cubre casi todo lo que se pregunta en el mostrador."
       },
       {
         tipo: "cita",
-        texto:
-          "Si la respuesta no está en los documentos cargados, decí «No figura en las hojas técnicas cargadas» y sugerí consultar al profesional. No completes con información general.",
+        texto: "Si la respuesta no está en los documentos cargados, decí «No figura en las hojas técnicas cargadas» y sugerí consultar al profesional. No completes con información general."
       },
       {
         tipo: "parrafo",
-        texto:
-          "Para que la prueba sea útil, conviene que la haga una sola persona del mostrador durante las dos primeras semanas, anotando cada consulta, cuánto tardó en responder y si la respuesta de la IA coincidía con lo que dice la hoja técnica. Con esos datos, la decisión de sumar al resto del equipo deja de ser una cuestión de gustos.",
+        texto: "Para que la prueba sea útil, conviene que durante las dos primeras semanas la conduzca una sola persona del mostrador, anotando cada consulta, cuánto tardó en responder y si la respuesta de la IA coincidía con la hoja técnica. Con esos datos, sumar al resto del equipo deja de ser una cuestión de gustos."
       },
       {
         tipo: "subtitulo",
-        texto: "Preguntas frecuentes",
+        texto: "La temporada cambia las preguntas"
       },
       {
         tipo: "parrafo",
-        texto:
-          "**¿Sirve para otros rubros con mucha documentación?** Sí. El método —juntar los documentos oficiales vigentes, ordenarlos y pedirle a la IA que responda sólo con ellos y citando la fuente— sirve para ferreterías industriales, casas de repuestos, insumos médicos o materiales de construcción. En todos los casos conviene definir qué consultas pasan siempre a un profesional y empezar con los productos más consultados, no con todo el catálogo.",
+        texto: "En los comercios del agro, las consultas siguen el calendario: en cada época se preguntan productos y situaciones distintas. Conviene revisar la biblioteca antes de cada campaña, sumar las hojas de lo que se va a vender, retirar las de productos discontinuados y confirmar que las versiones estén vigentes. Ese repaso puede hacerse junto con el ingeniero agrónomo, que además sabe qué dudas van a aparecer y cuáles deben ir directo a él. La fecha de la última revisión tiene que estar a la vista de quien atiende. Una biblioteca que nadie actualiza da una falsa sensación de seguridad, porque la respuesta llega rápido y con cita aunque el documento ya no corresponda."
+      },
+      {
+        tipo: "subtitulo",
+        texto: "Preguntas frecuentes"
       },
       {
         tipo: "parrafo",
-        texto:
-          "**¿Y los datos de los productores?** Para buscar un dato en una hoja técnica no hace falta subir datos del productor ni de su campo. Si en algún momento se usan datos de clientes, conviene hacerlo en un plan de trabajo, no en una cuenta personal gratuita, y tener escrito qué información se puede subir. Los datos comerciales de cada cliente son parte del valor del negocio.",
+        texto: "**¿Sirve para otros rubros con mucha documentación?** Sí. El método —juntar los documentos oficiales vigentes, ordenarlos y pedirle a la IA que responda sólo con ellos y citando la fuente— sirve para ferreterías industriales, casas de repuestos, insumos médicos o materiales de construcción. En todos los casos conviene definir qué consultas pasan siempre a un profesional y empezar con los productos más consultados, no con todo el catálogo."
       },
       {
         tipo: "parrafo",
-        texto:
-          "**¿La IA puede recomendar dosis o productos?** No conviene. Las recomendaciones de uso, dosis y mezclas son responsabilidad del profesional matriculado, que conoce el lote, el cultivo y las condiciones. La IA puede ayudar a encontrar rápido lo que dice la etiqueta o la hoja técnica del fabricante, citando la fuente, pero cualquier recomendación la da el ingeniero agrónomo, como siempre.",
+        texto: "**¿Y los datos de los productores?** Para buscar un dato en una hoja técnica no hace falta subir datos del productor ni de su campo. Si en algún momento se usan datos de clientes, conviene hacerlo en un plan de trabajo, no en una cuenta personal gratuita, y tener escrito qué información se puede subir. Los datos comerciales de cada cliente son parte del valor del negocio."
       },
       {
         tipo: "parrafo",
-        texto:
-          "**¿Qué pasa si la IA inventa un dato técnico?** Es el riesgo principal, y por eso la instrucción le pide que cite el documento y la sección de cada dato. Si no puede citar, no responde. Durante la prueba se verifica cada respuesta contra la hoja original. Si aparecen errores, se revisa si la carpeta tiene versiones viejas o duplicadas y se ajustan las instrucciones antes de seguir.",
+        texto: "**¿La IA puede recomendar dosis o productos?** No conviene. Las recomendaciones de uso, dosis y mezclas son responsabilidad del profesional matriculado, que conoce el lote, el cultivo y las condiciones. La IA puede ayudar a encontrar rápido lo que dice la etiqueta o la hoja técnica del fabricante, citando la fuente, pero cualquier recomendación la da el ingeniero agrónomo, como siempre."
       },
       {
         tipo: "parrafo",
-        texto:
-          "**¿Cuánto cuesta armar un buscador de hojas técnicas con IA?** Para un comercio, se puede empezar con un plan de trabajo de ChatGPT, Claude o Gemini, de unos 20 a 30 dólares por persona por mes, más el tiempo de ordenar los documentos. No hace falta un desarrollo a medida para la primera prueba. Si funciona y el volumen crece, recién ahí puede tener sentido una herramienta más específica.",
+        texto: "**¿Qué pasa si la IA inventa un dato técnico?** Es el riesgo principal, y por eso la instrucción le pide que cite el documento y la sección de cada dato. Si no puede citar, no responde. Durante la prueba se verifica cada respuesta contra la hoja original. Si aparecen errores, se revisa si la carpeta tiene versiones viejas o duplicadas y se ajustan las instrucciones antes de seguir."
       },
       {
         tipo: "parrafo",
-        texto:
-          "Si querés ver cómo sería con las hojas técnicas de tu negocio, lo trabajamos en el [Programa INTEGRA](/programa-integra). El primer paso es una Consultoría Estratégica Gratuita.",
+        texto: "**¿Cuánto cuesta armar un buscador de hojas técnicas con IA?** Para un comercio, se puede empezar con un plan de trabajo de ChatGPT, Claude o Gemini, de unos 20 a 30 dólares por persona por mes, más el tiempo de ordenar los documentos. No hace falta un desarrollo a medida para la primera prueba. Si funciona y el volumen crece, recién ahí puede tener sentido una herramienta más específica."
       },
-    ],
+      {
+        tipo: "parrafo",
+        texto: "Si querés ver cómo sería con las hojas técnicas de tu negocio, lo trabajamos en el [Programa INTEGRA](/programa-integra). El primer paso es una Consultoría Estratégica Gratuita."
+      }
+    ]
   },
 
   /* =================================================================
@@ -800,7 +762,7 @@ export const blogDic3: Post[] = [
       {
         tipo: "parrafo",
         texto:
-          "Con esta tabla, la discusión cambia. Ya no es «¿qué hacemos con IA?», sino «¿qué tarea de estas conviene mejorar primero?». En este caso, pasar pedidos a la planilla es la más costosa en tiempo y en errores, y es candidata natural. Lo desarrollamos como caso en [una distribuidora y sus pedidos por WhatsApp](/blog/ejemplo-distribuidora-pedidos-por-whatsapp-con-ia).",
+          "Con esta tabla, la discusión cambia. Ya no es «¿qué hacemos con IA?», sino «¿qué tarea de estas conviene mejorar primero?». En este caso, pasar pedidos a la planilla es la más costosa en tiempo y en errores, y es candidata natural. Lo desarrollamos en [pedidos por WhatsApp en distribuidoras](/blog/ejemplo-distribuidora-pedidos-por-whatsapp-con-ia).",
       },
       {
         tipo: "subtitulo",
