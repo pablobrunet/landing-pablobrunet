@@ -3,17 +3,17 @@ import Page from "../../layouts/Page.astro";
 import PageHero from "../../components/PageHero.astro";
 import { site } from "../../data/site";
 
-/* Redactada sobre lo que el sitio hace hoy: NO instala cookies propias ni de
-   analítica. Las únicas que pueden aparecer vienen del calendario embebido y
-   de YouTube, y solo si la persona interactúa.
+/* Redactada sobre lo que el sitio hace hoy: NO instala cookies propias. Las
+   visitas se miden con Vercel Web Analytics, que no usa cookies. Las únicas
+   cookies que pueden aparecer vienen de terceros embebidos.
    ⚠️ Si algún día agregás Google Analytics, Meta Pixel o similar, este texto
-   deja de ser cierto y hay que sumar un banner de consentimiento. */
-const actualizado = "Julio de 2026";
+   hay que actualizarlo y sumar un banner de consentimiento. */
+const actualizado = "Diciembre de 2026";
 ---
 
 <Page
   title={`Política de cookies | ${site.nombre}`}
-  description="Qué cookies usa pablobrunet.com y para qué. No usamos cookies propias, de analítica ni de publicidad."
+  description="Qué cookies usa pablobrunet.com y para qué. No usamos cookies propias ni de publicidad, y medimos las visitas sin cookies."
   cta={false}
 >
   <PageHero
@@ -24,8 +24,8 @@ const actualizado = "Julio de 2026";
   <section class="section">
     <div class="container legal">
       <p class="text-muted note">
-        Última actualización: {actualizado}. Resumen corto: este sitio no te
-        rastrea. No usamos cookies propias ni herramientas de analítica.
+        Última actualización: {actualizado}. Resumen corto: este sitio no
+        usa cookies propias. Contamos las visitas de forma agregada, sin cookies.
       </p>
 
       <h2 class="t-h3">1. Qué son las cookies</h2>
@@ -38,8 +38,15 @@ const actualizado = "Julio de 2026";
       <h2 class="t-h3">2. Cookies que usa este sitio</h2>
       <p>
         <strong>Ninguna propia.</strong> No instalamos cookies de sesión, ni de
-        analítica, ni de publicidad. No usamos Google Analytics, ni píxeles de
-        redes sociales, ni herramientas de seguimiento.
+        analítica, ni de publicidad. No usamos Google Analytics ni píxeles de
+        redes sociales.
+      </p>
+      <p>
+        Para saber qué páginas se visitan usamos <em>Vercel Web Analytics</em>,
+        que no usa cookies. Registra datos como la página vista, el sitio desde
+        el que llegaste, el país, el tipo de dispositivo, el sistema operativo y
+        el navegador, y los muestra de forma agregada. No sirve para seguirte
+        entre distintos sitios.
       </p>
       <p>
         Hay dos casos en los que pueden aparecer cookies de terceros, y en ambos
@@ -83,7 +90,7 @@ const actualizado = "Julio de 2026";
 
       <h2 class="t-h3">5. Cambios en esta política</h2>
       <p>
-        Si en el futuro incorporamos herramientas de analítica o publicidad,
+        Si en el futuro incorporamos otras herramientas de analítica o de publicidad,
         actualizaremos este texto y sumaremos el mecanismo de consentimiento que
         corresponda antes de activarlas.
       </p>

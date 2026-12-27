@@ -123,6 +123,16 @@ const datosEstructurados = noindex
 
     <!-- Navegación instantánea entre páginas (sin recarga completa) -->
     <ViewTransitions />
+
+    <!-- Vercel Web Analytics: visitas sin cookies. Sólo en el sitio
+         publicado (en `astro dev` la ruta no existe). Sigue solo las
+         navegaciones de ViewTransitions. -->
+    {import.meta.env.PROD && (
+      <script is:inline>
+        window.va = window.va || function () { (window.vaq = window.vaq || []).push(arguments); };
+      </script>
+    )}
+    {import.meta.env.PROD && <script is:inline defer src="/_vercel/insights/script.js" />}
   </head>
   <body>
     <slot />
