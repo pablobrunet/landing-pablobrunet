@@ -356,7 +356,7 @@ export const blogDic14: Post[] = [
       {
         tipo: "parrafo",
         texto:
-          "**1.** Elegí un mercado, idealmente uno desde donde ya te hayan consultado. **2.** Armá el glosario. **3.** Traducí las diez fichas principales y hacelas revisar. **4.** Prepará un modelo de respuesta y uno de cotización. **5.** Definí quién contesta y en cuánto tiempo. **6.** A los tres meses, contá consultas recibidas, respondidas y cotizadas, y decidí si ampliar. Para ordenar el catálogo antes, sirve el [ejemplo de las fichas de producto](/blog/ejemplo-tienda-online-fichas-de-producto-con-ia).",
+          "**1.** Elegí un mercado, idealmente uno desde donde ya te hayan consultado. **2.** Armá el glosario. **3.** Traducí las diez fichas principales y hacelas revisar. **4.** Prepará un modelo de respuesta y uno de cotización. **5.** Definí quién contesta y en cuánto tiempo. **6.** A los tres meses, contá consultas recibidas, respondidas y cotizadas, y decidí si ampliar. Para ordenar el catálogo antes, sirve la guía de [fichas de producto en tiendas online](/blog/ejemplo-tienda-online-fichas-de-producto-con-ia).",
       },
       {
         tipo: "subtitulo",

@@ -334,7 +334,7 @@ export const blogDic11: Post[] = [
       {
         tipo: "parrafo",
         texto:
-          "Con esa planilla, cualquiera puede ver a primera hora qué hay que entregar hoy y qué está trabado esperando una respuesta. El [ejemplo de la distribuidora y sus pedidos por WhatsApp](/blog/ejemplo-distribuidora-pedidos-por-whatsapp-con-ia) muestra el recorrido completo en un rubro concreto.",
+          "Con esa planilla, cualquiera puede ver a primera hora qué hay que entregar hoy y qué está trabado esperando una respuesta. En el sector mayorista, el recorrido completo está en [pedidos por WhatsApp en distribuidoras](/blog/ejemplo-distribuidora-pedidos-por-whatsapp-con-ia).",
       },
       {
         tipo: "subtitulo",

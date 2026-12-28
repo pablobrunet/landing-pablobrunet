@@ -536,7 +536,7 @@ export const blogDic6: Post[] = [
       {
         tipo: "parrafo",
         texto:
-          "**Borradores de propuestas y presupuestos.** Partir de tus propuestas anteriores, tu lista de precios y el pedido del cliente para armar un primer borrador. Lo contamos con un caso concreto en [un taller metalúrgico y sus cotizaciones](/blog/ejemplo-taller-metalurgico-cotizaciones-con-ia).",
+          "**Borradores de propuestas y presupuestos.** Partir de tus propuestas anteriores, tu lista de precios y el pedido del cliente para armar un primer borrador. Lo contamos en [cotizaciones en talleres metalúrgicos](/blog/ejemplo-taller-metalurgico-cotizaciones-con-ia), con la tarea y la forma de medirla.",
       },
       {
         tipo: "subtitulo",
@@ -733,7 +733,7 @@ export const blogDic6: Post[] = [
       {
         tipo: "parrafo",
         texto:
-          "**1. Catálogo con datos completos.** Cada producto con nombre claro, medidas, materiales, compatibilidades y para qué sirve. Un asistente no adivina: si la ficha no dice que el cartucho es compatible con tal impresora, no lo va a elegir. Contamos cómo hacerlo con IA sin inventar datos en [una tienda online y sus 120 fichas de producto](/blog/ejemplo-tienda-online-fichas-de-producto-con-ia).",
+          "**1. Catálogo con datos completos.** Cada producto con nombre claro, medidas, materiales, compatibilidades y para qué sirve. Un asistente no adivina: si la ficha no dice que el cartucho es compatible con tal impresora, no lo va a elegir. Contamos cómo hacerlo con IA sin inventar datos en [fichas de producto en tiendas online](/blog/ejemplo-tienda-online-fichas-de-producto-con-ia), paso a paso y con revisión.",
       },
       {
         tipo: "parrafo",
@@ -805,7 +805,7 @@ export const blogDic6: Post[] = [
       {
         tipo: "parrafo",
         texto:
-          "Empezá por los veinte productos que más venden. Exportá la información a una planilla, marcá los datos que faltan y completalos en una tarde. La IA puede ayudar a detectar faltantes y a reescribir descripciones con los datos reales, siempre con revisión. Después, seguí con los veinte siguientes cada semana. Lo explicamos con un caso en [una tienda online y sus fichas de producto](/blog/ejemplo-tienda-online-fichas-de-producto-con-ia).",
+          "Empezá por los veinte productos que más venden. Exportá la información a una planilla, marcá los datos que faltan y completalos en una tarde. La IA puede ayudar a detectar faltantes y a reescribir descripciones con los datos reales, siempre con revisión. Después, seguí con los veinte siguientes cada semana. Lo explicamos en [fichas de producto en tiendas online](/blog/ejemplo-tienda-online-fichas-de-producto-con-ia), con el detalle de qué revisar.",
       },
       {
         tipo: "parrafo",
@@ -953,7 +953,7 @@ export const blogDic6: Post[] = [
       {
         tipo: "parrafo",
         texto:
-          "**1. Las 20 preguntas de siempre, escritas.** Revisá los chats del último mes y anotá las preguntas que más se repiten: precios, envíos, horarios, formas de pago, garantía. Escribí la respuesta correcta de cada una. Esa lista es lo primero que el agente tiene que saber. Lo contamos en [un hotel de doce habitaciones y las mismas veinte preguntas de siempre](/blog/ejemplo-hotel-pequeno-consultas-de-huespedes-con-ia).",
+          "**1. Las 20 preguntas de siempre, escritas.** Revisá los chats del último mes y anotá las preguntas que más se repiten: precios, envíos, horarios, formas de pago, garantía. Escribí la respuesta correcta de cada una. Esa lista es lo primero que el agente tiene que saber. Lo contamos en [consultas de huéspedes en alojamientos chicos](/blog/ejemplo-hotel-pequeno-consultas-de-huespedes-con-ia), con el detalle de cómo prepararlas.",
       },
       {
         tipo: "parrafo",

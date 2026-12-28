@@ -68,7 +68,7 @@ export const blogDic7: Post[] = [
       {
         tipo: "parrafo",
         texto:
-          "**Primer borrador de presupuestos.** Es la tarea donde más tiempo vemos ahorrar. Le das a ChatGPT el pedido del cliente, tu lista de precios y dos o tres presupuestos anteriores como modelo, y le pedís el borrador con el mismo formato. El vendedor revisa precios, plazos y condiciones antes de enviar. Lo contamos con un caso completo en [un taller metalúrgico que pasó de dos días a media hora por cotización](/blog/ejemplo-taller-metalurgico-cotizaciones-con-ia).",
+          "**Primer borrador de presupuestos.** Es la tarea donde más tiempo vemos ahorrar. Le das a ChatGPT el pedido del cliente, tu lista de precios y dos o tres presupuestos anteriores como modelo, y le pedís el borrador con el mismo formato. El vendedor revisa precios, plazos y condiciones antes de enviar. El detalle está en [cotizaciones en talleres metalúrgicos](/blog/ejemplo-taller-metalurgico-cotizaciones-con-ia), con la tarea y la forma de medirla.",
       },
       {
         tipo: "parrafo",
@@ -364,7 +364,7 @@ export const blogDic7: Post[] = [
       {
         tipo: "parrafo",
         texto:
-          "La última línea de esa instrucción es la más importante: **la IA no tiene que completar lo que falta**. Es preferible un campo vacío que alguien completa a un dato inventado que nadie nota. Lo vimos en detalle en [una distribuidora y sus pedidos por WhatsApp](/blog/ejemplo-distribuidora-pedidos-por-whatsapp-con-ia).",
+          "La última línea de esa instrucción es la más importante: **la IA no tiene que completar lo que falta**. Es preferible un campo vacío que alguien completa a un dato inventado que nadie nota. Lo vemos en detalle en [pedidos por WhatsApp en distribuidoras](/blog/ejemplo-distribuidora-pedidos-por-whatsapp-con-ia).",
       },
       {
         tipo: "subtitulo",
@@ -525,7 +525,7 @@ export const blogDic7: Post[] = [
       {
         tipo: "parrafo",
         texto:
-          "Para cada pregunta, escribí con ayuda de la IA una respuesta clara, en el tono de tu empresa, con la información correcta. Después revisala con quien más sabe del tema. Guardala en las respuestas rápidas de WhatsApp Business y en un documento compartido. Con esto ya mejoraste dos cosas: **la velocidad** (nadie escribe desde cero) y **la consistencia** (todos dicen lo mismo). Lo vimos funcionar en [un hotel de doce habitaciones](/blog/ejemplo-hotel-pequeno-consultas-de-huespedes-con-ia).",
+          "Para cada pregunta, escribí con ayuda de la IA una respuesta clara, en el tono de tu empresa, con la información correcta. Después revisala con quien más sabe del tema. Guardala en las respuestas rápidas de WhatsApp Business y en un documento compartido. Con esto ya mejoraste dos cosas: **la velocidad** (nadie escribe desde cero) y **la consistencia** (todos dicen lo mismo). Lo aplicamos al sector en [consultas de huéspedes en alojamientos chicos](/blog/ejemplo-hotel-pequeno-consultas-de-huespedes-con-ia).",
       },
       {
         tipo: "subtitulo",
@@ -712,7 +712,7 @@ export const blogDic7: Post[] = [
       {
         tipo: "parrafo",
         texto:
-          "Es la tarea estrella. El pedido llega por WhatsApp o correo, a veces incompleto. Con la IA, el vendedor pega el pedido, adjunta la lista de precios y dos presupuestos anteriores de modelo, y recibe un borrador con el formato de siempre. Revisa, ajusta y envía. En un [taller metalúrgico que acompañamos](/blog/ejemplo-taller-metalurgico-cotizaciones-con-ia), las cotizaciones pasaron de dos días a media hora.",
+          "Es la tarea estrella. El pedido llega por WhatsApp o correo, a veces incompleto. Con la IA, el vendedor pega el pedido, adjunta la lista de precios y dos presupuestos anteriores de modelo, y recibe un borrador con el formato de siempre. Revisa, ajusta y envía. El proceso completo está en [cotizaciones en talleres metalúrgicos](/blog/ejemplo-taller-metalurgico-cotizaciones-con-ia), con la tarea y la forma de medirla.",
       },
       {
         tipo: "cita",
@@ -770,7 +770,7 @@ export const blogDic7: Post[] = [
       {
         tipo: "parrafo",
         texto:
-          "Para ventas más grandes, que llevan una propuesta escrita, la IA ayuda a salir de la página en blanco: estructura, redacción, preguntas frecuentes del cliente, comparación con alternativas. Lo importante es darle tus propuestas anteriores que funcionaron como modelo. Lo contamos en [un estudio de arquitectura y sus propuestas de honorarios](/blog/ejemplo-estudio-de-arquitectura-propuestas-con-ia).",
+          "Para ventas más grandes, que llevan una propuesta escrita, la IA ayuda a salir de la página en blanco: estructura, redacción, preguntas frecuentes del cliente, comparación con alternativas. Lo importante es darle tus propuestas anteriores que funcionaron como modelo. Lo contamos en [propuestas de honorarios en estudios de arquitectura](/blog/ejemplo-estudio-de-arquitectura-propuestas-con-ia).",
       },
       {
         tipo: "subtitulo",
@@ -1017,7 +1017,7 @@ export const blogDic7: Post[] = [
       {
         tipo: "parrafo",
         texto:
-          "Es el mismo recorrido del [Método INTEGRA](/programa-integra): ordenar los datos, elegir la tarea con menos riesgo, probarla con una persona responsable y decidir con números. Si la administración la lleva un estudio contable externo, también hay mucho para ordenar del lado del intercambio de documentación; lo vimos en [un estudio contable y la documentación que nunca llega completa](/blog/ejemplo-estudio-contable-documentacion-de-clientes-con-ia).",
+          "Es el mismo recorrido del [Método INTEGRA](/programa-integra): ordenar los datos, elegir la tarea con menos riesgo, probarla con una persona responsable y decidir con números. Si la administración la lleva un estudio contable externo, también hay mucho para ordenar del lado del intercambio de documentación; lo vemos en [documentación de clientes en estudios contables](/blog/ejemplo-estudio-contable-documentacion-de-clientes-con-ia).",
       },
       {
         tipo: "subtitulo",

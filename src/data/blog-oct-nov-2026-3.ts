@@ -816,7 +816,7 @@ export const blogOctNov3: Post[] = [
       {
         tipo: "parrafo",
         texto:
-          "Lo contamos con un caso en [un taller metalúrgico y sus cotizaciones](/blog/ejemplo-taller-metalurgico-cotizaciones-con-ia), y paso a paso en [IA para ventas: presupuestos y seguimiento](/blog/ia-para-ventas-pyme-presupuestos-seguimiento-clientes).",
+          "Lo desarrollamos en [cotizaciones en talleres metalúrgicos](/blog/ejemplo-taller-metalurgico-cotizaciones-con-ia), y paso a paso en [IA para ventas: presupuestos y seguimiento](/blog/ia-para-ventas-pyme-presupuestos-seguimiento-clientes).",
       },
       {
         tipo: "subtitulo",
@@ -903,7 +903,7 @@ export const blogOctNov3: Post[] = [
       {
         tipo: "parrafo",
         texto:
-          "En las industrias que acompañamos en el [Programa INTEGRA](/programa-integra), cotizaciones y compras suelen estar entre las primeras tareas que miramos. Más ejemplos en [esta nota con 15 casos reales](/blog/15-ejemplos-reales-de-ia-aplicada-a-pymes). El primer paso es una Consultoría Estratégica Gratuita.",
+          "En las industrias que acompañamos en el [Programa INTEGRA](/programa-integra), cotizaciones y compras suelen estar entre las primeras tareas que miramos. Hay más en la lista de [15 tareas donde aplicar IA, área por área](/blog/15-ejemplos-reales-de-ia-aplicada-a-pymes). El primer paso es una Consultoría Estratégica Gratuita.",
       },
       {
         tipo: "fuentes",

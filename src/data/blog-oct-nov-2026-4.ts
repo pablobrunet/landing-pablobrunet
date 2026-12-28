@@ -126,7 +126,7 @@ export const blogOctNov4: Post[] = [
       {
         tipo: "parrafo",
         texto:
-          "Si tu catálogo también está en una tienda propia, el mismo trabajo sirve para las dos: lo contamos en [una tienda online y sus 120 fichas de producto](/blog/ejemplo-tienda-online-fichas-de-producto-con-ia).",
+          "Si tu catálogo también está en una tienda propia, el mismo trabajo sirve para las dos: lo contamos en [fichas de producto en tiendas online](/blog/ejemplo-tienda-online-fichas-de-producto-con-ia), con el detalle de qué revisar.",
       },
       {
         tipo: "subtitulo",
@@ -572,7 +572,7 @@ export const blogOctNov4: Post[] = [
       {
         tipo: "parrafo",
         texto:
-          "Si los compradores le preguntan a un asistente antes de comprar, el asistente responde con lo que encuentra. Una ficha con medidas, materiales, compatibilidad, tiempos de envío y condiciones de cambio escritas con claridad tiene más chances de aparecer bien en esas respuestas. Lo explicamos con un caso en [una tienda online y sus fichas de producto](/blog/ejemplo-tienda-online-fichas-de-producto-con-ia) y, para los asistentes que ya compran solos, en [qué preparar en tu tienda para ChatGPT Wallet](/blog/chatgpt-wallet-asistentes-que-compran-que-preparar-tu-tienda).",
+          "Si los compradores le preguntan a un asistente antes de comprar, el asistente responde con lo que encuentra. Una ficha con medidas, materiales, compatibilidad, tiempos de envío y condiciones de cambio escritas con claridad tiene más chances de aparecer bien en esas respuestas. Lo explicamos en [fichas de producto en tiendas online](/blog/ejemplo-tienda-online-fichas-de-producto-con-ia), con la forma de revisarlas, y, para los asistentes que ya compran solos, en [qué preparar en tu tienda para ChatGPT Wallet](/blog/chatgpt-wallet-asistentes-que-compran-que-preparar-tu-tienda).",
       },
       {
         tipo: "subtitulo",

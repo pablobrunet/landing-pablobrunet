@@ -10,6 +10,8 @@
    grandes empresas) NO van, aunque le toquen de cerca a una PyME.
    Prueba antes de escribir: "¿esto se lo preguntaría una PyME que quiere
    incorporar IA?". Si la respuesta es no, no se publica.
+   NUNCA ejemplos ni casos armados: se tratan situaciones genéricas de cada
+   sector (reglas completas en CLAUDE.md).
    El artículo dice sólo lo confirmado; lo que queda abierto se vuelve una acción para el lector.
    scripts/chequear-blog.mjs frena la publicación si se rompe alguna regla.
    ---------------------------------------------------------------------
@@ -51,6 +53,16 @@ import { blogDic13 } from "./blog-dic-2026-13";
 import { blogDic14 } from "./blog-dic-2026-14";
 import { blogDic15 } from "./blog-dic-2026-15";
 import { blogDic16 } from "./blog-dic-2026-16";
+import { blogDic17 } from "./blog-dic-2026-17";
+import { blogDic18 } from "./blog-dic-2026-18";
+import { blogDic19 } from "./blog-dic-2026-19";
+import { blogDic20 } from "./blog-dic-2026-20";
+import { blogDic21 } from "./blog-dic-2026-21";
+import { blogDic22 } from "./blog-dic-2026-22";
+import { blogDic23 } from "./blog-dic-2026-23";
+import { blogDic24 } from "./blog-dic-2026-24";
+import { blogDic25 } from "./blog-dic-2026-25";
+import { blogDic26 } from "./blog-dic-2026-26";
 
 export interface Barra {
   label: string;
@@ -209,7 +221,7 @@ const blogSinOrdenar: Post[] = [
   ...blogDic13,
   ...blogDic14,
   ...blogDic15,
-  ...blogDic16,
+  ...blogDic16, ...blogDic17, ...blogDic18, ...blogDic19, ...blogDic20, ...blogDic21, ...blogDic22, ...blogDic23, ...blogDic24, ...blogDic25, ...blogDic26,
 
   /* =================================================================
      N01 — NOVEDADES DE IA PARA PYMES: AGOSTO Y SEPTIEMBRE DE 2026
@@ -4294,297 +4306,330 @@ const blogSinOrdenar: Post[] = [
   },
 
   /* =================================================================
-     00d — QUINCE EJEMPLOS REALES DE IA EN PYMES
+     00d — QUINCE TAREAS PARA APLICAR IA
      ================================================================= */
   {
     slug: "15-ejemplos-reales-de-ia-aplicada-a-pymes",
-    titulo: "15 ejemplos reales de inteligencia artificial aplicada a PyMEs",
-    tituloSeo: "15 ejemplos reales de IA aplicada a PyMEs",
-    categoria: "Casos",
+    titulo: "15 tareas donde las PyMEs pueden aplicar inteligencia artificial, área por área",
+    tituloSeo: "15 tareas para aplicar IA en una PyME",
+    categoria: "Método",
     fecha: "2026-09-14",
     fechaLabel: "14 de septiembre de 2026",
     lectura: "8 min de lectura",
-    resumen:
-      "Nada de casos de Silicon Valley. Quince ejemplos concretos, agrupados por área, de cómo empresas de veinte a quinientas personas ya usan IA en el día a día — con el problema que resolvían y el resultado que buscaban.",
-    paraQuien: "dueños, gerentes y responsables de área de PyMEs argentinas de 5 a 50 personas. Sirve si querés ver qué hacen otras empresas con IA antes de elegir por dónde empezar en la tuya.",
+    resumen: "Quince tareas repetidas de las PyMEs, agrupadas por área: atención al cliente, administración, ventas, operaciones, recursos humanos y compras. Qué problema tiene cada una, cómo se trabaja con IA, qué revisa una persona y qué número mirar.",
+    paraQuien: "dueños, gerentes y responsables de área de PyMEs argentinas de 5 a 50 personas que quieren elegir por dónde empezar con IA.",
     claves: [
-      "**Quince ejemplos concretos,** agrupados por área: atención al cliente, administración, ventas, operaciones, recursos humanos y compras.",
-      "**Lo que tienen en común:** son repetitivos y de mucho volumen, hoy los hace una persona a mano y se miden con un número simple.",
-      "**Ninguno reemplaza a una persona:** cambian tareas, no puestos.",
-      "**Cómo elegir cuál probar primero** en tu empresa, con el mapa de tareas.",
+      "**Quince tareas concretas,** agrupadas por área: atención al cliente, administración, ventas, operaciones, recursos humanos y compras.",
+      "**Lo que tienen en común:** se repiten, hoy se hacen a mano y se pueden medir con un número simple.",
+      "**La IA prepara y una persona decide,** sobre todo cuando hay plata, clientes o datos personales en juego.",
+      "**Cómo elegir la primera:** cruzar el problema que más pesa con los datos que ya están disponibles."
     ],
     img: "/images/blog/12-quince-ejemplos-reales-de-ia-en-pymes.png",
     imgLabel: "/images/blog/12-quince-ejemplos-reales-de-ia-en-pymes.png",
     cuerpo: [
       {
         tipo: "parrafo",
-        texto:
-          "Cuando pido ejemplos concretos de IA aplicada, la mayoría de la gente piensa en casos que no tienen nada que ver con su empresa: un modelo que diagnostica enfermedades, un auto que se maneja solo. Son notables, pero no sirven de referencia para una empresa de cincuenta personas que factura, atiende clientes y compra insumos todos los días.",
+        texto: "En muchas PyMEs la conversación sobre inteligencia artificial empieza por la herramienta: cuál conviene, cuánto cuesta, quién la va a usar. Es más útil empezar por las tareas. Casi todas las áreas de una empresa tienen trabajo repetido, hecho a mano, que consume horas y que una IA puede preparar para que una persona lo revise. Ahí están las primeras oportunidades, y no hace falta ningún proyecto grande para probarlas."
       },
       {
         tipo: "parrafo",
-        texto:
-          "Los quince que siguen son distintos: son composiciones armadas a partir de casos reales anonimizados, del tipo de trabajo que acompaño habitualmente. Ninguno es glamoroso. Todos son tareas repetitivas, de alto volumen, que hoy hace una persona a mano — y esa es exactamente la razón por la que funcionan.",
+        texto: "Las quince tareas que siguen están ordenadas por área. Para cada una se indica cómo se trabaja y qué número conviene mirar. No todas pesan lo mismo en todos los rubros: en un comercio mandan las consultas, en una industria los presupuestos y las compras, en un estudio profesional la documentación. La lista sirve para reconocer cuáles existen en la empresa y compararlas entre sí."
       },
       {
         tipo: "subtitulo",
-        texto: "Atención al cliente",
+        texto: "Atención al cliente"
+      },
+      {
+        tipo: "parrafo",
+        texto: "En las PyMEs que atienden por WhatsApp, correo y redes, las consultas llegan a cualquier hora y buena parte se repite: precios, plazos, horarios, envíos, garantías. Responder cada una desde cero demora y produce respuestas distintas según quién contesta. La base de estas tres tareas es la misma: una hoja con la información correcta, revisada y actualizada, de la que la IA pueda partir."
       },
       {
         tipo: "tabla",
-        columnas: ["Qué hace", "Cómo se ve en el día a día", "Qué resultado busca"],
+        columnas: [
+          "Tarea",
+          "Cómo se trabaja",
+          "Qué número mirar"
+        ],
         filas: [
           [
             "Borrador de respuestas a consultas frecuentes",
-            "La IA redacta una primera versión de la respuesta; una persona la revisa y la envía",
-            "Bajar el tiempo medio de respuesta sin perder precisión",
+            "La IA redacta a partir de la hoja de información; una persona revisa y envía",
+            "Tiempo hasta la primera respuesta"
           ],
           [
-            "Clasificación de tickets por urgencia y área",
-            "Cada consulta que entra se etiqueta sola y llega directo a quien corresponde",
-            "Que nada quede esperando en una bandeja general sin dueño",
+            "Clasificación de consultas por tema y urgencia",
+            "Cada mensaje se etiqueta y se deriva a quien corresponde",
+            "Consultas sin responder al cierre del día"
           ],
           [
-            "Resumen de conversaciones largas para el pase de turno",
-            "Un chat de quince mensajes con un cliente queda resumido en tres líneas para quien sigue el caso",
-            "Que el siguiente turno no tenga que releer todo desde cero",
-          ],
-        ],
+            "Resumen de conversaciones largas",
+            "Antes de un pase o un reclamo, el historial queda en pocas líneas",
+            "Veces que hay que volver a preguntarle algo al cliente"
+          ]
+        ]
       },
       {
         tipo: "subtitulo",
-        texto: "Administración y finanzas",
+        texto: "Administración y finanzas"
+      },
+      {
+        tipo: "parrafo",
+        texto: "La administración de una PyME suele concentrar la carga manual: comprobantes que llegan por varios canales, datos que se vuelven a tipear y un cierre de mes que se hace contra reloj. La IA puede leer, ordenar y comparar, pero cada número que termina en un pago o en una declaración lo verifica una persona contra el documento original."
       },
       {
         tipo: "tabla",
-        columnas: ["Qué hace", "Cómo se ve en el día a día", "Qué resultado busca"],
+        columnas: [
+          "Tarea",
+          "Cómo se trabaja",
+          "Qué número mirar"
+        ],
         filas: [
           [
             "Lectura y carga de facturas de proveedores",
-            "El PDF que llega por mail se procesa solo y carga los datos en el sistema contable",
-            "Bajar las horas-persona dedicadas a tipeo manual, dejando las excepciones para revisión",
+            "Se extraen los datos del archivo y una persona controla antes de registrar",
+            "Minutos por comprobante y errores de carga"
           ],
           [
-            "Conciliación de pagos contra el resumen bancario",
-            "Se cruzan automáticamente los movimientos del banco contra lo registrado en el sistema",
-            "Detectar diferencias el mismo día, no al cierre del mes",
+            "Conciliación de pagos con el resumen bancario",
+            "Se cruzan movimientos y registros; las diferencias quedan marcadas",
+            "Días que tarda en detectarse una diferencia"
           ],
           [
-            "Borrador de reportes mensuales para dirección",
-            "Los números del mes se convierten en un resumen narrativo, no solo una planilla",
-            "Que dirección entienda el número sin depender de que alguien se lo explique en una reunión",
-          ],
-        ],
+            "Borrador del reporte mensual para la dirección",
+            "Los números se acompañan con un resumen escrito de qué cambió",
+            "Días entre el cierre y la entrega del reporte"
+          ]
+        ]
+      },
+      {
+        tipo: "parrafo",
+        texto: "El circuito completo, con cobranzas incluidas, está en la [guía de IA para administración](/blog/ia-para-administracion-pyme-cobranzas-conciliaciones-reportes)."
       },
       {
         tipo: "subtitulo",
-        texto: "Ventas y marketing",
+        texto: "Ventas y marketing"
+      },
+      {
+        tipo: "parrafo",
+        texto: "En las áreas comerciales chicas, el tiempo se reparte entre atender, cotizar y hacer seguimiento, y lo último es lo primero que se cae. Las propuestas se demoran, las consultas nuevas se atienden por orden de llegada y la comunicación en redes aparece cuando sobra un rato. Estas tareas ayudan a sostener la constancia sin delegar precios ni promesas."
       },
       {
         tipo: "tabla",
-        columnas: ["Qué hace", "Cómo se ve en el día a día", "Qué resultado busca"],
+        columnas: [
+          "Tarea",
+          "Cómo se trabaja",
+          "Qué número mirar"
+        ],
         filas: [
           [
-            "Borrador de propuestas comerciales personalizadas",
-            "El vendedor arma la propuesta a partir de una plantilla con los datos del cliente y la IA completa el resto",
-            "Bajar el tiempo entre la reunión y el envío de la propuesta",
+            "Borrador de presupuestos y propuestas",
+            "Con la lista de precios vigente y un modelo propio; el vendedor define precio, plazo y condiciones",
+            "Días entre el pedido y el envío"
           ],
           [
-            "Calificación de leads entrantes",
-            "Cada consulta nueva se ordena según qué tan cerca está del perfil que más convierte",
-            "Que el equipo comercial priorice a quién llamar primero",
+            "Orden de las consultas comerciales entrantes",
+            "Con criterios escritos por la empresa sobre qué consulta se atiende primero",
+            "Consultas respondidas en el día y cuántas avanzan"
           ],
           [
-            "Generación de variantes de contenido para redes",
-            "A partir de una idea, se arman varias versiones para elegir y ajustar antes de publicar",
-            "Sostener una frecuencia de publicación sin sumar horas",
-          ],
-        ],
+            "Variantes de contenido para redes",
+            "A partir de un tema real, la IA propone versiones y una persona elige y ajusta",
+            "Publicaciones sostenidas por mes y consultas que generan"
+          ]
+        ]
       },
       {
         tipo: "subtitulo",
-        texto: "Operaciones y logística",
+        texto: "Operaciones y logística"
+      },
+      {
+        tipo: "parrafo",
+        texto: "En el día a día operativo, muchas decisiones dependen de la memoria de una o dos personas: qué se entrega primero, qué hay que reponer, qué quedó pendiente. Cuando esa información se registra en una planilla o en un sistema, la IA puede ayudar a ordenarla. Sin ese registro, sólo puede suponer, y por eso el primer trabajo suele ser anotar con constancia."
       },
       {
         tipo: "tabla",
-        columnas: ["Qué hace", "Cómo se ve en el día a día", "Qué resultado busca"],
+        columnas: [
+          "Tarea",
+          "Cómo se trabaja",
+          "Qué número mirar"
+        ],
         filas: [
           [
-            "Planificación de rutas de entrega",
-            "Las entregas del día se ordenan solas según cercanía y ventana horaria",
-            "Menos kilómetros recorridos y entregas más puntuales",
+            "Organización de las entregas del día",
+            "Se ordenan por zona y horario; quien conoce el recorrido ajusta",
+            "Entregas en horario y viajes repetidos"
           ],
           [
-            "Previsión simple de demanda para compras",
-            "A partir del historial de ventas, se sugiere cuánto reponer de cada producto",
-            "Reducir el quiebre de stock y el sobrestock al mismo tiempo",
-          ],
-        ],
+            "Estimación de reposición para compras",
+            "A partir del historial de ventas se sugiere cuánto pedir; decide el responsable",
+            "Faltantes y mercadería inmovilizada"
+          ]
+        ]
       },
       {
         tipo: "subtitulo",
-        texto: "Recursos humanos",
+        texto: "Recursos humanos"
+      },
+      {
+        tipo: "parrafo",
+        texto: "En las PyMEs rara vez hay un equipo grande de recursos humanos: las búsquedas y las preguntas del personal recaen en alguien que además hace otras cosas. La IA puede ahorrar lectura y redacción, con un cuidado especial. Son datos personales y decisiones que afectan a personas, así que no se descarta a nadie sin que alguien lo mire."
       },
       {
         tipo: "tabla",
-        columnas: ["Qué hace", "Cómo se ve en el día a día", "Qué resultado busca"],
+        columnas: [
+          "Tarea",
+          "Cómo se trabaja",
+          "Qué número mirar"
+        ],
         filas: [
           [
-            "Primer filtro de CVs contra el perfil buscado",
-            "De cien postulaciones, la IA arma una preselección para que RR. HH. revise",
-            "Que el tiempo de RR. HH. se concentre en entrevistar, no en leer CVs uno por uno",
+            "Orden de postulaciones contra el perfil buscado",
+            "La IA resume cada una según requisitos escritos; las decisiones las toma una persona",
+            "Días hasta las primeras entrevistas"
           ],
           [
-            "Borrador de respuestas a consultas frecuentes de empleados",
-            "Preguntas repetidas sobre licencias, vacaciones o beneficios se resuelven con una respuesta clara al toque",
-            "Bajar la carga de consultas repetidas sobre el equipo de RR. HH.",
-          ],
-        ],
+            "Respuestas a preguntas frecuentes del personal",
+            "Sobre licencias, horarios o procedimientos, a partir de documentos vigentes",
+            "Consultas repetidas por mes"
+          ]
+        ]
+      },
+      {
+        tipo: "parrafo",
+        texto: "Qué conviene dejar en manos de personas está desarrollado en [IA en recursos humanos](/blog/ia-en-recursos-humanos-que-delegar-y-que-no)."
       },
       {
         tipo: "subtitulo",
-        texto: "Compras",
+        texto: "Compras"
+      },
+      {
+        tipo: "parrafo",
+        texto: "Comprar bien exige comparar, y comparar lleva tiempo cuando cada proveedor presupuesta en un formato distinto, con otras unidades y otras condiciones de pago. A eso se suman acuerdos y abonos que se renuevan sin que nadie los revise. Las dos tareas de esta área ponen la información a la vista para que decida quien compra."
       },
       {
         tipo: "tabla",
-        columnas: ["Qué hace", "Cómo se ve en el día a día", "Qué resultado busca"],
+        columnas: [
+          "Tarea",
+          "Cómo se trabaja",
+          "Qué número mirar"
+        ],
         filas: [
           [
-            "Comparación automática de cotizaciones de proveedores",
-            "Los mails con presupuestos se convierten en un cuadro comparable de precio y condiciones",
-            "Que armar el comparativo deje de llevar horas cada vez que se pide una cotización",
+            "Comparación de presupuestos de proveedores",
+            "Las ofertas se pasan a un mismo cuadro de precio, unidad, plazo y condiciones",
+            "Tiempo para armar el comparativo"
           ],
           [
-            "Seguimiento de vencimientos de contratos",
-            "El sistema avisa con anticipación cuándo vence cada acuerdo con un proveedor",
-            "Que ningún contrato se renueve solo, sin que nadie lo haya revisado antes",
-          ],
-        ],
+            "Seguimiento de vencimientos de contratos y abonos",
+            "Se registran las fechas y el aviso sale con anticipación",
+            "Renovaciones que nadie revisó"
+          ]
+        ]
       },
       {
         tipo: "subtitulo",
-        texto: "Lo que tienen en común los quince",
+        texto: "Qué tienen en común las quince"
       },
       {
         tipo: "lista",
         items: [
-          "**Todos son repetitivos y de alto volumen.** Ninguno es una tarea que alguien hace una vez al mes: son tareas diarias o semanales, que es justo lo que vuelve rentable automatizarlas.",
-          "**Todos tienen hoy a una persona haciéndolos a mano.** No inventan trabajo nuevo: le sacan la parte mecánica a un trabajo que ya existe.",
-          "**Todos se miden con un número simple.** Tiempo, errores, horas-persona. Ninguno necesita un tablero sofisticado para saber si funcionó.",
-          "**Ninguno reemplaza a una persona.** Reduce el tiempo que esa persona dedica a la parte mecánica de su trabajo, para que quede más tiempo para lo que sí necesita criterio humano.",
-        ],
-      },
-      {
-        tipo: "cita",
-        texto: "Ningún ejemplo de esta lista es una revolución por sí solo. Juntos, son la diferencia entre una empresa que decide con datos y una que decide a las apuradas.",
+          "**Se repiten.** Son tareas diarias o semanales, y por eso una mejora chica se acumula.",
+          "**Hoy tienen a una persona haciéndolas a mano.** No crean trabajo nuevo: le sacan la parte mecánica a uno que ya existe.",
+          "**Se miden con un número simple.** Tiempo, errores, pendientes. No hace falta un tablero sofisticado.",
+          "**Dejan la decisión en una persona.** La IA lee, ordena y redacta; precios, pagos y decisiones sobre gente no se delegan."
+        ]
       },
       {
         tipo: "subtitulo",
-        texto: "Cómo elegir cuál probar primero en tu empresa",
+        texto: "Cómo elegir cuál probar primero"
       },
       {
         tipo: "parrafo",
-        texto:
-          "Ninguno de estos quince es «el correcto» para empezar: el correcto es el que aparece en el cruce entre un dolor real de tu operación y datos que ya tenés disponibles. El [mapa de impacto contra facilidad de probar](/blog/por-donde-empezar-a-implementar-ia-en-una-empresa) es la forma más rápida de encontrarlo sin dar vueltas.",
+        texto: "Ninguna es la correcta para todas las empresas. Conviene empezar por la que combine un problema que hoy molesta de verdad con datos que ya están disponibles y una persona con ganas de probar. El [mapa de impacto contra facilidad de probar](/blog/por-donde-empezar-a-implementar-ia-en-una-empresa) ayuda a compararlas. Las quejas repetidas son una buena pista: «tardamos en presupuestar», «nadie contesta a tiempo», «siempre hay errores de carga»."
       },
       {
         tipo: "parrafo",
-        texto:
-          "Si al leer la lista pensaste «nosotros hacemos tres de estas cosas a mano todavía», esa reacción es exactamente el punto de partida del [Método INTEGRA](/programa-integra): convertir esa lista mental en una prueba concreta, con fecha y con resultado.",
-      },
-      {
-        tipo: "subtitulo",
-        texto: "Cómo adaptar un ejemplo a tu empresa",
-      },
-      {
-        tipo: "parrafo",
-        texto:
-          "Un ejemplo de otra empresa sirve como punto de partida, no como receta. Para adaptarlo, hacé estas cuatro preguntas:",
+        texto: "Antes de decidirse, conviene hacer cuatro preguntas sobre cada tarea candidata:"
       },
       {
         tipo: "lista",
         items: [
-          "**¿Tenemos esa tarea, con ese volumen?** Si en tu empresa pasa dos veces por mes, no vale la pena.",
-          "**¿Dónde están los datos que necesita?** En una planilla, en un sistema o en la cabeza de alguien.",
-          "**¿Quién la hace hoy y quiere probar?** Sin esa persona, la prueba no arranca.",
-          "**¿Cómo vamos a saber si funcionó?** Con qué número y en cuánto tiempo.",
-        ],
+          "**¿Qué volumen tiene?** Si ocurre muy de vez en cuando, el ahorro no compensa el trabajo de prepararla.",
+          "**¿Dónde están los datos?** En un sistema, en una planilla o en la cabeza de alguien.",
+          "**¿Quién la hace hoy?** Sin esa persona involucrada, la prueba no arranca.",
+          "**¿Cómo se va a saber si funcionó?** Con qué número, medido antes y después."
+        ]
       },
       {
         tipo: "subtitulo",
-        texto: "Más ejemplos, contados en detalle",
+        texto: "De la tarea elegida a la prueba"
       },
       {
         tipo: "parrafo",
-        texto:
-          "Publicamos casos completos por rubro, con la tarea, la instrucción y cómo se midió:",
+        texto: "La prueba más segura es la más simple: la IA prepara un borrador y una persona lo revisa antes de que salga. Se mide cómo se hace hoy, se prueba durante dos o tres semanas y se anota cada error con su motivo. Con esos datos se decide si adoptarla, corregirla o descartarla. Las automatizaciones y los bots tienen sentido después, cuando la tarea ya demostró que funciona con revisión."
+      },
+      {
+        tipo: "parrafo",
+        texto: "También hay que dejar escrito qué datos se pueden cargar y en qué cuentas. Un plan de trabajo de la empresa y una política breve evitan que información de clientes o empleados termine en cuentas personales. Hay un modelo en [la política de uso de IA en una página](/blog/politica-de-uso-de-ia-en-una-pagina). Es el recorrido del [Método INTEGRA](/programa-integra): una tarea, con un responsable, probada y decidida con números antes de sumar la siguiente."
+      },
+      {
+        tipo: "subtitulo",
+        texto: "El proceso completo, por sector"
+      },
+      {
+        tipo: "parrafo",
+        texto: "Estos artículos desarrollan por sector la tarea, la instrucción y cómo medir el resultado:"
       },
       {
         tipo: "lista",
         items: [
-          "[Un taller metalúrgico y sus cotizaciones](/blog/ejemplo-taller-metalurgico-cotizaciones-con-ia).",
-          "[Una distribuidora y sus pedidos por WhatsApp](/blog/ejemplo-distribuidora-pedidos-por-whatsapp-con-ia).",
-          "[Un estudio contable y la documentación de clientes](/blog/ejemplo-estudio-contable-documentacion-de-clientes-con-ia).",
-          "[Una tienda online y sus fichas de producto](/blog/ejemplo-tienda-online-fichas-de-producto-con-ia).",
-          "[Un hotel pequeño y las consultas de huéspedes](/blog/ejemplo-hotel-pequeno-consultas-de-huespedes-con-ia).",
-          "[Un estudio de arquitectura y sus propuestas](/blog/ejemplo-estudio-de-arquitectura-propuestas-con-ia).",
-          "[Una agropecuaria y el asesoramiento de insumos](/blog/ejemplo-agropecuaria-asesoramiento-de-insumos-con-ia).",
-        ],
+          "[Cotizaciones en talleres metalúrgicos](/blog/ejemplo-taller-metalurgico-cotizaciones-con-ia).",
+          "[Pedidos por WhatsApp en distribuidoras](/blog/ejemplo-distribuidora-pedidos-por-whatsapp-con-ia).",
+          "[Documentación de clientes en estudios contables](/blog/ejemplo-estudio-contable-documentacion-de-clientes-con-ia).",
+          "[Fichas de producto en tiendas online](/blog/ejemplo-tienda-online-fichas-de-producto-con-ia).",
+          "[Consultas de huéspedes en alojamientos chicos](/blog/ejemplo-hotel-pequeno-consultas-de-huespedes-con-ia).",
+          "[Propuestas en estudios de arquitectura](/blog/ejemplo-estudio-de-arquitectura-propuestas-con-ia).",
+          "[Consultas técnicas en comercios del agro](/blog/ejemplo-agropecuaria-asesoramiento-de-insumos-con-ia)."
+        ]
       },
       {
         tipo: "parrafo",
-        texto:
-          "Y si querés las instrucciones listas para copiar, tenemos [25 instrucciones para ChatGPT listas para usar en una PyME](/blog/25-instrucciones-para-chatgpt-listas-para-usar-en-una-pyme).",
-      },
-      {
-        tipo: "parrafo",
-        texto:
-          "Un consejo para leer estos ejemplos: no busques el más sofisticado, sino el que se parezca más a una queja que escuchás seguido en tu empresa. «Tardamos mucho en los presupuestos», «nadie contesta a tiempo», «siempre se equivocan en la carga». Detrás de cada queja repetida suele haber una tarea que la IA puede ayudar a resolver.",
-      },
-      {
-        tipo: "parrafo",
-        texto:
-          "Y cuando elijas uno, empezá por la versión más simple: la IA prepara un borrador y una persona lo revisa. Las versiones automáticas, con bots o integraciones, tienen sentido después, cuando la tarea ya demostró que funciona con revisión. Saltar ese paso es uno de los errores más caros que vemos en las PyMEs.",
+        texto: "Y para redactar los pedidos, están las [25 instrucciones para ChatGPT listas para usar en una PyME](/blog/25-instrucciones-para-chatgpt-listas-para-usar-en-una-pyme)."
       },
       {
         tipo: "subtitulo",
-        texto: "Preguntas frecuentes",
+        texto: "Preguntas frecuentes"
       },
       {
         tipo: "parrafo",
-        texto:
-          "**¿Qué ejemplos de IA aplicada a PyMEs funcionan mejor?** Los que atacan tareas repetitivas y de mucho volumen que hoy hace una persona a mano: responder consultas frecuentes, armar presupuestos, extraer datos de facturas, preparar recordatorios de cobranza, resumir reuniones o redactar fichas de producto. Funcionan porque se miden con un número simple y el resultado se puede revisar fácil.",
+        texto: "**¿Qué tareas de una PyME conviene resolver primero con IA?** Las que se repiten mucho, hoy se hacen a mano y se pueden revisar fácil: responder consultas frecuentes, preparar presupuestos, cargar facturas, redactar recordatorios de cobro o resumir reuniones. Entre esas, la mejor candidata es la que más pesa en la operación, ya tiene los datos ordenados y cuenta con una persona dispuesta a probarla."
       },
       {
         tipo: "parrafo",
-        texto:
-          "**¿La IA reemplaza personas en estos ejemplos?** No. En los quince ejemplos, la IA prepara y una persona revisa, decide y envía. Lo que cambia es el tiempo que la persona dedica a la parte repetitiva de la tarea, que se libera para atender mejor, vender más o controlar mejor. Por eso conviene decidir antes qué se va a hacer con ese tiempo.",
+        texto: "**¿La inteligencia artificial reemplaza personas en estas tareas?** El planteo de este artículo es otro: la IA prepara y una persona revisa, decide y envía. Lo que cambia es el tiempo dedicado a la parte mecánica. Conviene acordar de antemano en qué se va a usar ese tiempo, como atender mejor, hacer seguimiento comercial o controlar con más cuidado, para que el tiempo liberado no se diluya."
       },
       {
         tipo: "parrafo",
-        texto:
-          "**¿Cuál de los ejemplos conviene probar primero?** El que en tu empresa combine más horas por mes con datos disponibles y una persona dispuesta a probar. Para saberlo, hacé un mapa de tareas: lista de tareas repetidas, cuánto tardan y cuántas veces por semana pasan. Después ubicalas en un cuadro de impacto contra facilidad y elegí una sola.",
+        texto: "**¿Se necesitan herramientas especiales para empezar?** Para probar la mayoría de estas tareas alcanza con una herramienta general de IA, como ChatGPT, Claude o Gemini, en un plan de trabajo, además de una planilla ordenada y una instrucción bien escrita. Las herramientas específicas y las automatizaciones se evalúan después, cuando ya se sabe que la tarea funciona y cuánto volumen tiene."
       },
       {
         tipo: "parrafo",
-        texto:
-          "**¿Necesito herramientas especiales para estos ejemplos?** Para la mayoría, no: alcanza con una herramienta general de IA, como ChatGPT, Claude o Gemini, en un plan de trabajo, más una planilla ordenada y una instrucción bien escrita. Las herramientas específicas o las automatizaciones tienen sentido después, cuando la tarea ya demostró que funciona y se quiere ahorrar más tiempo.",
+        texto: "**¿Cuánto tiempo se puede ahorrar?** Depende de cómo se hace hoy la tarea, del volumen y de cuánto haya que revisar, así que no hay una cifra que valga para todas las empresas. La forma confiable de saberlo es medir cuánto tarda antes y cuánto con IA, revisión y correcciones incluidas, durante dos o tres semanas, y recién entonces decidir si conviene adoptarla o probar otra."
       },
       {
         tipo: "parrafo",
-        texto:
-          "**¿Cuánto tiempo se ahorra con estos ejemplos?** Depende de cómo se hace la tarea hoy, del volumen y de cuánto hay que revisar. Lo único confiable es medir en tu empresa: cuánto tarda la tarea antes y cuánto con IA, revisión incluida, durante dos o tres semanas. Así se sabe si el ahorro justifica adoptarla o conviene probar otra.",
+        texto: "**¿Qué cuidados hay que tener con los datos?** Cargar sólo lo necesario para la tarea, usar cuentas de la empresa en planes de trabajo y dejar por escrito qué información no se sube nunca, como claves, datos bancarios o datos sensibles de clientes y empleados. En Argentina rige la Ley de Protección de Datos Personales, y ante dudas sobre un caso puntual conviene consultar con un profesional del derecho."
       },
       {
         tipo: "fuentes",
         items: [
           {
             label: "McKinsey — The State of AI, 2025",
-            url: "https://www.mckinsey.com/capabilities/quantumblack/our-insights/the-state-of-ai",
-          },
-        ],
-      },
-    ],
+            url: "https://www.mckinsey.com/capabilities/quantumblack/our-insights/the-state-of-ai"
+          }
+        ]
+      }
+    ]
   },
 
   /* =================================================================
