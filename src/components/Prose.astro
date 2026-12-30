@@ -7,7 +7,7 @@ interface Props {
   blocks: Bloque[];
   /* Sólo para el blog: con esto el botón de WhatsApp abre el chat
      diciendo de qué artículo viene la consulta. */
-  articulo?: { titulo: string; url: string };
+  articulo?: { titulo: string; url: string; puente?: string };
 }
 const { blocks, articulo } = Astro.props;
 
@@ -148,13 +148,15 @@ const escala = (valor: number, max: number) => `${Math.max((valor / max) * 100, 
       if (b.tipo === "cta" && b.variante === "medio")
         return (
           <aside class="cta-art cta-art--medio" data-cta-articulo="medio">
-            <p class="cta-art__titulo">¿Querés probarlo con tu equipo?</p>
+            <p class="cta-art__titulo">{articulo?.puente}</p>
             <p class="cta-art__texto">
-              Tenemos plantillas y guías de pedidos listas para arrancar. Dejás tu correo y te las mandamos.
+              Con el Programa INTEGRA, en 60 días trabajamos con vos y tu equipo sobre tus
+              procesos, para que sepan dónde y cómo aplicar IA y las mejoras funcionen en el
+              día a día.
             </p>
             <div class="cta-art__acciones">
-              <a class="btn btn--primary" href="/recursos#materiales" target="_blank" rel="noopener">
-                Quiero las plantillas
+              <a class="btn btn--primary" href="/programa-integra" target="_blank" rel="noopener">
+                Conocé el Programa INTEGRA
                 <Icon name="arrow" size={18} />
               </a>
             </div>

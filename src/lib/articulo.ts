@@ -9,8 +9,8 @@
       un bloque de preguntas y respuestas. Se ve igual para el lector, y
       además sale con el marcado FAQPage que leen Google y los asistentes
       de IA.
-   2. Un recuadro a mitad del artículo que ofrece las guías y plantillas
-      (el final lo arma la página: ver components/FinalArticulo.astro).
+   2. Un recuadro a mitad del artículo que lleva al Programa INTEGRA, con
+      una frase propia de cada uno (data/blogPuentes.ts; el final lo arma la página: ver components/FinalArticulo.astro).
    3. Artículos relacionados por tema, no por orden de la lista.
    ===================================================================== */
 import type { Bloque, Post } from "../data/blog";
