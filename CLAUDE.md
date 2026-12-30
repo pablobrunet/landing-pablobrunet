@@ -17,6 +17,9 @@
    investigación.
 6. **Flujo de trabajo:** primero se proponen los temas, Pablo los valida y
    recién después se desarrollan.
+   **Única excepción, la rutina diaria** (skill `articulo-diario`, decidida por
+   Pablo el 30/12/2026): elige el tema sin aprobación previa y Pablo lo revisa
+   en el pull request, que sólo él mergea.
 7. **Formato:** 1.500 palabras o más, «para quién», claves, 5 preguntas
    frecuentes o más (50 palabras o más por respuesta), una fecha por artículo.
 8. **Portadas:** fotos relevantes de bancos públicos (Pexels o Unsplash), no

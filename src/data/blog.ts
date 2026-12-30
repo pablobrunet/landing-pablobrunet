@@ -196,7 +196,14 @@ export const textoPlano = (post: Post): string =>
     .replace(/https?:\/\/\S+/g, " ")
     .replace(/[*_[\]()]/g, " ");
 
+/* Artículos de la rutina diaria: un archivo blog-dia-AAAA-MM-DD.ts cada uno.
+   Se cargan solos, así dos pull requests abiertos nunca editan la misma línea. */
+const diarios = Object.values(
+  import.meta.glob<Post[]>("./blog-dia-*.ts", { eager: true, import: "default" }),
+).flat();
+
 const blogSinOrdenar: Post[] = [
+  ...diarios,
   /* Tanda octubre-noviembre 2026: los 20 artículos viven en
      blog-oct-nov-2026-1.ts a -4.ts. */
   ...blogOctNov1,

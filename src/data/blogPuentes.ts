@@ -6,7 +6,13 @@
    publicar un artículo nuevo hay que sumar su frase: si falta,
    scripts/chequear-blog.mjs frena la publicación.
    ===================================================================== */
-export const puentes: Record<string, string> = {
+/* Los artículos de la rutina diaria (blog-dia-*.ts) traen su frase en el
+   mismo archivo, como `export const puente`; acá no se escriben. */
+const diarios = Object.values(
+  import.meta.glob<{ puente: string; default: { slug: string }[] }>("./blog-dia-*.ts", { eager: true }),
+);
+
+const fijos: Record<string, string> = {
   "ia-en-pymes-de-la-construccion-partes-de-obra-y-compras":
     "Ordenar los avisos de obra es un primer paso; lo que cambia los resultados es que obra, compras y dirección trabajen sobre el mismo proceso.",
   "ia-en-pymes-de-servicio-tecnico-ordenes-de-trabajo":
@@ -259,4 +265,9 @@ export const puentes: Record<string, string> = {
     "La ficha única muestra algo general: antes de sumar IA hay que ordenar cómo circula la información.",
   "ejemplo-clinica-consultorio-turnos-y-consultas-con-ia":
     "Con reglas claras sobre lo que la IA no toca, el equipo puede ganar tiempo sin asumir riesgos de más.",
+};
+
+export const puentes: Record<string, string> = {
+  ...fijos,
+  ...Object.fromEntries(diarios.map((d) => [d.default[0].slug, d.puente])),
 };
