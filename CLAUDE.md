@@ -24,3 +24,10 @@
 
 `scripts/chequear-blog.mjs` corre antes de cada compilación y controla parte de
 estas reglas.
+
+## Trabajo con git
+
+- **Siempre sobre `main` actualizado.** Antes de empezar cualquier tarea y antes
+  de integrar cambios: `git fetch origin main` e incorporar lo que falte.
+- Después de mergear un pull request, la rama de trabajo se reinicia desde
+  `origin/main` antes de seguir.
