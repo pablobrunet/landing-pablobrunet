@@ -24,9 +24,8 @@
    frecuentes o más (50 palabras o más por respuesta), una fecha por artículo.
 8. **Portadas:** fotos relevantes de bancos públicos (Pexels o Unsplash), no
    ilustraciones.
-9. **Recuadro INTEGRA:** cada artículo lleva a mitad un recuadro hacia
-   `/programa-integra`, con una frase propia en `src/data/blogPuentes.ts`. Sin
-   la frase no se publica.
+9. **Recuadro INTEGRA:** la página pone a mitad de cada artículo un recuadro
+   chico hacia `/programa-integra`, igual en todos. No se escribe nada para él.
 
 `scripts/chequear-blog.mjs` corre antes de cada compilación y controla parte de
 estas reglas.

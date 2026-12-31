@@ -5,6 +5,7 @@
    ===================================================================== */
 
 :root {
+  --hueso: #f7f5f0; /* fondo de papel de INTEGRA */
   color-scheme: only light; /* sin oscurecido automático del navegador */
 
   /* ---- Paleta (brand board) ---- */

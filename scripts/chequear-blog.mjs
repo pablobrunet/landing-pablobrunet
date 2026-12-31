@@ -132,29 +132,17 @@ for (const archivo of archivos) {
     }
   }
 }
-/* Cada artículo necesita su frase para el recuadro de INTEGRA del medio. */
-const puentes = readFileSync(join(carpeta, "blogPuentes.ts"), "utf8");
-/* Los de la rutina diaria la llevan en su propio archivo. */
-const conFrasePropia = new Set();
+/* El recuadro de INTEGRA del medio lo pone la página sola, pero sólo si hay
+   subtítulos suficientes. */
 for (const archivo of archivos.filter((f) => f.startsWith("blog-dia-"))) {
-  const texto = readFileSync(join(carpeta, archivo), "utf8").replace(/\r\n/g, "\n");
-  const slugs = [...texto.matchAll(/\n\s{4}slug: "([^"]+)"/g)].map((m) => m[1]);
-  const subtitulos = [...texto.matchAll(/tipo: "subtitulo"/g)].length;
-  if (/\nexport const puente =\s*"[^"]{40,}"/.test(texto) && slugs.length === 1) conFrasePropia.add(slugs[0]);
-  if (subtitulos < 4) {
+  const texto = readFileSync(join(carpeta, archivo), "utf8");
+  if ([...texto.matchAll(/tipo: "subtitulo"/g)].length < 4) {
     cortos++;
     console.error(`✗ ${archivo}  menos de 4 subtítulos: el recuadro de INTEGRA no aparecería`);
   }
 }
-for (const slug of fechas.values()) {
-  if (!conFrasePropia.has(slug) && !puentes.includes(`"${slug}":`)) {
-    cortos++;
-    console.error(`✗ falta la frase del recuadro de INTEGRA: ${slug}`);
-  }
-}
-
 if (cortos) {
-  console.error(`\n${cortos} problema(s) de largo, ficha, contenido o frase de INTEGRA. Corregí antes de publicar.`);
+  console.error(`\n${cortos} problema(s) de largo, ficha o contenido. Corregí antes de publicar.`);
   process.exit(1);
 }
 console.log(`✓ Blog: ${archivos.length} archivos revisados, sin frases de proceso; ${fechas.size} artículos completos, uno por día.`);
