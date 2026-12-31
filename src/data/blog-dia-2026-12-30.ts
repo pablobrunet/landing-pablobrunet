@@ -2,10 +2,6 @@
    rubro: transporte y logística · área: operación y administración · formato: guía por rubro */
 import type { Post } from "./blog";
 
-/* Frase del recuadro de INTEGRA a mitad del artículo. */
-export const puente =
-  "Que pedido, entrega y cobro sean un solo proceso.";
-
 const articulos: Post[] = [
   {
     slug: "ia-en-pymes-de-transporte-y-logistica-remitos-y-entregas",

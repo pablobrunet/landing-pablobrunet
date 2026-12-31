@@ -7,19 +7,9 @@ interface Props {
   blocks: Bloque[];
   /* Sólo para el blog: con esto el botón de WhatsApp abre el chat
      diciendo de qué artículo viene la consulta. */
-  articulo?: { titulo: string; url: string; puente?: string };
+  articulo?: { titulo: string; url: string };
 }
 const { blocks, articulo } = Astro.props;
-
-/* La frase del recuadro INTEGRA va siempre en dos líneas: se corta en el
-   espacio que deja las dos mitades más parejas. */
-const dosLineas = (frase = "") => {
-  const cortes = [...frase.matchAll(/ /g)].map((m) => m.index!);
-  if (!cortes.length) return [frase];
-  const largo = (i: number) => Math.max(i, frase.length - i - 1);
-  const corte = cortes.reduce((a, b) => (largo(b) < largo(a) ? b : a));
-  return [frase.slice(0, corte), frase.slice(corte + 1)];
-};
 
 const mensajeWa = articulo
   ? `Hola Pablo, leí «${articulo.titulo}» (${articulo.url}) y quiero consultarte por una Consultoría Estratégica Gratuita.`
@@ -158,8 +148,10 @@ const escala = (valor: number, max: number) => `${Math.max((valor / max) * 100, 
       if (b.tipo === "cta" && b.variante === "medio")
         return (
           <aside class="cta-art cta-art--medio" data-cta-articulo="medio">
-            <p class="cta-art__titulo">
-              {dosLineas(articulo?.puente).map((linea) => <span>{linea} </span>)}
+            <p class="cta-art__texto">
+              Con el Programa INTEGRA, en 60 días trabajamos con vos y tu equipo sobre tus
+              procesos, para que sepan dónde y cómo aplicar IA y las mejoras funcionen en el
+              día a día.
             </p>
             <a class="cta-art__integra" href="/programa-integra" target="_blank" rel="noopener">
               Conocé el Programa INTEGRA
@@ -313,10 +305,10 @@ const escala = (valor: number, max: number) => `${Math.max((valor / max) * 100, 
   }
 
   /* ---- Recuadro del Programa INTEGRA (mitad del artículo) ----
-     Chico y discreto, para no cortar la lectura: fondo hueso, una frase en
-     peso normal y dos líneas, y debajo el botón azul marino de
-     /programa-integra (.ip-cta en styles/integra-papel.css; si cambia allá,
-     cambiar acá). */
+     Chico y discreto, para no cortar la lectura: fondo hueso, el párrafo del
+     programa a todo el ancho y en peso normal, y debajo el botón azul marino
+     de /programa-integra (.ip-cta en styles/integra-papel.css; si cambia
+     allá, cambiar acá). */
   .cta-art--medio {
     display: flex;
     flex-direction: column;
@@ -328,15 +320,12 @@ const escala = (valor: number, max: number) => `${Math.max((valor / max) * 100, 
     border: 0;
     border-radius: 6px;
   }
-  .cta-art--medio .cta-art__titulo {
+  .cta-art--medio .cta-art__texto {
     margin: 0;
-    font-family: var(--font-base);
-    font-size: 0.95rem;
-    font-weight: 400;
-    line-height: 1.5;
-  }
-  .cta-art__titulo span {
-    display: block;
+    max-width: none;
+    text-wrap: wrap;
+    line-height: 1.55;
+    color: var(--azul-petroleo);
   }
   .cta-art a.cta-art__integra {
     display: inline-flex;

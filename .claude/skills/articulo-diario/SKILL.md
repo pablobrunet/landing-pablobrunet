@@ -65,7 +65,7 @@ impuestos, facturación, tarifas ni noticias que no sean de IA.
 ## 3. Texto
 
 Tomar como molde `src/data/blog-dia-2026-12-30.ts`: comentario de encabezado
-con `rubro: … · área: … · formato: …`, `export const puente`, la lista
+con `rubro: … · área: … · formato: …`, la lista
 `articulos` con **un** artículo y `export default articulos`.
 
 - **Largo:** 1.500 a 2.000 palabras, sin relleno.
@@ -101,20 +101,15 @@ curl -sfo public/images/blog/<slug>.jpg \
 la URL de la foto en el pull request.
 Si no se puede bajar una foto, decirlo y no publicar con el marco vacío.
 
-## 5. Recuadro INTEGRA (obligatorio)
+## 5. Recuadro INTEGRA
 
-Todo artículo lleva a mitad un recuadro chico a `/programa-integra`: **una frase
-y el botón, nada más**. Lo inserta `src/lib/articulo.ts`: no se escribe en el
-cuerpo, y sale solo con su estilo (no se le agregan estilos ni párrafos). La
-frase va en el mismo archivo, como `export const puente` (entre comillas dobles):
-
-- **máximo 60 caracteres**; se muestra en dos líneas parejas (el corte es automático), en peso normal; el chequeo frena si se pasa;
-- ligada a lo leído **hasta la mitad** de este artículo;
-- en plural cuando habla de INTEGRA, sin repetir otra de `src/data/blogPuentes.ts`.
+Todo artículo lleva a mitad un recuadro a `/programa-integra`, igual en todos:
+lo pone `src/lib/articulo.ts` (requiere 3 subtítulos o más). **No se escribe
+nada para él**: ni en el cuerpo, ni frase por artículo, ni estilos.
 
 ## 6. Listado y sitemap
 
-No se edita ningún archivo compartido: `blog.ts` y `blogPuentes.ts` cargan solos
+No se edita ningún archivo compartido: `blog.ts` carga solo
 los `blog-dia-*.ts`, y de ahí salen `/blog`, relacionados, sitemap, `llms.txt` y
 datos estructurados. El commit sólo agrega **dos archivos nuevos** (artículo y
 portada); así los PR abiertos no chocan entre sí.
@@ -135,5 +130,5 @@ Un commit con el artículo y la portada en `claude/articulo-<fecha>`; push de es
 rama y pull request a `main` titulado `Artículo <dd/mm>: <título>`. Nunca push a
 `main` ni merge. En la descripción: título, resumen, rubro/área/formato y por
 qué ese tema hoy, qué artículos parecidos se compararon, fuentes, URL de la
-foto, frase del recuadro, y esta línea: «Tema elegido sin aprobación previa
+foto, y esta línea: «Tema elegido sin aprobación previa
 (excepción de la regla 6 de CLAUDE.md para la rutina diaria)».
