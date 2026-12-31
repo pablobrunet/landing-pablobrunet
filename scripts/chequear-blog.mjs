@@ -132,8 +132,17 @@ for (const archivo of archivos) {
     }
   }
 }
+/* Cada artículo necesita su frase para el recuadro de INTEGRA del medio. */
+const puentes = readFileSync(join(carpeta, "blogPuentes.ts"), "utf8");
+for (const slug of fechas.values()) {
+  if (!puentes.includes(`"${slug}":`)) {
+    cortos++;
+    console.error(`✗ blogPuentes.ts  falta la frase del recuadro de INTEGRA: ${slug}`);
+  }
+}
+
 if (cortos) {
-  console.error(`\n${cortos} artículo(s) no cumplen las reglas de largo, ficha o contenido. Corregí antes de publicar.`);
+  console.error(`\n${cortos} problema(s) de largo, ficha, contenido o frase de INTEGRA. Corregí antes de publicar.`);
   process.exit(1);
 }
 console.log(`✓ Blog: ${archivos.length} archivos revisados, sin frases de proceso; ${fechas.size} artículos completos, uno por día.`);

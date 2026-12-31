@@ -7,6 +7,7 @@ import Prose from "../../components/Prose.astro";
 import Compartir from "../../components/Compartir.astro";
 import FinalArticulo from "../../components/FinalArticulo.astro";
 import { blog } from "../../data/blog";
+import { puentes } from "../../data/blogPuentes";
 import { site } from "../../data/site";
 import { ID, canonica, migas, preguntas, recortar, absoluta } from "../../lib/seo";
 import { armarCuerpo, relacionados } from "../../lib/articulo";
@@ -129,7 +130,7 @@ const articulo = {
             </ul>
           )}
         </aside>
-        <Prose blocks={cuerpo} articulo={{ titulo: post.titulo, url: urlCompleta }} />
+        <Prose blocks={cuerpo} articulo={{ titulo: post.titulo, url: urlCompleta, puente: puentes[post.slug] }} />
         <div class="pie">
           <p class="pie__fecha">
             Última actualización: <time datetime={post.actualizado ?? post.fecha}>{ultimaActualizacion}</time>
