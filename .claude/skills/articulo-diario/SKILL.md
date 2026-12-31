@@ -104,7 +104,7 @@ Si no se puede bajar una foto, decirlo y no publicar con el marco vacío.
 ## 5. Recuadro INTEGRA (obligatorio)
 
 Todo artículo lleva a mitad un recuadro a `/programa-integra` con su frase. El
-recuadro lo inserta `src/lib/articulo.ts`: **no se escribe en el cuerpo**. La
+recuadro lo inserta `src/lib/articulo.ts`: **no se escribe en el cuerpo**. Sale solo con la estética de INTEGRA (fondo azul y botón de la marca, en `src/components/Prose.astro`): no se le agregan estilos. La
 frase va en el mismo archivo, como `export const puente` (entre comillas dobles):
 
 - una o dos oraciones propias de este artículo, que retomen lo leído **hasta la
