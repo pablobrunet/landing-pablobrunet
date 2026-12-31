@@ -11,6 +11,16 @@ interface Props {
 }
 const { blocks, articulo } = Astro.props;
 
+/* La frase del recuadro INTEGRA va siempre en dos líneas: se corta en el
+   espacio que deja las dos mitades más parejas. */
+const dosLineas = (frase = "") => {
+  const cortes = [...frase.matchAll(/ /g)].map((m) => m.index!);
+  if (!cortes.length) return [frase];
+  const largo = (i: number) => Math.max(i, frase.length - i - 1);
+  const corte = cortes.reduce((a, b) => (largo(b) < largo(a) ? b : a));
+  return [frase.slice(0, corte), frase.slice(corte + 1)];
+};
+
 const mensajeWa = articulo
   ? `Hola Pablo, leí «${articulo.titulo}» (${articulo.url}) y quiero consultarte por una Consultoría Estratégica Gratuita.`
   : site.whatsapp.mensaje;
@@ -148,7 +158,9 @@ const escala = (valor: number, max: number) => `${Math.max((valor / max) * 100, 
       if (b.tipo === "cta" && b.variante === "medio")
         return (
           <aside class="cta-art cta-art--medio" data-cta-articulo="medio">
-            <p class="cta-art__titulo">{articulo?.puente}</p>
+            <p class="cta-art__titulo">
+              {dosLineas(articulo?.puente).map((linea) => <span>{linea} </span>)}
+            </p>
             <a class="cta-art__integra" href="/programa-integra" target="_blank" rel="noopener">
               Conocé el Programa INTEGRA
               <Icon name="arrow" size={16} />
@@ -301,29 +313,30 @@ const escala = (valor: number, max: number) => `${Math.max((valor / max) * 100, 
   }
 
   /* ---- Recuadro del Programa INTEGRA (mitad del artículo) ----
-     Chico y discreto, para no cortar la lectura: fondo hueso, una frase de
-     dos líneas como mucho y el botón azul marino de /programa-integra
-     (.ip-cta en styles/integra-papel.css; si cambia allá, cambiar acá). */
+     Chico y discreto, para no cortar la lectura: fondo hueso, una frase en
+     peso normal y dos líneas, y debajo el botón azul marino de
+     /programa-integra (.ip-cta en styles/integra-papel.css; si cambia allá,
+     cambiar acá). */
   .cta-art--medio {
     display: flex;
-    flex-wrap: wrap;
-    align-items: center;
-    justify-content: space-between;
-    gap: 0.75rem 1.25rem;
+    flex-direction: column;
+    align-items: flex-start;
+    gap: 0.75rem;
     margin-block: 1.75rem;
-    padding: 0.9rem 1.1rem;
+    padding: 1rem 1.1rem;
     background: var(--hueso);
     border: 0;
     border-radius: 6px;
   }
   .cta-art--medio .cta-art__titulo {
-    flex: 1 1 15rem;
     margin: 0;
     font-family: var(--font-base);
     font-size: 0.95rem;
-    font-weight: 600;
-    line-height: 1.4;
-    text-wrap: balance;
+    font-weight: 400;
+    line-height: 1.5;
+  }
+  .cta-art__titulo span {
+    display: block;
   }
   .cta-art a.cta-art__integra {
     display: inline-flex;
@@ -347,12 +360,6 @@ const escala = (valor: number, max: number) => `${Math.max((valor / max) * 100, 
   .cta-art a.cta-art__integra:focus-visible {
     outline: 3px solid #2b49d6;
     outline-offset: 3px;
-  }
-  /* En el celular van apilados: la frase no necesita reservar ancho. */
-  @media (max-width: 600px) {
-    .cta-art--medio .cta-art__titulo {
-      flex-basis: 100%;
-    }
   }
   @media (max-width: 360px) {
     .cta-art a.cta-art__integra {

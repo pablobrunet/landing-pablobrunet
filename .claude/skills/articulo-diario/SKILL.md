@@ -108,7 +108,7 @@ y el botón, nada más**. Lo inserta `src/lib/articulo.ts`: no se escribe en el
 cuerpo, y sale solo con su estilo (no se le agregan estilos ni párrafos). La
 frase va en el mismo archivo, como `export const puente` (entre comillas dobles):
 
-- **máximo 60 caracteres** (dos líneas en el celular); el chequeo frena si se pasa;
+- **máximo 60 caracteres**; se muestra en dos líneas parejas (el corte es automático), en peso normal; el chequeo frena si se pasa;
 - ligada a lo leído **hasta la mitad** de este artículo;
 - en plural cuando habla de INTEGRA, sin repetir otra de `src/data/blogPuentes.ts`.
 
