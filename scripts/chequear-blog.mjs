@@ -140,10 +140,25 @@ for (const archivo of archivos.filter((f) => f.startsWith("blog-dia-"))) {
   const texto = readFileSync(join(carpeta, archivo), "utf8").replace(/\r\n/g, "\n");
   const slugs = [...texto.matchAll(/\n\s{4}slug: "([^"]+)"/g)].map((m) => m[1]);
   const subtitulos = [...texto.matchAll(/tipo: "subtitulo"/g)].length;
-  if (/\nexport const puente =\s*"[^"]{40,}"/.test(texto) && slugs.length === 1) conFrasePropia.add(slugs[0]);
+  if (/\nexport const puente =\s*"[^"]+"/.test(texto) && slugs.length === 1) conFrasePropia.add(slugs[0]);
   if (subtitulos < 4) {
     cortos++;
     console.error(`✗ ${archivo}  menos de 4 subtítulos: el recuadro de INTEGRA no aparecería`);
+  }
+}
+/* El recuadro es chico: la frase tiene que entrar en dos líneas en el celular. */
+const MAXIMO_FRASE = 60;
+const frases = archivos
+  .filter((f) => f === "blogPuentes.ts" || f.startsWith("blog-dia-"))
+  .flatMap((f) => {
+    const texto = readFileSync(join(carpeta, f), "utf8");
+    const patron = f === "blogPuentes.ts" ? /^  "[^"]+":\s*"((?:[^"\\]|\\.)*)"/gm : /^export const puente =\s*"((?:[^"\\]|\\.)*)"/gm;
+    return [...texto.matchAll(patron)].map((m) => [f, m[1]]);
+  });
+for (const [archivo, frase] of frases) {
+  if (frase.length > MAXIMO_FRASE) {
+    cortos++;
+    console.error(`✗ ${archivo}  frase de INTEGRA de ${frase.length} caracteres (máximo ${MAXIMO_FRASE}): «${frase}»`);
   }
 }
 for (const slug of fechas.values()) {

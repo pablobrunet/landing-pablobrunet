@@ -4,7 +4,7 @@ import type { Post } from "./blog";
 
 /* Frase del recuadro de INTEGRA a mitad del artículo. */
 export const puente =
-  "Ordenar los remitos es un buen comienzo; el salto está en que pedido, entrega y cobro funcionen como un solo proceso.";
+  "Que pedido, entrega y cobro sean un solo proceso.";
 
 const articulos: Post[] = [
   {

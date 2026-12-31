@@ -50,7 +50,6 @@
 /* ============================== TOKENS ============================== */
 .ip {
   /* Fondo general: el mismo matiz y saturación del #f2eee3 original (el rosado que gusta), sólo más claro. */
-  --hueso: #f7f5f0;
   --noche: #0a1230;
   --ultramar: #14245c;
   --azul: #2b49d6;

@@ -1,9 +1,10 @@
 /* =====================================================================
    BLOG — frase del recuadro de INTEGRA a mitad de cada artículo
    ---------------------------------------------------------------------
-   Una por artículo (la clave es el slug). Retoma lo que se leyó HASTA el
-   recuadro y lo enlaza con la necesidad que resuelve el programa. Al
-   publicar un artículo nuevo hay que sumar su frase: si falta,
+   Una por artículo (la clave es el slug). Es TODO el texto del recuadro,
+   junto con el botón: muy corta (máximo 60 caracteres, para que entre en
+   dos líneas en el celular) y ligada al tema del artículo. Al publicar un
+   artículo nuevo hay que sumar su frase: si falta o es larga,
    scripts/chequear-blog.mjs frena la publicación.
    ===================================================================== */
 /* Los artículos de la rutina diaria (blog-dia-*.ts) traen su frase en el
@@ -14,257 +15,257 @@ const diarios = Object.values(
 
 const fijos: Record<string, string> = {
   "ia-en-pymes-de-la-construccion-partes-de-obra-y-compras":
-    "Ordenar los avisos de obra es un primer paso; lo que cambia los resultados es que obra, compras y dirección trabajen sobre el mismo proceso.",
+    "Que obra, compras y dirección miren el mismo proceso.",
   "ia-en-pymes-de-servicio-tecnico-ordenes-de-trabajo":
-    "La orden completa se logra cuando quien está en la calle y quien factura acuerdan cómo trabajar, y eso se practica juntos.",
+    "Calle y oficina, trabajando sobre la misma orden.",
   "permisos-de-la-ia-en-tu-empresa-que-revocar-cuando-alguien-se-va":
-    "Saber quién tiene acceso a qué es parte de usar la IA con orden, y ese orden se construye con todo el equipo.",
+    "Usar IA con orden empieza por saber quién accede a qué.",
   "tablero-del-dueno-resumen-semanal-con-ia":
-    "Un tablero muestra dónde mirar; mejorar esos números pide cambiar la forma en que se trabaja detrás de cada uno.",
+    "Ver el número es fácil. Mejorarlo se trabaja en equipo.",
   "reclamos-garantias-y-postventa-con-ia":
-    "Responder bien un reclamo alivia el día; corregir el proceso que lo originó evita que vuelva.",
+    "Que el mismo reclamo no vuelva a entrar.",
   "bandeja-de-correo-de-la-empresa-con-ia":
-    "Las reglas de la casilla son un proceso más; hay otros en la empresa que merecen la misma revisión.",
+    "Después del correo, quedan más procesos por ordenar.",
   "metodo-integra-las-siete-fases":
-    "Estas fases se recorren mejor con compañía: en el programa las trabajamos con vos y tu gente sobre tareas reales.",
+    "Recorremos estas fases con vos y tu equipo.",
   "balance-2026-ia-para-pymes-cinco-decisiones-2027":
-    "Tomar estas decisiones es el comienzo; sostenerlas durante el año pide un plan, responsables y seguimiento.",
+    "Que las decisiones de 2027 no queden en el papel.",
   "chatgpt-for-marketing-que-hace-para-una-pyme":
-    "Preparar bien la información de marketing muestra algo más amplio: la IA rinde cuando la empresa tiene sus criterios escritos.",
+    "La IA rinde más con los criterios de tu empresa escritos.",
   "agente-de-gemini-en-google-workspace-business-como-activarlo":
-    "Activar el agente lleva minutos; que el equipo sepa en qué tareas usarlo y con qué cuidados requiere acompañamiento.",
+    "Activarlo es rápido. Que el equipo lo use bien, se trabaja.",
   "seguimiento-de-clientes-sin-crm-con-ia-y-una-planilla":
-    "La planilla ordena las consultas; lo difícil es que todo el equipo la siga usando cuando aprieta el día.",
+    "Que el equipo siga la planilla aun en los días difíciles.",
   "que-hacer-cuando-la-ia-se-equivoca-con-un-cliente":
-    "Un protocolo sirve cuando tu equipo ya sabe dónde usar la IA, con qué cuidados y quién revisa.",
+    "Un equipo preparado detecta el error antes que el cliente.",
   "taller-interno-de-ia-de-90-minutos-para-el-equipo":
-    "Un taller de 90 minutos abre la puerta; el desafío es que lo practicado se vuelva forma de trabajo.",
+    "Que lo practicado en el taller se vuelva forma de trabajo.",
   "documentar-procesos-de-la-empresa-con-ia":
-    "Documentar es el primer paso; el segundo es rediseñar esos procesos para que den mejores resultados.",
+    "Ya documentado, el paso siguiente es mejorar el proceso.",
   "chatbot-en-la-web-de-tu-empresa-cuando-conviene-y-cuanto-cuesta":
-    "Antes de elegir un chat conviene saber qué procesos de atención vale la pena mejorar.",
+    "Antes del chat, revisemos cómo atiende tu empresa.",
   "esta-tu-pyme-lista-para-usar-ia-lista-de-12-puntos":
-    "Si al revisar la lista aparecen varios puntos flojos, no hace falta resolverlos sin ayuda.",
+    "Los puntos flojos de la lista se pueden trabajar juntos.",
   "como-aparecer-en-chatgpt-gemini-y-google-con-ia-pyme":
-    "Que la IA te recomiende trae consultas; adentro, la empresa tiene que poder responderlas bien y a tiempo.",
+    "Que cada consulta nueva tenga respuesta a tiempo.",
   "ia-con-excel-y-google-sheets-sin-saber-formulas":
-    "Si una planilla ya te puede ahorrar horas, imaginá revisar así los procesos que más pesan en tu empresa.",
+    "Más allá de la planilla: los procesos que más pesan.",
   "pasar-facturas-remitos-y-pedidos-a-planilla-con-ia":
-    "Dejar de tipear es un buen comienzo; el salto está en mejorar el proceso completo que rodea a esos papeles.",
+    "Dejar de tipear es el comienzo. Falta mejorar el proceso.",
   "la-ia-inventa-datos-como-evitar-errores-en-tu-empresa":
-    "Evitar errores depende de que cada persona sepa pedir, revisar y decidir cuándo no confiar.",
+    "Que cada persona sepa cuándo revisar y cuándo no confiar.",
   "audios-de-whatsapp-a-pedidos-y-tareas-con-ia":
-    "Ordenar los audios resuelve una parte; que ningún pedido se pierda requiere un proceso que todos sigan.",
+    "Un proceso que todos sigan para no perder pedidos.",
   "un-mes-de-publicaciones-con-ia-sin-sonar-a-robot":
-    "Lo mismo que hiciste con las publicaciones se puede hacer con otras tareas que hoy te llevan días.",
+    "Lo que sirvió para publicar puede servir en otras tareas.",
   "dots-claude-duet-grok-bot-comparados-pymes":
-    "Elegir asistente es más fácil cuando ya sabés qué tarea de tu empresa querés mejorar.",
+    "Antes del asistente, elegir la tarea que querés mejorar.",
   "dots-chatgpt-plus-como-armar-el-primero-para-tu-empresa":
-    "Armar el primer asistente es una prueba; lo que cambia la empresa es elegir bien dónde ponerlo a trabajar.",
+    "Del primer asistente a mejoras que se notan.",
   "conectores-ia-mcp-explicado-para-pymes":
-    "Conectar la IA a tus sistemas exige decidir antes qué procesos, qué accesos y quién responde.",
+    "Antes de conectar, definir accesos y responsables.",
   "google-workspace-studio-automatizar-sin-programar":
-    "Una automatización suelta ayuda; un proceso repensado con el equipo cambia los resultados.",
+    "No sólo automatizar: repensar el proceso con tu equipo.",
   "novedades-ia-pymes-octubre-noviembre-2026":
-    "Las novedades no paran; lo que hace falta es criterio para saber cuáles le sirven a tu negocio.",
+    "Criterio para elegir qué novedad le sirve a tu negocio.",
   "copilot-sin-microsoft-365-conviene-pyme":
-    "La licencia es la parte fácil: la pregunta es en qué procesos la va a usar tu equipo.",
+    "Antes de la licencia, saber dónde la va a usar tu equipo.",
   "que-modelo-de-ia-usar-para-cada-tarea-noviembre-2026":
-    "Antes que el modelo, conviene tener claras las tareas donde la IA puede mover un número del negocio.",
+    "Primero la tarea que importa, después el modelo.",
   "ia-que-usa-la-computadora-que-tareas-delegar":
-    "Delegar clics tiene sentido cuando el proceso está claro y alguien sabe cómo controlarlo.",
+    "Delegar bien pide un proceso claro y alguien que controle.",
   "estafas-voz-clonada-empresas-protocolo-transferencias":
-    "Protegerse también es aprender: un equipo que entiende la IA reconoce mejor lo que puede fallar o engañar.",
+    "Un equipo que entiende la IA es más difícil de engañar.",
   "perfil-de-tu-negocio-en-chatgpt-business-hub":
-    "Tener presencia en ChatGPT es la vidriera; la mejora grande suele estar en cómo trabaja la empresa por dentro.",
+    "La vidriera ayuda. La mejora grande está puertas adentro.",
   "gemini-4-neon-que-cambia-para-una-pyme":
-    "Un modelo mejor rinde más cuando tu equipo sabe en qué parte de su trabajo aplicarlo.",
+    "Un modelo mejor rinde si el equipo sabe dónde aplicarlo.",
   "chatgpt-plugins-ventas-contabilidad-pyme":
-    "Un complemento no arregla un proceso desordenado: primero hay que mirar cómo se vende y cómo se registra.",
+    "Antes del complemento, ordenar cómo se vende y registra.",
   "skills-de-gemini-reemplazan-gems-equipo":
-    "Compartir instrucciones es un paso hacia un criterio común; falta decidir para qué procesos.",
+    "Un criterio común de IA, en los procesos que elijan.",
   "chatgpt-wallet-asistentes-que-compran-que-preparar-tu-tienda":
-    "Si cambia la forma de comprar, también conviene revisar cómo tu empresa toma y cumple los pedidos.",
+    "Preparar cómo tu empresa toma y cumple cada pedido.",
   "reuniones-con-ia-actas-y-tareas":
-    "Que lo decidido se haga es un hábito, y los hábitos se instalan con práctica y seguimiento.",
+    "Que lo decidido en la reunión se termine haciendo.",
   "ia-en-la-industria-pyme-claude-for-manufacturing":
-    "En una fábrica hay muchos lugares donde probar; lo importante es elegir el que más impacta.",
+    "En la fábrica, empezar por donde más impacta.",
   "grok-bot-xai-que-es-cuanto-cuesta-pyme":
-    "Antes de sumar otra suscripción, conviene saber qué problema de la empresa querés resolver.",
+    "Antes de otra suscripción, definir qué problema resolver.",
   "calendario-ia-pymes-diciembre-2026-enero-2027":
-    "Las fechas ordenan la agenda; un plan de trabajo ordena en qué va a mejorar tu empresa.",
+    "Sumá a la agenda un plan para mejorar tu empresa.",
   "notas-de-reuniones-con-ia-otter-fathom-google-meet-comparativa":
-    "Tomar notas solas es cómodo; el valor aparece cuando cambia lo que el equipo hace después.",
+    "Que las notas cambien lo que el equipo hace después.",
   "zapier-make-o-n8n-cual-conviene-a-una-pyme":
-    "Antes de elegir la herramienta, hay que saber qué proceso merece automatizarse y cuál rediseñarse.",
+    "Antes de la herramienta, elegir qué proceso rediseñar.",
   "asistentes-que-trabajan-solos-dots-claude-duet-pymes":
-    "Un asistente que trabaja solo necesita un proceso claro y personas que sepan supervisarlo.",
+    "Un asistente autónomo necesita quien sepa supervisarlo.",
   "anuncios-en-chatgpt-que-se-sabe-y-que-no-argentina":
-    "Lo que pasa afuera se sigue de cerca; lo que pasa adentro de tu empresa se puede mejorar desde ahora.",
+    "Mientras cambia la publicidad, mejorá lo de adentro.",
   "claude-y-chatgpt-con-los-documentos-de-tu-empresa-proyectos":
-    "Cargar documentos sirve cuando el equipo sabe qué preguntarles y para qué tarea.",
+    "Que el equipo sepa qué preguntarles a sus documentos.",
   "imagenes-con-ia-para-pymes-firefly-chatgpt-canva":
-    "Las imágenes son un buen primer uso; hay tareas menos visibles donde la IA puede rendir mucho más.",
+    "Después de las imágenes, hay tareas que rinden más.",
   "google-workspace-con-gemini-planes-y-precios-para-pymes":
-    "Pagar el plan no garantiza que se use: hace falta que cada persona sepa dónde aplicarlo.",
+    "Pagar el plan es fácil. Que el equipo lo use, se trabaja.",
   "que-se-puede-hacer-gratis-con-ia-y-cuando-conviene-pagar":
-    "Más que el plan que se paga, lo que define el retorno es en qué se usa.",
+    "El retorno depende de en qué se usa, más que del plan.",
   "mercado-libre-busqueda-con-ia-publicaciones":
-    "Mejorar las publicaciones trae visitas; los procesos de atrás deciden si la venta se cumple bien.",
+    "Que cada venta nueva también se cumpla bien.",
   "datos-ia-pymes-argentinas-usan-pero-no-miden":
-    "Si tu empresa usa IA y no sabe cuánto le sirve, falta un método para elegir, probar y medir.",
+    "Un método para elegir, probar y medir la IA en tu empresa.",
   "skills-estandar-abierto-instrucciones-que-viajan-entre-herramientas":
-    "Instrucciones escritas y compartidas evitan que el conocimiento quede en una sola persona.",
+    "Que lo que sabe una persona quede en toda la empresa.",
   "ejemplo-agropecuaria-asesoramiento-de-insumos-con-ia":
-    "Encontrar una ficha rápido es una mejora concreta; en tu empresa puede haber varias así sin detectar.",
+    "Encontremos las mejoras que todavía no viste.",
   "hoja-de-ruta-ia-2027-pyme":
-    "Para que el plan llegue a marzo ayuda tener método, fechas y alguien que acompañe.",
+    "Para llegar a marzo: método, fechas y compañía.",
   "cybermonday-2026-compradores-usan-ia":
-    "Tus clientes ya usan IA para decidir; tu equipo puede usarla para responder y vender mejor.",
+    "Que tu equipo responda y venda mejor con IA.",
   "diez-preguntas-antes-de-contratar-a-quien-implemente-ia":
-    "Podés hacernos estas mismas preguntas: el programa está pensado para responderlas.",
+    "Hacenos estas mismas preguntas a nosotros.",
   "ia-en-la-empresa-familiar-segunda-generacion":
-    "En una empresa familiar el cambio avanza cuando cada generación aporta y ve resultados propios.",
+    "Un cambio en el que cada generación aporta.",
   "ejemplo-estudio-de-arquitectura-propuestas-con-ia":
-    "Salir de la página en blanco es una tarea; el método sirve para encontrar las siguientes.",
+    "De la página en blanco a las tareas que siguen.",
   "meta-business-agent-whatsapp-que-es-que-revisar":
-    "Un agente en WhatsApp responde con lo que tu empresa tenga ordenado: primero va el proceso.",
+    "Antes del agente, ordenar el proceso que va a responder.",
   "consultor-de-ia-para-pymes-argentina-que-hace-como-elegirlo":
-    "Así trabajamos nosotros: con tus procesos, tu equipo y avances que se pueden ver.",
+    "Trabajamos con tus procesos, tu equipo y avances visibles.",
   "ejemplo-hotel-pequeno-consultas-de-huespedes-con-ia":
-    "Responder rápido sin perder el trato personal se logra diseñando bien qué hace la IA y qué hace tu gente.",
+    "Responder rápido sin perder el trato personal.",
   "grilla-de-8-preguntas-para-comparar-herramientas-de-ia":
-    "Comparar herramientas es más fácil cuando ya está claro qué necesita mejorar la empresa.",
+    "Primero qué mejorar. Después, con qué herramienta.",
   "vacaciones-sin-que-se-frene-la-empresa-ia":
-    "Que la empresa no dependa de una persona es un cambio de fondo, y conviene trabajarlo todo el año.",
+    "Que la empresa no dependa de una sola persona.",
   "ia-para-comercios-y-locales-sin-area-de-sistemas":
-    "No hace falta un área de sistemas para mejorar; hace falta saber por dónde empezar.",
+    "Sin área de sistemas, igual se puede empezar bien.",
   "ejemplo-tienda-online-fichas-de-producto-con-ia":
-    "Las fichas son un buen ejemplo: datos ordenados, una regla clara y revisión. Eso se puede llevar a otros procesos.",
+    "Datos, reglas y revisión, también en otros procesos.",
   "biblioteca-de-ia-del-equipo-donde-guardar-lo-que-funciona":
-    "La biblioteca se llena cuando el equipo usa la IA en su trabajo de todos los días.",
+    "Una biblioteca que crezca con el trabajo de cada día.",
   "cuanto-tarda-implementar-ia-en-una-pyme-plazos-por-etapa":
-    "Con un recorrido acompañado, en 60 días podés tener a tu equipo trabajando distinto.",
+    "En 60 días, tu equipo puede estar trabajando distinto.",
   "ejemplo-estudio-contable-documentacion-de-clientes-con-ia":
-    "Seguir la documentación sin perseguir clientes es rediseñar un proceso, no sólo sumar una herramienta.",
+    "Dejar de perseguir papeles pide rediseñar el proceso.",
   "ordenar-planillas-y-carpetas-antes-de-usar-ia":
-    "Ordenar rinde más cuando sabés para qué proceso lo estás haciendo.",
+    "Ordenar rinde más cuando sabés para qué proceso.",
   "ia-para-recursos-humanos-pyme-busquedas-induccion-manuales":
-    "Sacar el conocimiento de la cabeza de una persona es parte de un cambio más grande en cómo trabaja la empresa.",
+    "Que el conocimiento no viva en una sola cabeza.",
   "diciembre-pico-de-consultas-whatsapp-con-ia":
-    "El pico de diciembre muestra dónde se traba la atención: es un buen punto para empezar a mejorarla en serio.",
+    "El pico muestra dónde mejorar la atención en serio.",
   "ejemplo-distribuidora-pedidos-por-whatsapp-con-ia":
-    "Pasar pedidos sin errores es posible cuando el proceso se diseña junto a quienes lo hacen.",
+    "Diseñemos los pedidos junto a quienes los cargan.",
   "capacitacion-en-ia-por-puesto-que-tiene-que-saber-cada-rol":
-    "Cada rol aprende mejor sobre sus propias tareas, empezando por quien dirige.",
+    "Cada rol aprende sobre sus propias tareas.",
   "ia-para-administracion-pyme-cobranzas-conciliaciones-reportes":
-    "En administración se gana tiempo y se reducen errores cuando la IA entra en un proceso bien pensado.",
+    "Menos tiempo y menos errores en la administración.",
   "primeros-30-dias-de-ia-en-una-pyme-semana-por-semana":
-    "Si querés recorrer estos pasos acompañado, con tu equipo y tus procesos, para eso existe el programa.",
+    "Podés recorrer estos primeros pasos acompañado.",
   "ejemplo-taller-metalurgico-cotizaciones-con-ia":
-    "Cotizar en menos tiempo puede ser la primera mejora; la idea es que después vengan más.",
+    "Cotizar más rápido puede ser la primera mejora.",
   "errores-comunes-al-implementar-ia-en-una-pyme":
-    "Si reconociste alguno de estos errores, un método y un acompañamiento ayudan a corregirlo.",
+    "Si reconociste algún error, podemos corregirlo juntos.",
   "como-calcular-cuanto-tiempo-ahorra-una-tarea-con-ia":
-    "Medir una tarea es el comienzo; con un método se elige cuáles vale la pena mejorar.",
+    "Medir y elegir qué tareas vale la pena mejorar.",
   "ia-para-ventas-pyme-presupuestos-seguimiento-clientes":
-    "Presupuestos y seguimiento mejoran cuando todo el equipo comercial trabaja con el mismo criterio.",
+    "Todo el equipo comercial, con el mismo criterio.",
   "25-instrucciones-para-chatgpt-listas-para-usar-en-una-pyme":
-    "Las instrucciones sueltas ayudan; el cambio llega cuando cada área sabe dónde y cómo aplicarlas.",
+    "Que cada área sepa dónde aplicar estas instrucciones.",
   "atencion-al-cliente-con-ia-pymes-guia-whatsapp-mail-redes":
-    "Elegir el nivel correcto depende de cómo atiende hoy tu empresa y de qué querés mejorar.",
+    "Elijamos juntos qué mejorar en tu atención.",
   "chatgpt-respuestas-con-tablas-y-calculadoras-para-cotizar":
-    "Una buena tabla ayuda a decidir; un buen proceso de cotización ayuda a vender.",
+    "Un buen proceso de cotización ayuda a vender.",
   "lista-de-control-para-revisar-lo-que-escribe-la-ia":
-    "Revisar bien es parte de saber usar la IA, y eso se aprende practicando sobre el trabajo real.",
+    "Revisar bien se aprende sobre el trabajo real.",
   "automatizar-tareas-con-ia-en-una-pyme-guia-paso-a-paso":
-    "Antes de automatizar, conviene preguntarse si esa tarea no habría que hacerla de otra manera.",
+    "Antes de automatizar, repensemos la tarea.",
   "plantilla-de-instrucciones-para-tareas-repetidas-con-ia":
-    "Una buena plantilla mejora una respuesta; un equipo que sabe usarla mejora la empresa.",
+    "Un equipo que usa bien las plantillas mejora la empresa.",
   "como-usar-chatgpt-en-una-pyme-argentina-guia-por-area":
-    "Para que cada área la aplique de verdad hace falta un recorrido común, no intentos por separado.",
+    "Un recorrido común para que cada área la aplique.",
   "mapa-de-tareas-para-elegir-que-automatizar-primero":
-    "Con el mapa armado, el paso siguiente es rediseñar lo elegido hasta que funcione en el día a día.",
+    "Del mapa de tareas a mejoras que funcionan cada día.",
   "glosario-de-ia-para-duenos-de-pyme-30-palabras":
-    "Conocer las palabras ayuda a conversar; saber dónde aplicar la IA ayuda a decidir.",
+    "De entender las palabras a saber dónde aplicar la IA.",
   "regulacion-ia-argentina-que-rige-hoy-pyme":
-    "Cumplir y cuidar los datos es más simple cuando la empresa tiene un criterio común de uso.",
+    "Un criterio común para usar IA y cuidar los datos.",
   "politica-de-uso-de-ia-en-una-pagina":
-    "La página marca los límites; después hay que enseñar a usar la IA dentro de ellos.",
+    "La política marca límites. El equipo necesita práctica.",
   "novedades-ia-pymes-agosto-septiembre-2026":
-    "Entre tantos lanzamientos, lo que rinde es saber qué le sirve a tu empresa y aplicarlo.",
+    "Entre tantos lanzamientos, aplicar lo que te sirve.",
   "kit-4-0-ia-como-acceder-hasta-15-millones-pyme":
-    "Con o sin financiamiento, conviene saber en qué procesos invertir antes de gastar.",
+    "Antes de invertir, saber en qué procesos conviene.",
   "chatgpt-gemini-claude-cual-conviene-empresa-septiembre":
-    "La herramienta se elige en una tarde; que el equipo la aproveche lleva método.",
+    "La herramienta se elige rápido. Aprovecharla lleva método.",
   "bot-whatsapp-ia-negocio-septiembre-cuanto-sale":
-    "Antes de hacer la cuenta del bot, conviene revisar el proceso de atención que va a automatizar.",
+    "Antes del bot, revisar la atención que va a automatizar.",
   "cuanto-cuesta-implementar-ia-pyme-2026":
-    "El tiempo del equipo es la inversión más grande: conviene que tenga un recorrido claro.",
+    "Que el tiempo de tu equipo tenga un recorrido claro.",
   "empleados-no-quieren-usar-ia-por-que-y-que-hacer":
-    "La resistencia baja cuando la gente participa del cambio y ve que le resuelve problemas propios.",
+    "La resistencia baja cuando el equipo participa del cambio.",
   "es-seguro-subir-datos-empresa-chatgpt":
-    "Cuidar los datos es una regla que todo el equipo tiene que entender y practicar.",
+    "Cuidar los datos es algo que todo el equipo practica.",
   "comprar-desde-chatgpt-argentina-comercio":
-    "Prepararte para lo que viene empieza por ordenar cómo vende y entrega hoy tu comercio.",
+    "Prepararse empieza por ordenar cómo vende tu comercio.",
   "ia-reemplazar-empleados-datos-2026":
-    "Si lo que cambian son las tareas, conviene que tu equipo aprenda ahora a trabajar con IA.",
+    "Cambian las tareas: que tu equipo aprenda a tiempo.",
   "google-ads-ai-max-que-revisar-campanas":
-    "La publicidad trae consultas; para que rindan, la respuesta y el seguimiento tienen que acompañar.",
+    "Que las consultas de tus anuncios tengan seguimiento.",
   "como-medir-si-ia-sirve-pyme":
-    "Partir de una medición permite mostrar qué mejoró, no sólo que se trabaja distinto.",
+    "Medir desde el inicio para mostrar qué mejoró.",
   "que-es-agente-ia-diferencia-chatbot":
-    "Más que el nombre de la tecnología, importa qué proceso de tu empresa puede mejorar.",
+    "Importa menos el nombre y más el proceso que mejora.",
   "por-donde-empezar-a-implementar-ia-en-una-empresa":
-    "Si todavía no está claro por dónde arrancar, ese es justamente el primer trabajo que hacemos juntos.",
+    "Saber por dónde arrancar es lo primero que trabajamos.",
   "como-implementar-inteligencia-artificial-en-una-pyme":
-    "Este recorrido es el que hacemos con cada empresa: en 60 días, sobre sus propios procesos.",
+    "Hacemos este recorrido sobre tus propios procesos.",
   "chatgpt-para-empresas-que-se-puede-y-que-no":
-    "Conocer esos límites es parte de aprender a aplicar la IA donde de verdad mejora el negocio.",
+    "Aplicar la IA donde de verdad mejora tu negocio.",
   "15-ejemplos-reales-de-ia-aplicada-a-pymes":
-    "Los ejemplos inspiran; el programa te ayuda a encontrar los tuyos y hacerlos funcionar.",
+    "Encontrá en tu empresa las tareas donde aplicar IA.",
   "auditar-suscripciones-de-ia-pyme":
-    "Las suscripciones sin uso suelen mostrar que se compró la herramienta antes de definir para qué.",
+    "Antes de pagar otra herramienta, definir para qué.",
   "capacitacion-de-ia-no-alcanza":
-    "Para que algo cambie el lunes, la práctica tiene que hacerse sobre los procesos reales y con seguimiento.",
+    "Práctica sobre procesos reales, con seguimiento.",
   "limite-de-iniciativas-de-ia-en-curso":
-    "Terminar lo que se empieza es más fácil con un orden de prioridades y fechas compartidas.",
+    "Prioridades y fechas para terminar lo que se empieza.",
   "de-la-idea-al-proyecto-de-ia":
-    "Convertir una idea en algo que se pueda probar es parte del trabajo que hacemos con tu equipo.",
+    "Convertimos tu idea en algo que se pueda probar.",
   "adopcion-ia-empresas-latinoamerica-datos":
-    "Usar IA no alcanza para sacarle provecho: la diferencia está en cómo se la incorpora a la empresa.",
+    "La diferencia está en cómo la empresa incorpora la IA.",
   "cuando-abandonar-una-prueba-de-ia":
-    "Saber cuándo seguir y cuándo cortar evita que las pruebas sueltas consuman tiempo sin dar resultados.",
+    "Que las pruebas sueltas no consuman tiempo sin resultados.",
   "liderazgo-en-la-era-de-la-ia":
-    "El cambio empieza por la dirección, y por eso el dueño participa junto con su equipo.",
+    "El cambio empieza por la dirección, junto con el equipo.",
   "descartar-una-iniciativa-de-ia-con-evidencia":
-    "Cerrar a tiempo también es avanzar, si queda claro qué probar después.",
+    "Cerrar a tiempo y saber qué probar después.",
   "como-cambian-los-roles-con-ia":
-    "Si los puestos se reescriben, conviene que tu equipo participe de esa reescritura.",
+    "Que tu equipo participe al redefinir cada puesto.",
   "reunion-semanal-de-adopcion-de-ia":
-    "Sostener el ritmo semanal cuesta menos cuando alguien acompaña las primeras semanas.",
+    "Sostener el ritmo cuesta menos con acompañamiento.",
   "criterio-comun-de-ia-en-la-empresa":
-    "Pasar de usos sueltos a un criterio común es justamente lo que instalamos.",
+    "De usos sueltos a un criterio común en tu empresa.",
   "el-dueno-quiere-hacer-algo-con-ia":
-    "Las ganas ya están; lo que falta es convertirlas en un plan que el equipo pueda cumplir.",
+    "De las ganas a un plan que el equipo pueda cumplir.",
   "adopcion-de-ia-sin-depender-de-una-persona":
-    "Un sistema que no depende de una sola persona se construye con todo el equipo.",
+    "Un sistema de trabajo que se construye con todo el equipo.",
   "comparar-presupuestos-de-proveedores-con-ia":
-    "Comparar mejor es una decisión puntual; en compras suele haber un proceso entero para mejorar.",
+    "Después de comparar, mejorar todo el proceso de compras.",
   "stock-y-compras-que-puede-anticipar-la-ia":
-    "Anticipar compras depende de datos ordenados y de un equipo que sepa leer lo que la IA propone.",
+    "Datos ordenados y un equipo que sepa leer la propuesta.",
   "revisar-contratos-y-pliegos-con-ia-plazos-y-multas":
-    "Encontrar plazos a tiempo evita problemas; hacerlo parte del proceso evita que dependa de la memoria.",
+    "Que los plazos no dependan de la memoria de nadie.",
   "ia-en-el-celular-para-vendedores-tecnicos-y-encargados":
-    "La IA rinde en la calle cuando cada persona sabe para qué usarla y con qué reglas.",
+    "En la calle, cada persona con reglas claras de uso.",
   "vender-a-otro-pais-con-ia-correos-y-catalogos-en-otro-idioma":
-    "Abrir un mercado nuevo pide una empresa que responda rápido y sin errores también puertas adentro.",
+    "Para vender afuera, ordenar primero puertas adentro.",
   "ejemplo-restaurante-resenas-proveedores-y-carta-con-ia":
-    "Empezar con tres tareas y nada más es la misma lógica que seguimos: elegir, hacer funcionar y recién sumar.",
+    "Elegir, hacer funcionar y recién después sumar.",
   "ejemplo-inmobiliaria-fichas-y-consultas-con-ia":
-    "La ficha única muestra algo general: antes de sumar IA hay que ordenar cómo circula la información.",
+    "Antes de sumar IA, ordenar cómo circula la información.",
   "ejemplo-clinica-consultorio-turnos-y-consultas-con-ia":
-    "Con reglas claras sobre lo que la IA no toca, el equipo puede ganar tiempo sin asumir riesgos de más.",
+    "Ganar tiempo con reglas claras sobre lo que la IA no toca.",
 };
 
 export const puentes: Record<string, string> = {
