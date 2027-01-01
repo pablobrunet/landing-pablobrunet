@@ -14,6 +14,17 @@ algo de esta skill los contradice, mandan ellos.
 Corre **todos los días, fines de semana incluidos, a las 7:00 de Argentina**.
 No espera aprobación de tema: la revisión de Pablo es el pull request.
 
+## Alcance geográfico
+
+El blog busca prospectos de toda LatAm, no sólo de Argentina.
+
+- El texto, el resumen y el «para quién» no se limitan a un país. Cuando haga
+  falta aclarar el alcance, se escribe **«LatAm»**, no «América Latina».
+- Lo que cambia según el país (normas, precios, moneda, calendario, zona
+  horaria) se escribe de forma que sirva en cualquiera, o se aclara a qué país
+  corresponde.
+- El voseo se mantiene.
+
 ## 0. Antes de escribir
 
 1. `git fetch origin main` y partir de `origin/main` en una rama nueva
@@ -28,7 +39,7 @@ No espera aprobación de tema: la revisión de Pablo es el pull request.
 
 **Contexto actual.** Buscar novedades de los últimos 15 días que cambien algo
 para una PyME (anuncios oficiales de OpenAI, Google, Anthropic, Microsoft y
-Meta; datos o programas de IA en Argentina) y mirar qué se viene en el
+Meta; datos o programas de IA en LatAm) y mirar qué se viene en el
 calendario de las empresas. Una novedad manda sólo si tiene fuente oficial y se
 puede responder «qué hago con esto».
 
