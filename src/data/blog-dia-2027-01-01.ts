@@ -12,8 +12,8 @@ const articulos: Post[] = [
     fechaLabel: "1 de enero de 2027",
     lectura: "9 min de lectura",
     resumen:
-      "En los institutos, academias y centros de capacitación de América Latina, la época de inscripciones junta consultas repetidas, fichas incompletas y pagos por confirmar. La IA puede ordenar ese trabajo si la institución define antes qué responde sola, qué revisa una persona y qué datos de alumnos no se cargan, con especial cuidado cuando hay menores.",
-    paraQuien: "dueños, directores y responsables de administración de institutos, academias y centros de capacitación privados de América Latina. Sirve si en cada inscripción las consultas se acumulan y el seguimiento depende de la memoria de alguien.",
+      "En los institutos, academias y centros de capacitación de LatAm, la época de inscripciones junta consultas repetidas, fichas incompletas y pagos por confirmar. La IA puede ordenar ese trabajo si la institución define antes qué responde sola, qué revisa una persona y qué datos de alumnos no se cargan, con especial cuidado cuando hay menores.",
+    paraQuien: "dueños, directores y responsables de administración de institutos, academias y centros de capacitación privados de LatAm. Sirve si en cada inscripción las consultas se acumulan y el seguimiento depende de la memoria de alguien.",
     claves: [
       "**Empezar por la inscripción,** antes que por el aula.",
       "**Una sola ficha de información** con horarios, vacantes, precios y requisitos vigentes.",
